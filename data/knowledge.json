@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "business": "MAC & Moore — Marine Air Conditioning & Refrigeration",
+    "region": "South Florida",
+    "phone": "(954) 695-5280",
+    "phoneHref": "tel:+19546955280",
+    "tagline": "Keeping your South Florida boating experience cool.",
+    "generatedFrom": "2019–2026 field service history (3,642 analyzed jobs)",
+    "totalJobs": 3642,
+    "disclaimer": "This guide helps you understand what's happening and what's safe to check. Refrigerant, electrical, and pump work should be handled by a qualified marine A/C technician. When in doubt, stop and call us.",
+    "safetyNote": "Never open sealed refrigerant lines, work on live wiring, or run a pump dry. If you smell burning, see smoke, or find water near electrical components, switch the unit off at the breaker and call."
+  },
+  "safety": {
+    "headline": "Read this first — your safety comes before any repair",
+    "intro": "Marine air conditioning is not like a home A/C. It combines high-voltage electricity, refrigerant under extreme pressure, and seawater plumbing that runs below the waterline — often inside a hot, cramped engine space. Any one of these can cause serious injury, death, fire, or sinking. This guide is meant to help you understand your system and safely perform only basic, non-invasive checks. It is not a repair manual.",
+    "coreRule": "If a step ever feels unsafe — or involves electricity, refrigerant, or anything below the waterline — STOP and call a qualified marine A/C technician. No cooling problem is ever worth an injury, a fire, or a sunk vessel.",
+    "generalRules": [
+      "Before touching anything beyond the control display, switch the unit OFF at its breaker and disconnect shore power. If a generator or inverter also feeds the panel, shut that source down too.",
+      "Never work on or near the system with wet hands, while standing in water, or while the vessel is taking on water.",
+      "Make sure the space is well ventilated. Never work near a running generator's exhaust, and leave immediately if you smell fuel or feel dizzy or lightheaded.",
+      "Wear eye protection and gloves, keep one hand free, and never work alone in an engine room, lazarette, or other confined space.",
+      "If you are not completely certain what a part is or what it does, do not touch it — take a photo and send it to us."
+    ],
+    "hazards": [
+      {
+        "title": "Electric shock & electrocution",
+        "level": "danger",
+        "warning": "Marine A/C units run on 120–240 volts AC. In a damp, grounded marine environment, even a brief shock can be fatal. Never open electrical enclosures, touch wiring or terminals, or service any component with power connected. Capacitors can hold a lethal charge even after the power is off — never touch capacitor terminals. All electrical diagnosis and repair must be done by a qualified technician following ABYC marine electrical practice."
+      },
+      {
+        "title": "Refrigerant under high pressure",
+        "level": "danger",
+        "warning": "The sealed refrigerant circuit is under extreme pressure. Refrigerant that escapes can cause instant frostbite, permanent eye injury or blindness, and — in an enclosed space — can displace oxygen and suffocate you. If it contacts a flame or hot surface it forms toxic gas. Never loosen, cut, or open any refrigerant line, fitting, or service port. By U.S. law (EPA Section 608) only certified technicians may open, recover, or charge these systems — it is illegal to vent refrigerant."
+      },
+      {
+        "title": "Flooding & sinking (below-waterline plumbing)",
+        "level": "danger",
+        "warning": "Your A/C's raw-water cooling system is plumbed BELOW the waterline. Opening, loosening, or disconnecting any seawater hose, strainer, pump, or fitting can flood and SINK your vessel — quickly and without warning. Only open or close the seacock exactly as instructed, and never disconnect raw-water plumbing yourself. If you are ever unsure whether a hose is below the waterline, treat it as if it is and do not touch it."
+      },
+      {
+        "title": "Rotating & sharp parts",
+        "level": "warning",
+        "warning": "Blower wheels and pump motors can start automatically whenever the system calls — even if it seems off — and can cause deep cuts or amputation. Condenser coil fins and sheet-metal edges are razor-sharp. Keep hands and tools clear of fans, and never remove or bypass a safety guard."
+      },
+      {
+        "title": "Confined spaces, fumes & carbon monoxide",
+        "level": "warning",
+        "warning": "Engine rooms, lazarettes, and bilges are confined spaces with limited air, high heat, possible fuel vapors, and carbon monoxide from running generators or engines. CO is invisible and odorless and can kill before you realize it. Ventilate the space first, never work alone, and get out immediately if you feel dizzy, headachy, nauseous, or short of breath."
+      },
+      {
+        "title": "Fire & fuel vapors",
+        "level": "warning",
+        "warning": "A marine engine space can hold explosive fuel vapors. Never use an open flame, create sparks, or perform electrical tests near fuel sources. A faulty connection can start an electrical fire. If you see smoke or smell burning, switch off the breaker, leave the space, and call for help."
+      }
+    ],
+    "doNotAttempt": [
+      "Opening, cutting, recovering, or recharging any refrigerant line, fitting, or service port",
+      "Any electrical repair, rewiring, or opening of a powered electrical enclosure",
+      "Removing, loosening, or disconnecting any below-waterline raw-water plumbing",
+      "Brazing, soldering, or any work involving heat or open flame",
+      "Removing a safety guard or bypassing any safety device",
+      "Anything you are not completely confident is safe — when in doubt, stop and call"
+    ],
+    "emergency": [
+      {
+        "situation": "Someone is being shocked",
+        "action": "Do NOT touch them. Cut power at the breaker and shore power first, then call 911."
+      },
+      {
+        "situation": "Smoke, burning smell, or fire",
+        "action": "Switch the unit off at the breaker, leave the space, and call for help. Use a marine fire extinguisher only if it is safe to do so."
+      },
+      {
+        "situation": "Water entering the vessel",
+        "action": "Close the A/C seacock immediately, locate the source, and call for help. Do not keep working."
+      },
+      {
+        "situation": "Refrigerant on skin or in eyes, or feeling faint",
+        "action": "Get to fresh air at once. Flush skin and eyes with clean water for 15 minutes and seek medical attention."
+      }
+    ],
+    "legal": {
+      "title": "Important — please read carefully",
+      "body": "This guide is provided for general informational and educational purposes only and does not constitute professional, technical, engineering, or safety advice. Marine air conditioning systems involve high-voltage electricity, pressurized refrigerant, and below-waterline seawater plumbing, any of which can cause serious injury, death, fire, electrical damage, or sinking. The basic checks described here are limited to non-invasive actions a vessel owner may reasonably perform; all diagnosis, service, and repair should be performed by a qualified, licensed marine air conditioning technician. By using this guide you acknowledge and agree that you do so entirely at your own risk; that MAC & Moore makes no warranties or representations of any kind, express or implied, regarding the accuracy, completeness, or suitability of this information; and that, to the fullest extent permitted by law, MAC & Moore and its owners, employees, and affiliates shall not be liable for any injury, death, loss, or damage of any kind arising out of or related to your use of, or reliance on, this guide. If you do not agree, do not use this guide. When in doubt, stop and call a professional.",
+      "attorneyNote": "PLACEHOLDER — assumption-of-risk and limitation-of-liability language must be reviewed and finalized by a licensed attorney before public launch."
+    },
+    "acknowledgement": "I understand that marine air conditioning work can be dangerous; that this guide is for general information only and is not professional advice; and that I will not attempt any repair involving electricity, refrigerant, or below-waterline plumbing. I will contact a qualified marine A/C technician for anything beyond the basic checks described, and I accept that I use this guide entirely at my own risk."
+  },
+  "categories": [
+    {
+      "id": "not-cooling",
+      "title": "Not Cooling / Not Cold Enough",
+      "shortTitle": "Not Cooling",
+      "blurb": "The unit runs but the cabin won't get cold, or it cools weakly.",
+      "jobCount": 596,
+      "accent": "ice",
+      "symptoms": [
+        {
+          "id": "running-but-not-cold",
+          "question": "The A/C is running but the air isn't cold",
+          "summary": "Key clue: if it runs steadily without shutting off on a high-pressure (HPF) fault, the leading suspect is low refrigerant — not water flow. A real seawater-flow restriction drives head pressure up and trips the unit OFF on high pressure; it doesn't leave it running warm. So a unit that just runs and never gets cold usually has a slow refrigerant leak.",
+          "likelyCauses": [
+            { "cause": "Low refrigerant charge from a slow leak — most common when the unit runs steadily but won't cool and isn't tripping a high-pressure fault", "likelihood": "common" },
+            { "cause": "Iced evaporator coil — from low charge or a dirty/blocked return-air filter", "likelihood": "common" },
+            { "cause": "Dirty return-air filter starving airflow", "likelihood": "occasional" },
+            { "cause": "Wrong mode or a bad reversing valve — the unit is actually calling for heat", "likelihood": "occasional" },
+            { "cause": "Reduced seawater flow — but this normally shows up as a high-pressure (HPF) shutdown, not steady warm running", "likelihood": "rare" }
+          ],
+          "checkYourself": [
+            "Confirm the unit is in COOL mode with the set point below the cabin temperature.",
+            "Pull and rinse the return-air filter behind the grille — a clogged filter chokes airflow and can ice the coil.",
+            "Glance at the overboard discharge: a strong, steady stream means your seawater flow is fine and the problem is elsewhere (most often refrigerant).",
+            "Note whether it runs non-stop or shuts off on a fault code, and tell us — running steadily with good airflow points to low refrigerant; a high-pressure (HPF) shutdown points to water flow."
+          ],
+          "whatWeDo": [
+            "Check refrigerant pressures and superheat against spec and leak-test if low — loss of gas usually shows at the line-set fittings or the pressure-switch ports.",
+            "Inspect the evaporator coil for icing (low charge or low airflow).",
+            "Confirm seawater flow and condenser condition only if the pressures point that way — a condenser coil too hot to touch indicates low water flow."
+          ],
+          "whenToCall": "It runs steadily with good airflow and a steady discharge but never gets cold — that's almost always low refrigerant, which is a leak find-and-recharge (us). Also call if you see ice on the unit or any fault code.",
+          "relatedParts": ["Refrigerant", "Return-air filter", "Compressor"]
+        },
+        {
+          "id": "cools-then-quits",
+          "question": "It cools for a while, then blows warm or shuts off",
+          "summary": "If the fan keeps running but the air turns warm, this is usually the control or the compressor protecting itself — NOT a water-flow problem. The big three: the anti-ice / de-icing cycle briefly stopping the compressor (it even runs short Heat-Mode cycles to clear coil ice — so it literally blows warm mid-cycle), an inaccurate air-temperature sensor that makes the unit think it hit set point and shut the compressor, or the compressor's thermal overload opening when it overheats and resetting once it cools.",
+          "likelyCauses": [
+            { "cause": "Anti-ice / de-icing cycle — the control runs short compressor shutdowns and brief Heat-Mode cycles to clear coil ice; triggered by an unrealistically low set point, open hatches/doors, or a sensor that can't read the cabin accurately", "likelihood": "common" },
+            { "cause": "Inaccurate or mislocated air-temperature sensor — can read the cabin 5–7°F off, so the unit satisfies early and stops the compressor while the fan keeps blowing room-temp air", "likelihood": "common" },
+            { "cause": "Compressor thermal overload opening from overheating — compressor cuts out (fan keeps running → warm air), then restarts after it cools; often a weak start capacitor/relay or low voltage behind it", "likelihood": "occasional" }
+          ],
+          "checkYourself": [
+            "Notice the pattern: does the fan keep running while the air goes warm? That points to the air sensor, the de-ice cycle, or the compressor overload.",
+            "Check the set point isn't unrealistically low (like 65°F) and that hatches and doors are closed — both drive coil icing and de-ice cycling.",
+            "Note roughly how long it cools before warming, and whether the air ever briefly feels like it's heating — that's the de-ice cycle.",
+            "If the compressor cuts out and comes back only after a rest, don't keep forcing it on/off — let it cool and tell us (likely the overload)."
+          ],
+          "whatWeDo": [
+            "Check the de-icing setting (P-7) and whether the coil is actually icing, and correct the trigger — set point, sensor, or airflow.",
+            "Test and calibrate the air sensor (P-4), or relocate/replace it — a sensor reading 5–7°F off will cycle the unit.",
+            "Test the compressor's thermal overload, start capacitor/relay, and supply voltage — overheating that opens the overload usually traces to a weak cap/relay or low voltage."
+          ],
+          "whenToCall": "It blows warm with the fan still running, briefly heats mid-cycle, or the compressor cuts out and returns after a rest — those point to de-icing, the air sensor, or the compressor overload, which are ours to test.",
+          "relatedParts": ["Temperature sensor", "Capacitor", "Compressor"]
+        }
+      ]
+    },
+    {
+      "id": "water-flow",
+      "title": "Seawater Flow & Strainers",
+      "shortTitle": "Water Flow",
+      "blurb": "Weak or no overboard discharge, strainer clogs, intake blockages.",
+      "jobCount": 736,
+      "accent": "ocean",
+      "symptoms": [
+        {
+          "id": "no-discharge",
+          "question": "There's no water coming out of the overboard discharge",
+          "summary": "This is the symptom where seawater flow genuinely IS the cause — no stream means no cooling water, and the unit will overheat and trip off (usually on a high-pressure HPF fault) to protect itself. Work the seawater side first here.",
+          "likelyCauses": [
+            { "cause": "Clogged sea strainer", "likelihood": "common" },
+            { "cause": "Blocked intake / growth at the through-hull", "likelihood": "common" },
+            { "cause": "Raw-water pump lost prime or air-locked (common when the waterline isn't a continuous uphill run)", "likelihood": "common" },
+            { "cause": "Closed seacock", "likelihood": "occasional" },
+            { "cause": "Failed raw-water pump", "likelihood": "occasional" }
+          ],
+          "checkYourself": [
+            "Confirm the seacock for the A/C intake is OPEN.",
+            "Cleaning the sea strainer is owner's discretion: only if you're comfortable working near below-waterline plumbing, CLOSE the A/C seacock first, then open and clean the strainer basket, and reopen the seacock when you're done. If that's not your thing, skip it and call us — never force it.",
+            "Look for marine growth or debris at the intake.",
+            "Do not run the unit with no flow — shut it off until flow is restored to protect the pump and unit."
+          ],
+          "whatWeDo": [
+            "Prime the system and confirm pump output.",
+            "Back-flush the intake and through-hull if blocked.",
+            "Test or rebuild/replace the raw-water pump if it won't prime."
+          ],
+          "whenToCall": "Strainer and seacock are clear but there's still no stream, or the pump runs but moves no water.",
+          "relatedParts": ["Sea strainer", "Raw water pump", "Hose / plumbing"]
+        },
+        {
+          "id": "weak-discharge",
+          "question": "The discharge stream is weak or sputtering",
+          "summary": "A weak or air-filled stream means reduced seawater flow — it may still cool now, but it's the lead-in to the high-pressure (HPF) shutdowns above. Catching it here prevents the trip later. A sputtering, air-filled stream points to a suction-side air leak; a steady-but-weak stream points to a partial blockage or a worn impeller.",
+          "likelyCauses": [
+            { "cause": "Partially clogged strainer or intake", "likelihood": "common" },
+            { "cause": "Worn pump impeller", "likelihood": "common" },
+            { "cause": "Air leak on the pump suction side (sputtering, air in the stream)", "likelihood": "occasional" }
+          ],
+          "checkYourself": [
+            "Note whether the stream is steady-but-weak (blockage/impeller) or sputtering with air (suction-side air leak) — that tells us where to look.",
+            "Check the hose clamps and connections between the seacock and pump for looseness.",
+            "Cleaning the sea strainer is owner's discretion — handle it if you're comfortable, otherwise leave it for us."
+          ],
+          "whatWeDo": [
+            "Inspect and replace the pump impeller if worn.",
+            "Pressure-check the suction side for air leaks.",
+            "Confirm flow rate meets the unit's spec."
+          ],
+          "whenToCall": "Flow stays weak after cleaning, or you see air bubbles in a clear strainer bowl while running.",
+          "relatedParts": ["Raw water pump", "Sea strainer", "Hose / plumbing"]
+        }
+      ]
+    },
+    {
+      "id": "water-intrusion",
+      "title": "Water in the Cabin / Drainage",
+      "shortTitle": "Water Leaks",
+      "blurb": "Dripping, condensate overflow, water near the unit or in the bilge.",
+      "jobCount": 420,
+      "accent": "ocean",
+      "symptoms": [
+        {
+          "id": "dripping-water",
+          "question": "Water is dripping from the unit or pooling near it",
+          "summary": "First tell us one thing: is the water fresh or salty? FRESH = condensation that isn't draining (a drainage problem, not a refrigerant or seawater fault). SALTY = a seawater leak — possibly a ruptured condenser coil — which is more serious. Most cabin water is fresh condensate from a blocked drain or a cracked pan.",
+          "likelyCauses": [
+            { "cause": "Clogged condensate drain line or pan (fresh water)", "likelihood": "common" },
+            { "cause": "Cracked drain pan — often from an over-torqued drain fitting (there's no water pressure there, so it only needs to be hand-tight)", "likelihood": "occasional" },
+            { "cause": "Drain pan overflowing because the boat is sitting at an angle", "likelihood": "occasional" },
+            { "cause": "Ruptured condenser coil leaking seawater (salty water — serious)", "likelihood": "rare" }
+          ],
+          "checkYourself": [
+            "First, taste/feel: is the water fresh or salty? Tell us — it changes everything.",
+            "Find the condensate pan under the unit and check it isn't full or blocked.",
+            "Clear the drain-line outlet if you can reach it safely.",
+            "If water is near electrical components, switch the unit off at the breaker and call."
+          ],
+          "whatWeDo": [
+            "Flush the drain line and pan, and confirm it drains at the boat's normal trim.",
+            "Re-seal or replace a cracked pan / drain fitting — hand-tight, since the line carries no pressure.",
+            "Pressure-test the condenser coil if the water is salty."
+          ],
+          "whenToCall": "The water is salty, it returns quickly after clearing the drain, or it's near electrical components.",
+          "relatedParts": ["Hose / plumbing", "Condenser coil"]
+        }
+      ]
+    },
+    {
+      "id": "controls-power",
+      "title": "Display, Controls & Power",
+      "shortTitle": "Display & Power",
+      "blurb": "Unit won't turn on, display is blank, or it shows a fault / error code.",
+      "jobCount": 1405,
+      "accent": "signal",
+      "symptoms": [
+        {
+          "id": "wont-turn-on",
+          "question": "The unit won't turn on / the display is blank",
+          "summary": "A blank display almost always means a power problem (tripped breaker or lost shore/genset power) or a display-cable connection — usually quick to sort out. If power is confirmed but it stays dark, the usual culprits are the display cable or a board hit by a voltage spike.",
+          "likelyCauses": [
+            { "cause": "Tripped A/C breaker", "likelihood": "common" },
+            { "cause": "No shore/generator power to the A/C panel", "likelihood": "common" },
+            { "cause": "8-pin display cable not making contact — unplugged, dirty, or bent/broken pins", "likelihood": "occasional" },
+            { "cause": "The display/keypad itself has failed", "likelihood": "occasional" },
+            { "cause": "Board surge protector (MOV) burnt open by a voltage spike", "likelihood": "occasional" },
+            { "cause": "Failed control board", "likelihood": "occasional" }
+          ],
+          "checkYourself": [
+            "Confirm shore power or the generator is on and the main A/C breaker is set.",
+            "Reset the dedicated breaker for that unit.",
+            "With power OFF, check the display cable plug is fully seated and the pins aren't bent or corroded.",
+            "Test the keypad: if another cabin's unit uses the same type of display, swap that keypad onto this unit. If it powers up with the borrowed keypad, the original display is the problem."
+          ],
+          "whatWeDo": [
+            "Verify voltage at the unit and control board.",
+            "Inspect/replace the 8-pin display cable and test the display.",
+            "Check the board's surge protection (a voltage spike can burn the MOV) and replace the board if it has failed."
+          ],
+          "whenToCall": "Power is confirmed at the panel but the display stays dark, or you suspect the boat took a voltage spike/surge.",
+          "relatedParts": ["Display / control head", "Display cable", "Contactor / relay"]
+        },
+        {
+          "id": "fault-code",
+          "question": "The display shows a fault or error code (HPF, LPF, ASF, LAC, FIL, PLF)",
+          "summary": "Dometic/Cruisair/Marine Air controls (like the Elite) show a short letter code when the unit shuts down to protect itself — each maps to a specific cause. After four straight HPF, LPF, or PLF faults the control locks out until it's reset.",
+          "likelyCauses": [
+            { "cause": "HPF — high refrigerant pressure: almost always restricted seawater flow (clogged strainer, closed seacock, kinked hose, or a weak pump)", "likelihood": "common" },
+            { "cause": "FIL — filter reminder: the return-air filter just needs cleaning. Not a failure.", "likelihood": "common" },
+            { "cause": "LPF — low refrigerant pressure: low charge, or very cold seawater / return air (10-minute shutdown delay)", "likelihood": "occasional" },
+            { "cause": "ASF — air sensor failure: failed display air sensor or a loose/damaged display cable", "likelihood": "occasional" },
+            { "cause": "LAC — low AC voltage: supply voltage too low (brownout or shore-power problem)", "likelihood": "occasional" },
+            { "cause": "PLF — high water temperature in the condenser coil", "likelihood": "rare" }
+          ],
+          "checkYourself": [
+            "Write down the exact letters shown — HPF, LPF, ASF, LAC, FIL, or PLF — each points to a different cause.",
+            "FIL just means clean the return-air filter, then reset the filter reminder. No service call needed.",
+            "For HPF (the most common), check seawater flow and clean the strainer first — that's the cause the large majority of the time.",
+            "If the unit locked out after repeated faults, an Elite-type control clears with Power OFF, then Power ON. If it faults again, leave it for us."
+          ],
+          "whatWeDo": [
+            "Read the code and confirm the real root cause — flow, refrigerant charge, sensor, or voltage.",
+            "Fix what's behind it: restore seawater flow, leak-test and recharge, or replace a failed sensor or display cable.",
+            "Clear the lockout properly and verify pressures and temperatures afterward."
+          ],
+          "whenToCall": "Any code that comes back after one reset, an HPF/LPF that won't clear after the strainer is clean, or a control showing 'Call For Service.'",
+          "relatedParts": ["Display / control head", "Temperature sensor", "Refrigerant"]
+        }
+      ]
+    },
+    {
+      "id": "pump",
+      "title": "Pump Problems",
+      "shortTitle": "Pumps",
+      "blurb": "Raw-water pump not running, not priming, or noisy.",
+      "jobCount": 784,
+      "accent": "ocean",
+      "symptoms": [
+        {
+          "id": "pump-not-running",
+          "question": "The seawater pump isn't running",
+          "summary": "First tell the two apart: a SILENT pump is an electrical problem (power, relay, or motor); a pump that RUNS but moves no water is a prime/air-lock or blockage — see 'no water at the discharge.' This section is the silent one. If the pump never starts, the unit loses cooling water and trips off.",
+          "likelyCauses": [
+            { "cause": "Tripped pump breaker or blown fuse", "likelihood": "common" },
+            { "cause": "Failed pump relay or contactor", "likelihood": "occasional" },
+            { "cause": "Seized or burned-out pump motor (often hums but won't turn)", "likelihood": "occasional" }
+          ],
+          "checkYourself": [
+            "Listen for the pump when the A/C starts a cooling cycle — silent, humming, or running?",
+            "Check the pump's own breaker/fuse and reset it once.",
+            "Don't keep cycling the unit if the pump won't run — that can overheat a stalled motor."
+          ],
+          "whatWeDo": [
+            "Confirm voltage to the pump and test the relay/contactor.",
+            "Test the pump motor and replace if seized or burned out.",
+            "Re-prime and confirm flow once power is restored."
+          ],
+          "whenToCall": "The pump is silent with the breaker set, or it hums but doesn't run.",
+          "relatedParts": ["Raw water pump", "Contactor / relay"]
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "title": "Noises & Vibration",
+      "shortTitle": "Noises",
+      "blurb": "New rattles, squeals, or vibration from the unit or pump.",
+      "jobCount": 92,
+      "accent": "signal",
+      "symptoms": [
+        {
+          "id": "new-noise",
+          "question": "The unit is making a new noise",
+          "summary": "The kind of noise narrows it fast: a RATTLE or buzz is usually something loose (grille, panel, ducting); a SCRAPING or whirring is debris against the blower wheel; a GRINDING or SQUEAL is a bearing starting to fail in the blower or pump — that one's worth catching early before it seizes.",
+          "likelyCauses": [
+            { "cause": "Loose mounting, ducting, grille, or panel vibrating (rattle/buzz)", "likelihood": "common" },
+            { "cause": "Debris against the blower wheel (scraping/whirring)", "likelihood": "occasional" },
+            { "cause": "Worn pump or blower bearing (grinding/squeal)", "likelihood": "occasional" }
+          ],
+          "checkYourself": [
+            "Note when the noise happens — startup, while cooling, or all the time.",
+            "Check for loose grilles, panels, or ducting you can reach and safely snug up.",
+            "Describe the noise (rattle, scrape, squeal, grinding) — it tells us where to look."
+          ],
+          "whatWeDo": [
+            "Locate the source and secure or isolate the loose component.",
+            "Inspect the blower wheel for debris and the blower/pump bearings for wear."
+          ],
+          "whenToCall": "Grinding or squealing (bearing wear) — sooner is cheaper than later, before it seizes.",
+          "relatedParts": ["Raw water pump", "Blower wheel"]
+        }
+      ]
+    }
+  ]
+}

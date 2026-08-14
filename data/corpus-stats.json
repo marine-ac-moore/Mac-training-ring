@@ -1,0 +1,409 @@
+{
+  "source": "/Users/macandmoore/Documents/BoogieVault/boogie/parts_calendar_corpus_2019-2026.txt",
+  "total_events": 7314,
+  "field_events_analyzed": 3642,
+  "symptom_themes": [
+    {
+      "key": "refrigerant_charging",
+      "count": 1522,
+      "evidence": [
+        {
+          "date": "2021-05-07",
+          "vessel": "Marque 17th St condos x",
+          "quote": "Found system was not blowing cold and pressure tested system when pressure testing found unit completely out of refrigerant"
+        },
+        {
+          "date": "2021-05-11",
+          "vessel": "Treichel flush moon wake x",
+          "quote": "Charged unit to specs"
+        },
+        {
+          "date": "2021-05-11",
+          "vessel": "Outta here 48 Viking Treichel trouble shoot x",
+          "quote": "Found salon unit low on gas charged unit to specs and looked for leaks no leaks found out leak stop in system"
+        },
+        {
+          "date": "2021-05-12",
+          "vessel": "Triechel flush x",
+          "quote": "Cleaned out thru hole"
+        },
+        {
+          "date": "2021-05-13",
+          "vessel": "Mucho Mas ref and check ac old Eskimo plumbing removed x",
+          "quote": "Found ac system shutting off on high pressure"
+        },
+        {
+          "date": "2021-05-14",
+          "vessel": "Night star flush x",
+          "quote": "Found multiple units shutting off on high pressure"
+        }
+      ]
+    },
+    {
+      "key": "electrical_controls",
+      "count": 1405,
+      "evidence": [
+        {
+          "date": "2021-05-03",
+          "vessel": "Chris 105 mangusta",
+          "quote": "Found port units to have American blowers with single speed voltage control (do not work with frigid control )"
+        },
+        {
+          "date": "2021-05-03",
+          "vessel": "Yacht management Scott harmony replace port strm control board x",
+          "quote": "Installed new circuit board"
+        },
+        {
+          "date": "2021-05-03",
+          "vessel": "Tucker tales o",
+          "quote": "Found Eskimo shutting off on oca code"
+        },
+        {
+          "date": "2021-05-06",
+          "vessel": "Ted mucho Mas x",
+          "quote": "installed in cabinet"
+        },
+        {
+          "date": "2021-05-07",
+          "vessel": "Marque 17th St condos x",
+          "quote": "Found system was not blowing cold and pressure tested system when pressure testing found unit completely out of refrigerant"
+        },
+        {
+          "date": "2021-05-07",
+          "vessel": "Treichel moonracer inspect fridge",
+          "quote": "Found power at unit and control telling unit to run"
+        }
+      ]
+    },
+    {
+      "key": "pump_failure",
+      "count": 784,
+      "evidence": [
+        {
+          "date": "2021-05-10",
+          "vessel": "2 dream vip strm /master strm replacement Rosa services x",
+          "quote": "Tested both units systems are cooling properly at this time"
+        },
+        {
+          "date": "2021-05-11",
+          "vessel": "Replace pump 2 dream Roaa services x",
+          "quote": "Replaced pump crew ac"
+        },
+        {
+          "date": "2021-05-12",
+          "vessel": "Triechel flush x",
+          "quote": "Cleaned out thru hole"
+        },
+        {
+          "date": "2021-05-13",
+          "vessel": "Mucho Mas ref and check ac old Eskimo plumbing removed x",
+          "quote": "Found ac system shutting off on high pressure"
+        },
+        {
+          "date": "2021-05-19",
+          "vessel": "Full circle x",
+          "quote": "Found unit low on refrigerant"
+        },
+        {
+          "date": "2021-05-25",
+          "vessel": "Namaste x",
+          "quote": "Found chiller system off"
+        }
+      ]
+    },
+    {
+      "key": "raw_water_flow",
+      "count": 736,
+      "evidence": [
+        {
+          "date": "2021-05-10",
+          "vessel": "Off the hook mc5 x",
+          "quote": "Found chiller 1 fsn fault"
+        },
+        {
+          "date": "2021-05-12",
+          "vessel": "Triechel flush x",
+          "quote": "Cleaned out thru hole"
+        },
+        {
+          "date": "2021-05-13",
+          "vessel": "Mucho Mas ref and check ac old Eskimo plumbing removed x",
+          "quote": "Found ac system shutting off on high pressure"
+        },
+        {
+          "date": "2021-05-14",
+          "vessel": "Night star flush x",
+          "quote": "Found multiple units shutting off on high pressure"
+        },
+        {
+          "date": "2021-05-15",
+          "vessel": "40 Galio shady 6317 x",
+          "quote": "Cleaned sea strainer"
+        },
+        {
+          "date": "2021-05-19",
+          "vessel": "Full circle x",
+          "quote": "Found unit low on refrigerant"
+        }
+      ]
+    },
+    {
+      "key": "no_or_weak_cooling",
+      "count": 596,
+      "evidence": [
+        {
+          "date": "2021-05-07",
+          "vessel": "Marque 17th St condos x",
+          "quote": "Found system was not blowing cold and pressure tested system when pressure testing found unit completely out of refrigerant"
+        },
+        {
+          "date": "2021-05-10",
+          "vessel": "2 dream vip strm /master strm replacement Rosa services x",
+          "quote": "Tested both units systems are cooling properly at this time"
+        },
+        {
+          "date": "2021-05-10",
+          "vessel": "Off the hook mc5 x",
+          "quote": "Found chiller 1 fsn fault"
+        },
+        {
+          "date": "2021-05-11",
+          "vessel": "Treichel flush moon wake x",
+          "quote": "Charged unit to specs"
+        },
+        {
+          "date": "2021-05-12",
+          "vessel": "Triechel flush x",
+          "quote": "Cleaned out thru hole"
+        },
+        {
+          "date": "2021-05-13",
+          "vessel": "Mucho Mas ref and check ac old Eskimo plumbing removed x",
+          "quote": "Found ac system shutting off on high pressure"
+        }
+      ]
+    },
+    {
+      "key": "drain_water_intrusion",
+      "count": 420,
+      "evidence": [
+        {
+          "date": "2021-05-06",
+          "vessel": "Ted mucho Mas x",
+          "quote": "installed in cabinet"
+        },
+        {
+          "date": "2021-05-10",
+          "vessel": "2 dream vip strm /master strm replacement Rosa services x",
+          "quote": "Tested both units systems are cooling properly at this time"
+        },
+        {
+          "date": "2021-05-12",
+          "vessel": "48 tiara guest strm overflow drain x",
+          "quote": "Found master strm ruptured condenser coil"
+        },
+        {
+          "date": "2021-05-14",
+          "vessel": "48 tiara x",
+          "quote": "Cleared drain on strb salon ac"
+        },
+        {
+          "date": "2021-05-24",
+          "vessel": "Bill Myers x",
+          "quote": "Installed new blower in strbd"
+        },
+        {
+          "date": "2021-06-10",
+          "vessel": "Ricks boat x",
+          "quote": "Installed drain lines"
+        }
+      ]
+    },
+    {
+      "key": "sensor_issues",
+      "count": 361,
+      "evidence": [
+        {
+          "date": "2021-05-03",
+          "vessel": "Tucker tales o",
+          "quote": "Found Eskimo shutting off on oca code"
+        },
+        {
+          "date": "2021-05-06",
+          "vessel": "Ted mucho Mas x",
+          "quote": "installed in cabinet"
+        },
+        {
+          "date": "2021-05-07",
+          "vessel": "Overblue x",
+          "quote": "Found suction line slightly frozen"
+        },
+        {
+          "date": "2021-05-10",
+          "vessel": "Off the hook mc5 x",
+          "quote": "Found chiller 1 fsn fault"
+        },
+        {
+          "date": "2021-05-27",
+          "vessel": "Off the hook / 670 feretti hid - xfaf67031819 x",
+          "quote": "Found temp sensors misreading and causing system to overrun and freeze up along with system running high discharge pressures"
+        },
+        {
+          "date": "2021-06-11",
+          "vessel": "80 Hatteras off the hook x",
+          "quote": "Found master stateroom triggering pump when unit would shut off and not calling for pump when unit would come on shutting unit off on hpf"
+        }
+      ]
+    },
+    {
+      "key": "compressor",
+      "count": 315,
+      "evidence": [
+        {
+          "date": "2021-05-07",
+          "vessel": "Marque 17th St condos x",
+          "quote": "Found system was not blowing cold and pressure tested system when pressure testing found unit completely out of refrigerant"
+        },
+        {
+          "date": "2021-05-20",
+          "vessel": "Replace fridge on moonracer / Treichel marine x",
+          "quote": "Tested after deck refrigeration and found to have power but not operational"
+        },
+        {
+          "date": "2021-05-26",
+          "vessel": "68 princess strb guest inop/annual services x",
+          "quote": "Found strbd stateroom compressor shutting off immediately on start up upon troubleshooting found relay had gone bad tested with old relay needs to be replaced"
+        },
+        {
+          "date": "2021-06-21",
+          "vessel": "Three wishes x",
+          "quote": "Found fwd stateroom compressor not coming on tested capacitors relay and overload components are working properly"
+        },
+        {
+          "date": "2021-06-22",
+          "vessel": "Three wishes x",
+          "quote": "Tested unit found unit running at specs but keypad glitching out and non responsive"
+        },
+        {
+          "date": "2021-07-14",
+          "vessel": "Namaste",
+          "quote": "Found insulation on galley and crew quarters air handlers not sealed and insulating properly causing excess condensation"
+        }
+      ]
+    },
+    {
+      "key": "noise_vibration",
+      "count": 92,
+      "evidence": [
+        {
+          "date": "2021-06-16",
+          "vessel": "Yacht 360 hat gio house",
+          "quote": "Found port side salon blower extremely loud when running"
+        },
+        {
+          "date": "2021-10-07",
+          "vessel": "Full circle salon blower loud . Blockage on port side . X",
+          "quote": "Found overboard restricted and backing up to vent drain"
+        },
+        {
+          "date": "2021-11-20",
+          "vessel": "Justin yacht 360 x",
+          "quote": "Found salon blower bad needs to be replaced took model and serial"
+        },
+        {
+          "date": "2022-01-11",
+          "vessel": "Brook ocean Alexander x",
+          "quote": "Found port strm blower wine"
+        },
+        {
+          "date": "2021-04-08",
+          "vessel": "Captech Miami freezer",
+          "quote": "Found galley freezer off"
+        },
+        {
+          "date": "2022-08-05",
+          "vessel": "Lebrava x",
+          "quote": "Found chiller 2 running slightly high head pressures"
+        }
+      ]
+    },
+    {
+      "key": "heat_mode",
+      "count": 51,
+      "evidence": [
+        {
+          "date": "2021-12-04",
+          "vessel": "68 predator x",
+          "quote": "Found restriction in condenser coil in master stateroom"
+        },
+        {
+          "date": "2021-03-17",
+          "vessel": "Alaskan reversing valve x",
+          "quote": "Tested & unit is working properly at this time"
+        },
+        {
+          "date": "2022-06-23",
+          "vessel": "Woos time cockpit freezer x",
+          "quote": "Found cockpit freezer in heat mode"
+        },
+        {
+          "date": "2022-08-24",
+          "vessel": "Skull duggary x",
+          "quote": "Found comp not pumping down , revesing valve not operating properly and freezing starting at accumulation tank , signs of restrictions"
+        },
+        {
+          "date": "2022-09-01",
+          "vessel": "Gio care x",
+          "quote": "Found no water flow to port side air con system"
+        },
+        {
+          "date": "2022-09-22",
+          "vessel": "Johnathan Brandon 68 ocean view x",
+          "quote": "Found boat to be cool inside but not at temp"
+        }
+      ]
+    }
+  ],
+  "parts_frequency": [
+    {
+      "part": "Hose / plumbing",
+      "count": 1136
+    },
+    {
+      "part": "Raw water pump",
+      "count": 787
+    },
+    {
+      "part": "Sea strainer",
+      "count": 483
+    },
+    {
+      "part": "Refrigerant",
+      "count": 413
+    },
+    {
+      "part": "Temperature sensor",
+      "count": 358
+    },
+    {
+      "part": "Compressor",
+      "count": 301
+    },
+    {
+      "part": "Display / control head",
+      "count": 257
+    },
+    {
+      "part": "Capacitor",
+      "count": 221
+    },
+    {
+      "part": "Contactor / relay",
+      "count": 159
+    },
+    {
+      "part": "Reversing valve",
+      "count": 30
+    }
+  ]
+}

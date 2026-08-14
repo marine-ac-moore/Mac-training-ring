@@ -1,0 +1,694 @@
+{
+  "intro": "Los controles de aire acondicionado y refrigeración marina muestran un código corto cuando el sistema se apaga para protegerse. Busque su control a continuación para ver qué significa cada código y qué es seguro revisar. Cuando un código apunta a electricidad, refrigerante o plomería por debajo de la línea de flotación, lo más seguro es siempre llamarnos.",
+  "sourceNote": "",
+  "needsManual": [
+    {
+      "brand": "Aqua Air",
+      "note": "Todavía no hay ningún manual de Aqua Air en nuestra biblioteca de referencia — no publicamos códigos que no podamos verificar. Damos servicio a estos en persona; los códigos se agregarán una vez que tengamos el manual de fábrica."
+    },
+    {
+      "brand": "Isotherm (Indel Webasto)",
+      "note": "Todavía no está en nuestra biblioteca de referencia — cobertura pendiente del manual de fábrica."
+    },
+    {
+      "brand": "Vitrifrigo",
+      "note": "Todavía no está en nuestra biblioteca de referencia — cobertura pendiente del manual de fábrica."
+    },
+    {
+      "brand": "Flow Marine / Micro Air (FX-2)",
+      "note": "Tenemos el manual de la placa de control FX-2, pero la lista de códigos de falla que se muestran está en el manual de la pantalla EasyTouch, que todavía no tenemos. Se conoce el comportamiento de la placa; los códigos en pantalla están pendientes."
+    }
+  ],
+  "groups": [
+    {
+      "id": "dx-controls",
+      "title": "Controles autónomos y de manejadora de aire (DX)",
+      "blurb": "La pantalla de cabina en la mayoría de las unidades de expansión directa — Dometic, Cruisair, Marine Air.",
+      "accent": "ice",
+      "controls": [
+        {
+          "id": "elite",
+          "brand": "Dometic / Cruisair / Marine Air",
+          "name": "Elite",
+          "appliesTo": "Unidades autónomas DX y manejadoras de aire",
+          "source": "Dometic Elite Control Manual L-2230",
+          "reset": "Después de cuatro fallas HPF, LPF o PLF seguidas, el control se bloquea. Para reiniciar: presione Power para apagar (OFF), luego Power para encender (ON). Si vuelve a fallar, déjelo para nosotros.",
+          "codes": [
+            {
+              "code": "HPF",
+              "meaning": "Alta presión de refrigerante (enfriamiento)",
+              "ownerCheck": "Casi siempre es flujo de agua de mar restringido — confirme que la toma de mar (seacock) esté abierta, limpie el filtro y verifique que haya una descarga fuerte al exterior."
+            },
+            {
+              "code": "LPF",
+              "meaning": "Baja presión de refrigerante (retardo de apagado de 10 min)",
+              "ownerCheck": "Verifique el flujo de aire de retorno (filtro/rejilla). Sospecha de carga baja = llámenos."
+            },
+            {
+              "code": "ASF",
+              "meaning": "Falla del sensor de aire",
+              "ownerCheck": "Sensor de pantalla fallado o un cable de pantalla suelto/dañado — llámenos."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Bajo voltaje de CA (caída de tensión)",
+              "ownerCheck": "Verifique que la energía de muelle/generador sea estable y que el interruptor esté activado."
+            },
+            {
+              "code": "FIL",
+              "meaning": "Recordatorio de filtro",
+              "ownerCheck": "Solo limpie el filtro de aire de retorno, luego reinicie el recordatorio. No es una falla."
+            },
+            {
+              "code": "PLF",
+              "meaning": "Alta temperatura del agua del condensador (Pump Sentry)",
+              "ownerCheck": "Confirme el flujo de agua de mar — toma de mar abierta, filtro limpio, descarga constante."
+            },
+            {
+              "code": "LC",
+              "meaning": "Teclado BLOQUEADO — no es una falla. Cada botón se ignora, por lo que la unidad parece muerta/sin respuesta (una falsa alarma muy común).",
+              "ownerCheck": "Desbloquéelo: presione los botones Up, Down y Fan todos al mismo tiempo. 'UL' parpadea para confirmar que está desbloqueado, y el teclado vuelve a funcionar. (Los mismos tres botones lo vuelven a bloquear.)"
+            }
+          ]
+        },
+        {
+          "id": "captouch",
+          "brand": "Dometic / Cruisair / Marine Air",
+          "name": "CapTouch",
+          "appliesTo": "Control de cabina autónomo DX y de agua refrigerada (pantalla táctil)",
+          "source": "Dometic CapTouch Manual L-5119",
+          "reset": "De la misma familia que Elite — se bloquea después de cuatro fallas HPF/LPF/PLF consecutivas; reinicie con OFF y luego ON.",
+          "codes": [
+            {
+              "code": "ASF",
+              "meaning": "Falla del sensor de aire",
+              "ownerCheck": "Sensor o cable de pantalla — llámenos."
+            },
+            {
+              "code": "FIL",
+              "meaning": "El filtro necesita limpieza",
+              "ownerCheck": "Limpie el filtro y la rejilla, luego reinicie el temporizador del filtro."
+            },
+            {
+              "code": "HPF",
+              "meaning": "Alta presión de refrigerante (no se usa en Calefacción)",
+              "ownerCheck": "Elimine las obstrucciones del aire de retorno y confirme el flujo de agua de mar."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Bajo voltaje de CA",
+              "ownerCheck": "Verifique el voltaje de suministro; se bloquea después de la 4.ª falla de bajo voltaje."
+            },
+            {
+              "code": "LPF",
+              "meaning": "Baja presión de refrigerante (retardo de 10 min)",
+              "ownerCheck": "Verifique el flujo de aire de retorno; sospecha de carga baja = llámenos."
+            },
+            {
+              "code": "PLF",
+              "meaning": "Alta temp. del agua del condensador / bajo flujo de la bomba",
+              "ownerCheck": "Confirme el flujo de agua de mar — toma de mar, filtro, descarga."
+            }
+          ]
+        },
+        {
+          "id": "smx",
+          "brand": "Cruisair / Marine Air",
+          "name": "SMX / SMX-II",
+          "appliesTo": "Unidades autónomas DX y manejadoras de aire (teclados SMX)",
+          "source": "SMX II / SMX Online Net Owner's Manual",
+          "reset": "Los apagados por falla son sostenidos — la unidad permanece apagada incluso después de que la condición se resuelva. Para borrar un código parpadeante: presione OFF. El teclado muestra 'LC' cuando está bloqueado (no es una falla) — desbloquéelo con LOCK, luego OFF + RESUME.",
+          "codes": [
+            {
+              "code": "HI/PS",
+              "meaning": "Alta presión de descarga (~400–425 PSI) — usualmente falla de la bomba o pérdida de flujo de agua",
+              "ownerCheck": "Confirme que la toma de mar esté abierta, el filtro limpio, la descarga fuerte. Reintenta 3 veces y luego permanece apagada hasta que se reinicie."
+            },
+            {
+              "code": "LO/PS",
+              "meaning": "Baja presión de succión — pérdida de gas, o en calefacción el agua está demasiado fría",
+              "ownerCheck": "Verifique el flujo de aire de retorno (enfriamiento) o la temperatura del agua de mar (calefacción). Sospecha de carga baja = llámenos."
+            },
+            {
+              "code": "LO/AC",
+              "meaning": "Bajo voltaje de operación (menos de 100V / 200V por 3+ min)",
+              "ownerCheck": "Verifique si hay una caída de tensión o un circuito sobrecargado; confirme un voltaje de suministro estable."
+            },
+            {
+              "code": "PE",
+              "meaning": "Error de programa en el software",
+              "ownerCheck": "Falla del control — llámenos."
+            }
+          ]
+        },
+        {
+          "id": "vmd25",
+          "brand": "Marine Air",
+          "name": "VMD 2.5",
+          "appliesTo": "Unidades autónomas DX y de velocidad variable (VFD) (pantalla táctil, en red)",
+          "source": "Dometic VMD 2.5 Display Manual (P/N 4445103927)",
+          "reset": "Las alarmas se muestran por nombre en el indicador de Alarma — tóquelo para leer la alarma, toque CLR para borrarla. Borrar el aviso no soluciona la causa; vuelve a aparecer hasta que se resuelva el problema subyacente.",
+          "codes": [
+            {
+              "code": "High Discharge Pressure",
+              "meaning": "Flujo de agua de mar obstruido/bloqueado, condensador sucio o bomba con bolsa de aire",
+              "ownerCheck": "Confirme que la toma de mar esté abierta y el agua fluyendo, limpie el filtro, verifique que haya una descarga constante."
+            },
+            {
+              "code": "Low Suction Pressure",
+              "meaning": "Aire de retorno demasiado frío (necesita ≥65°F) o restringido",
+              "ownerCheck": "Elimine las obstrucciones del aire de retorno, limpie el filtro y la rejilla."
+            },
+            {
+              "code": "AC Low Voltage / AC High Voltage",
+              "meaning": "Voltaje de suministro demasiado bajo / demasiado alto",
+              "ownerCheck": "Verifique el voltaje en la fuente de alimentación; si persiste, llámenos."
+            },
+            {
+              "code": "Low Refrigerant",
+              "meaning": "El sistema ha perdido refrigerante",
+              "ownerCheck": "Llámenos — solo trabajo con refrigerante."
+            },
+            {
+              "code": "High VFD Temperature",
+              "meaning": "El flujo de aire al disipador de calor del variador está bloqueado",
+              "ownerCheck": "Retire cualquier objeto que bloquee la trayectoria del flujo de aire de enfriamiento."
+            },
+            {
+              "code": "Filter",
+              "meaning": "Temporizador del filtro alcanzado",
+              "ownerCheck": "Limpie/reemplace el filtro y reinicie las Horas del Filtro."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chiller-controls",
+      "title": "Controles de agua templada y enfriadores (chillers)",
+      "blurb": "Controles maestros en sistemas de agua refrigerada — TWLC, DDC, CWMC, Q-Logic, PLC.",
+      "accent": "ocean",
+      "controls": [
+        {
+          "id": "twlc",
+          "brand": "Cruisair",
+          "name": "TWLC (Tempered Water Logic Control)",
+          "appliesTo": "Sistemas enfriadores de agua templada Cruisair (hasta 6 enfriadores)",
+          "source": "Cruisair TWLC Manual L-2199",
+          "reset": "Un enfriador se bloquea a sí mismo después de fallas repetidas; después de tres bloqueos en 48 horas la pantalla muestra 'Call For Service' y no se puede volver a habilitar. Ese desbloqueo es un procedimiento de distribuidor/fábrica — llámenos. Siempre solucionamos primero la falla recurrente o se vuelve a bloquear.",
+          "codes": [
+            {
+              "code": "Flow Switch",
+              "meaning": "Pérdida de flujo de agua del circuito (se bloquea después de 5)",
+              "ownerCheck": "Confirme que la bomba del circuito esté funcionando, las válvulas abiertas, los filtros limpios; purgue el aire del circuito."
+            },
+            {
+              "code": "High Discharge",
+              "meaning": "Alta presión de descarga",
+              "ownerCheck": "Confirme el flujo de agua de mar (enfriamiento) — toma de mar, filtro, bomba."
+            },
+            {
+              "code": "Low Suction",
+              "meaning": "Baja presión de succión",
+              "ownerCheck": "Confirme el flujo del circuito (enfriamiento) / flujo de agua de mar (calefacción); las presiones = llámenos."
+            },
+            {
+              "code": "Low AC Voltage",
+              "meaning": "Voltaje de control demasiado bajo por 2+ min",
+              "ownerCheck": "Verifique un voltaje de suministro estable y el interruptor."
+            },
+            {
+              "code": "Loop High/Low Temp",
+              "meaning": "Salida de agua del circuito demasiado caliente (130°F) o demasiado fría (37°F)",
+              "ownerCheck": "Confirme el flujo del circuito; verifique la mezcla de glicol/agua."
+            },
+            {
+              "code": "...Probe faults",
+              "meaning": "Un sensor de temperatura se abrió/cortocircuitó/fuera de rango",
+              "ownerCheck": "Reemplazamos el sensor afectado — llámenos."
+            }
+          ]
+        },
+        {
+          "id": "ddc",
+          "brand": "Marine Air",
+          "name": "DDC (Digital Diagnostic Control)",
+          "appliesTo": "Conjuntos modulares de enfriadores / enfriadores MCW",
+          "source": "Dometic DDC Manual L-2281",
+          "reset": "Bloquea el compresor después de cuatro fallas HiP o LoP seguidas en un ciclo. Reinicie cambiando el modo a Off y luego de nuevo a Cool/Heat (o apague y encienda).",
+          "codes": [
+            {
+              "code": "HiP",
+              "meaning": "Alta presión de refrigerante",
+              "ownerCheck": "Confirme el flujo de agua de mar: grifo de fondo, filtro, bomba."
+            },
+            {
+              "code": "LoP",
+              "meaning": "Baja presión de refrigerante (retardo de 10 min)",
+              "ownerCheck": "Confirme el flujo de agua fría/circuito; refrigerante = llámenos."
+            },
+            {
+              "code": "FLO",
+              "meaning": "Fallo de flujo de agua fría",
+              "ownerCheck": "Confirme que la bomba de circulación funcione, las válvulas estén abiertas y el filtro limpio; purgue el aire."
+            },
+            {
+              "code": "FrE",
+              "meaning": "Termostato de congelación: agua de suministro por debajo de 38°F",
+              "ownerCheck": "Confirme un flujo de agua fría adecuado y la mezcla de glicol."
+            },
+            {
+              "code": "HiL",
+              "meaning": "Límite de agua alta (suministro por encima de 125°F en calefacción)",
+              "ownerCheck": "Posible válvula inversora atascada o calor descontrolado: llámenos."
+            },
+            {
+              "code": "Sen / FSn / HSn",
+              "meaning": "Falló un sensor de temperatura del agua",
+              "ownerCheck": "Nosotros reemplazamos el sensor: llámenos."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Bajo voltaje de AC (retardo de 10 min)",
+              "ownerCheck": "Verifique el voltaje de suministro y el disyuntor."
+            }
+          ]
+        },
+        {
+          "id": "cwmc",
+          "brand": "Marine Air",
+          "name": "CWMC (Chilled Water Master Control)",
+          "appliesTo": "Sistemas de agua fría de múltiples etapas (hasta 6 módulos DDC)",
+          "source": "Dometic CWMC Manual L-2282",
+          "reset": "Informa los códigos DDC (arriba) por etapa. Un LED de Service-Required fijo indica un fallo; uno parpadeante indica que una etapa está bloqueada por un fallo fatal (4 consecutivos). Reinicie una etapa con el botón SELECT después de corregir el fallo.",
+          "codes": [
+            {
+              "code": "(per-stage DDC codes)",
+              "meaning": "Muestra HiP/LoP/FLO/FrE/HiL/Sen/LAC para cualquier etapa que haya fallado",
+              "ownerCheck": "Las mismas verificaciones que los códigos DDC anteriores; anote qué etapa está marcada."
+            }
+          ]
+        },
+        {
+          "id": "qlogic",
+          "brand": "Cruisair / Marine Air",
+          "name": "Q-Logic (Q3 / Qht)",
+          "appliesTo": "Controles de cabina del manejador de aire de agua templada",
+          "source": "Q-Logic TW Manual L-2962",
+          "reset": "Cancele un fallo presionando MODE (Q3) o POWER (Qht). El 'LC/UL' del teclado es solo el bloqueo del teclado (MODE + UP + FAN para alternar), no un fallo.",
+          "codes": [
+            {
+              "code": "IL / - -",
+              "meaning": "Falló el sensor de agua del circuito (abierto/corto): sin funcionamiento hasta el reinicio",
+              "ownerCheck": "Vuelva a colocar el conector del sensor de agua del circuito; presione MODE/POWER para reiniciar. De lo contrario, llámenos."
+            },
+            {
+              "code": "IS / - -",
+              "meaning": "Fallo del sensor de temperatura interior",
+              "ownerCheck": "Vuelva a colocar el conector del sensor de temperatura interior; aún se permite el funcionamiento de emergencia."
+            },
+            {
+              "code": "Ar / FL",
+              "meaning": "El filtro de aire de retorno necesita limpieza",
+              "ownerCheck": "Limpie/reemplace el filtro; borre con FAN + UP + DOWN."
+            },
+            {
+              "code": "OU / OL / HS",
+              "meaning": "Sensor opcional exterior / de circuito / de humedad no instalado o averiado",
+              "ownerCheck": "Informativo: verifique que el sensor opcional esté conectado, o ignórelo si no está instalado."
+            }
+          ]
+        },
+        {
+          "id": "plc",
+          "brand": "Dometic",
+          "name": "PLC Chiller Control / FAMU",
+          "appliesTo": "Plantas enfriadoras secuenciadas por PLC y unidades de aire fresco de reposición (PGD1 / pantalla táctil)",
+          "source": "Dometic PLC L-3388 / Basic PLC L-3527 / FAMU P/N 341819",
+          "reset": "Alarmas con nombre (sin códigos cortos). El botón Alarm parpadea en rojo: manténgalo presionado ~3 segundos para borrarlo después de corregir el fallo. Los fallos de flujo (3 en 30 min) bloquean el sistema y requieren un reinicio manual.",
+          "codes": [
+            {
+              "code": "CW Flow / SW Flow",
+              "meaning": "Pérdida de flujo de agua fría o de agua de mar",
+              "ownerCheck": "Confirme que la bomba correspondiente funcione, las válvulas estén abiertas y el filtro limpio; purgue el aire."
+            },
+            {
+              "code": "HP / LP",
+              "meaning": "Interruptor de alta / baja presión de refrigerante activado",
+              "ownerCheck": "HP → flujo de agua de mar; LP → flujo de agua fría / llámenos para el refrigerante."
+            },
+            {
+              "code": "High Limit / Freeze",
+              "meaning": "Agua de suministro demasiado caliente (125°F) o demasiado fría (38°F)",
+              "ownerCheck": "Verifique el flujo del circuito y la mezcla de glicol; válvula inversora atascada = llámenos."
+            },
+            {
+              "code": "Low Voltage",
+              "meaning": "Voltaje de entrada fuera de rango",
+              "ownerCheck": "Verifique el voltaje de tierra/generador, el disyuntor y las conexiones."
+            }
+          ]
+        },
+        {
+          "id": "varc",
+          "brand": "Dometic",
+          "name": "VARC (Variable-Speed Chiller)",
+          "appliesTo": "Enfriadoras Dometic VARC de capacidad variable / inverter (pantalla táctil, múltiples etapas)",
+          "source": "Dometic VARC IOM L-3499",
+          "reset": "Un fallo debe reconocerse Y borrarse en la pantalla VARC antes de que la enfriadora (o esa etapa) se vuelva a habilitar. Toque el botón de alarma, vea la alarma activa, corrija la causa y luego bórrela.",
+          "codes": [
+            {
+              "code": "Chilled Water Flow",
+              "meaning": "Pérdida de flujo de agua fría (circuito): el interruptor de flujo debe estar cerrado antes de que una etapa pueda arrancar",
+              "ownerCheck": "Confirme que la bomba del circuito esté funcionando, las válvulas abiertas y el filtro limpio; purgue el aire del circuito."
+            },
+            {
+              "code": "Chilled Water Freeze Limit",
+              "meaning": "Agua del circuito demasiado fría (protección contra congelación)",
+              "ownerCheck": "Confirme un flujo adecuado del circuito y la mezcla correcta de glicol/agua."
+            },
+            {
+              "code": "Chilled Water High Temperature Limit",
+              "meaning": "Agua del circuito demasiado caliente",
+              "ownerCheck": "Verifique el flujo del circuito; una válvula inversora atascada o calor descontrolado es asunto nuestro."
+            },
+            {
+              "code": "High Discharge Pressure",
+              "meaning": "Presión de descarga demasiado alta (también se activa si un sensor de presión se abre)",
+              "ownerCheck": "Confirme el flujo de agua de mar: grifo de fondo abierto, filtro limpio, condensador despejado."
+            },
+            {
+              "code": "High Discharge Temp",
+              "meaning": "Temperatura del gas de descarga demasiado alta",
+              "ownerCheck": "Lado del refrigerante: llámenos."
+            },
+            {
+              "code": "Low Suction Pressure",
+              "meaning": "Presión de aspiración por debajo del límite",
+              "ownerCheck": "Lado del refrigerante: llámenos."
+            },
+            {
+              "code": "Condenser Freeze",
+              "meaning": "Protección contra congelación del condensador activada",
+              "ownerCheck": "Verifique el flujo de agua de mar para el modo y purgue el aire."
+            },
+            {
+              "code": "Motor Phase",
+              "meaning": "Fallo de fase del motor del compresor",
+              "ownerCheck": "Eléctrico / compresor: llámenos."
+            },
+            {
+              "code": "Sensor fault",
+              "meaning": "Un sensor de temperatura está defectuoso o no conectado",
+              "ownerCheck": "Nosotros reemplazamos el sensor: llámenos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "condaria",
+      "title": "Condaria / SeaStar",
+      "blurb": "Sistemas italianos de enfriadora y fan-coil: Easy Chiller, LOGIQ y la placa de fan-coil IDEA.",
+      "accent": "ocean",
+      "controls": [
+        {
+          "id": "easy-chiller",
+          "brand": "Condaria / SeaStar",
+          "name": "Easy Chiller / Top Chiller / LOGIQ",
+          "appliesTo": "Enfriadoras Condaria/SeaStar",
+          "source": "Condaria Easy Chiller (Rev 01/2010) & SeaStar LOGIQ training",
+          "reset": "Las alarmas se borran solas una vez que se corrige la causa (flujo, presión, sonda): no hay desbloqueo de propietario que ingresar. El menú de programación es solo para técnicos (modificarlo anula la garantía de Condaria).",
+          "codes": [
+            {
+              "code": "HP1 / HP2",
+              "meaning": "Alta presión de refrigerante, compresor 1 / 2",
+              "ownerCheck": "En refrigeración, limpie el filtro de agua de mar y confirme que la bomba de agua de mar esté funcionando."
+            },
+            {
+              "code": "LP1 / LP2",
+              "meaning": "Baja presión de refrigerante, compresor 1 / 2",
+              "ownerCheck": "Probablemente una fuga o aire en el circuito: llámenos."
+            },
+            {
+              "code": "CP",
+              "meaning": "Alarma de circulación de agua dulce (circuito)",
+              "ownerCheck": "Purgue el aire del circuito de agua fría, confirme que la bomba de circulación funcione, verifique si hay válvulas cerradas/dobleces."
+            },
+            {
+              "code": "SP",
+              "meaning": "Alarma de la bomba de agua de mar",
+              "ownerCheck": "Limpie el filtro de agua de mar, confirme que la bomba de agua de mar funcione y que la toma esté despejada."
+            },
+            {
+              "code": "AF1–AF4 / HF1 / HF2",
+              "meaning": "Activaciones de la sonda del condensador por anticongelante / alta temperatura",
+              "ownerCheck": "Purgue el aire y confirme el flujo de la bomba correspondiente para el modo (agua de mar en calefacción, circuito en refrigeración)."
+            },
+            {
+              "code": "PE1–PE4",
+              "meaning": "Una sonda de agua o anticongelante está desconectada/dañada",
+              "ownerCheck": "Nosotros revisamos/reemplazamos la sonda: llámenos."
+            }
+          ]
+        },
+        {
+          "id": "fan-coil-idea",
+          "brand": "Condaria / SeaStar",
+          "name": "Fan Coil (IDEA board)",
+          "appliesTo": "Manejadores de aire fan-coil Condaria/SeaStar",
+          "source": "Condaria Fan Coil / IDEA training",
+          "reset": "La mayoría de las alarmas se borran cuando se corrige el sensor/condición. Las alarmas de seguridad térmica SE requieren un reinicio por técnico mediante el parámetro P24.",
+          "codes": [
+            {
+              "code": "Hourglass symbol",
+              "meaning": "El agua aún no está lo suficientemente fría/caliente, por lo que la válvula permanece cerrada y el serpentín 'no funciona'",
+              "ownerCheck": "Seguro y común: probablemente hay aire en el circuito de agua dulce. Sangre/purgue el aire. Esto NO es un problema de garantía."
+            },
+            {
+              "code": "PE1 / PE2",
+              "meaning": "Fallo del sensor de aire / sensor de agua (PE2 es la alarma más común)",
+              "ownerCheck": "Nosotros revisamos los sensores: llámenos."
+            },
+            {
+              "code": "SE1 / SE2",
+              "meaning": "Seguridad térmica del calentador activada",
+              "ownerCheck": "Verifique que el ventilador funcione y que las tomas de aire/conductos no estén bloqueados; requiere un reinicio P24 por un técnico."
+            },
+            {
+              "code": "DE1 / SC / BE",
+              "meaning": "Conflicto de configuración, soplador en cortocircuito o fallo de actualización",
+              "ownerCheck": "Lado del control — llámenos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-ac",
+      "title": "Otros sistemas de A/C",
+      "blurb": "Unidades autónomas MABRU y el enfriador inverter PCWM-VAR.",
+      "accent": "signal",
+      "controls": [
+        {
+          "id": "mabru",
+          "brand": "MABRU",
+          "name": "MABRU (MSCACS)",
+          "appliesTo": "A/C marino autónomo MABRU (Estándar, VFD, inverter VI, 12V)",
+          "source": "MABRU MSCACS Installation Manual (2025)",
+          "reset": "La mayoría de las fallas se borran reiniciando desde el interruptor — déjelo apagado 5 minutos para fallas de agua/voltaje, o 30 minutos para una falla intermitente de la placa del inverter (VFD/VI).",
+          "codes": [
+            {
+              "code": "Error 1 / 15",
+              "meaning": "Error de lectura del sensor de retorno / comunicación entre la placa y la pantalla (posible humedad)",
+              "ownerCheck": "Vuelva a conectar el cable de pantalla RJ45 CAT5; revise si hay humedad; pruebe con un cable CAT5 nuevo."
+            },
+            {
+              "code": "Error 4 / 9",
+              "meaning": "Alta temperatura / protección del evaporador — el aire no circula",
+              "ownerCheck": "Limpie la rejilla de retorno y el filtro, confirme que el ventilador funcione y elimine las restricciones en los conductos."
+            },
+            {
+              "code": "Error 5",
+              "meaning": "Posible fuga de refrigerante / condensador demasiado caliente",
+              "ownerCheck": "Confirme que la temperatura del agua del condensador esté por debajo de 110°F; en 12V revise que el voltaje sea de 11.5–14.2. Fuga = llámenos."
+            },
+            {
+              "code": "Error 8 / 10",
+              "meaning": "Protección de alta presión / temperatura del condensador — restricción de agua de mar",
+              "ownerCheck": "Limpie el filtro de agua de mar, purgue la bomba de agua de mar y confirme el flujo en el pasacascos."
+            },
+            {
+              "code": "Error 12",
+              "meaning": "Protección de bajo voltaje (modelos de 12V, por debajo de 10.5V)",
+              "ownerCheck": "Aumente el voltaje de suministro / cargue el banco de baterías."
+            }
+          ]
+        },
+        {
+          "id": "pcwm-var",
+          "brand": "Condaria / SeaStar",
+          "name": "PCWM-VAR (Carel uPC inverter)",
+          "appliesTo": "Enfriador inverter de velocidad variable (1–4 circuitos)",
+          "source": "Carel 'Drive for uPC' IOM (PCWM VAR, Rev 04 2017)",
+          "reset": "Este enfriador inverter registra un amplio conjunto de alarmas técnicas (AL###). Las que el propietario puede atender están abajo; las demás son fallas internas del inverter/sensores que leemos del registro. Mantenga presionada la tecla de alarma en la pantalla unos 5 segundos para reiniciar después de corregir la falla.",
+          "codes": [
+            {
+              "code": "AL098 / AL099",
+              "meaning": "Sin flujo de agua de mar (bomba de mar)",
+              "ownerCheck": "Limpie el filtro/colador de agua de mar, confirme que la bomba de agua de mar funcione y purgue el aire."
+            },
+            {
+              "code": "AL100 / AL101",
+              "meaning": "Sin flujo de recirculación (agua enfriada)",
+              "ownerCheck": "Limpie el filtro, revise la bomba de recirculación y las válvulas, y purgue el aire."
+            },
+            {
+              "code": "AL106–AL113",
+              "meaning": "Presión de refrigerante alta / baja (del presostato)",
+              "ownerCheck": "Alta → limpie el filtro de agua de mar y confirme la bomba; baja → llámenos."
+            },
+            {
+              "code": "AL102–AL105 / AL120",
+              "meaning": "Disparo por anticongelante (aire en el sistema / flujo deficiente del condensador)",
+              "ownerCheck": "Purgue/elimine el aire del circuito; limpie el filtro de agua de mar y el condensador."
+            },
+            {
+              "code": "AL015–AL018",
+              "meaning": "Falla del inverter Power+ (subcódigo en la pantalla)",
+              "ownerCheck": "Espere unos minutos e intente reiniciar; si vuelve a ocurrir, llámenos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrigeration",
+      "title": "Refrigeración y hielo",
+      "blurb": "Eskimo Ice, unidades condensadoras KRA, Grunert Polar Mate y cajas portátiles.",
+      "accent": "ice",
+      "controls": [
+        {
+          "id": "eskimo-ice",
+          "brand": "Dometic",
+          "name": "Eskimo Ice (EI540D / EI540X)",
+          "appliesTo": "Máquina de hielo en escamas/chips a bordo",
+          "source": "Eskimo Ice Installation Guide L-3040",
+          "reset": "Un código parpadeante = bloqueo. Bórrelo apagando y encendiendo (On/Off), presionando el interruptor de reinicio o el botón Function. Las fallas menores a menudo se borran con un reinicio del interruptor de 30 segundos.",
+          "codes": [
+            {
+              "code": "FULL",
+              "meaning": "Depósito de hielo lleno (o sensor del depósito bloqueado)",
+              "ownerCheck": "Si la caja realmente está llena, eso es normal — se reinicia a medida que se vacía el hielo. Si está vacía pero aún indica FULL, se sospecha del sensor del depósito — llámenos."
+            },
+            {
+              "code": "H20",
+              "meaning": "Interruptor de agua potable / sin flujo de agua dulce",
+              "ownerCheck": "Confirme que el suministro de agua dulce esté abierto; limpie el filtro principal de agua y el filtro en Y."
+            },
+            {
+              "code": "HPF",
+              "meaning": "Presión de refrigerante alta",
+              "ownerCheck": "Generalmente es por bajo flujo de agua de mar — limpie el colador y confirme el flujo de descarga (3 en 30 min = bloqueo)."
+            },
+            {
+              "code": "LPF",
+              "meaning": "Presión de refrigerante baja",
+              "ownerCheck": "Anote la temperatura del agua de mar (por debajo de 50°F puede dispararlo); refrigerante = llámenos."
+            },
+            {
+              "code": "OCA / OCC / UCA",
+              "meaning": "Sobrecorriente/baja corriente del sinfín o del compresor (atasco de hielo o motor)",
+              "ownerCheck": "Revise que la manguera de salida de hielo no esté doblada/obstruida; las fallas internas = llámenos."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Bajo voltaje de línea AC",
+              "ownerCheck": "Verifique que la alimentación de muelle/generador sea estable."
+            }
+          ]
+        },
+        {
+          "id": "kra",
+          "brand": "Dometic",
+          "name": "KRA (433X / 450X)",
+          "appliesTo": "Unidades condensadoras de refrigeración / congelado de carnada (control digital)",
+          "source": "Dometic KRA Manual L-3571",
+          "reset": "El control muestra el código activo y se borra cuando se corrige la condición del interruptor/sonda (aplican retardos anti-ciclo corto).",
+          "codes": [
+            {
+              "code": "1A",
+              "meaning": "Falla de alta presión",
+              "ownerCheck": "Enfriamiento deficiente del condensador — revise el flujo de agua cruda/colador, o ventile el espacio de la unidad; luego llámenos."
+            },
+            {
+              "code": "LP",
+              "meaning": "Falla de baja presión",
+              "ownerCheck": "Confirme que la llave de fondo esté abierta y que el agua fluya; refrigerante = llámenos."
+            },
+            {
+              "code": "rE / E0",
+              "meaning": "Falla de la sonda de temperatura (abierta/cortocircuito)",
+              "ownerCheck": "Reemplazamos la sonda — llámenos."
+            },
+            {
+              "code": "EE / EF",
+              "meaning": "Error de memoria del control (EEPROM)",
+              "ownerCheck": "Falla del control — llámenos."
+            }
+          ]
+        },
+        {
+          "id": "polar-mate",
+          "brand": "Grunert / Dometic",
+          "name": "Polar Mate (DC)",
+          "appliesTo": "Refrigeración DC autónoma (diagnóstico por parpadeo de LED)",
+          "source": "Grunert Polar Mate Manual L-2058",
+          "reset": "El control DC parpadea un conteo en su LED. Las condiciones se borran cuando se corrige la causa (voltaje, carga, temperatura).",
+          "codes": [
+            {
+              "code": "1 flash",
+              "meaning": "Bajo voltaje de batería (por debajo de 10.4V / 22.8V)",
+              "ownerCheck": "Cargue el banco y revise las conexiones."
+            },
+            {
+              "code": "2 flashes",
+              "meaning": "Sobrecarga del ventilador/relé",
+              "ownerCheck": "Llámenos."
+            },
+            {
+              "code": "3 flashes",
+              "meaning": "Sobrecarga del compresor (rotor bloqueado o alta presión)",
+              "ownerCheck": "Mejore el enfriamiento/flujo de aire del condensador; refrigerante = llámenos."
+            },
+            {
+              "code": "5 flashes",
+              "meaning": "Sobrecalentamiento (sistema sobrecargado o temperatura ambiente demasiado alta)",
+              "ownerCheck": "Mejore la ventilación/flujo de aire alrededor de la unidad."
+            }
+          ]
+        },
+        {
+          "id": "cdf-11",
+          "brand": "Dometic",
+          "name": "BordBar CDF-11",
+          "appliesTo": "Caja refrigeradora portátil con compresor de 12/24V",
+          "source": "Dometic CDF-11 Instructions",
+          "reset": "Err1/Err2 significan que la unidad está defectuosa (solo servicio). Si la electrónica interior falla, deslice el interruptor de emergencia a 'Emergency' para mantenerla enfriando.",
+          "codes": [
+            {
+              "code": "Power LED flashes orange",
+              "meaning": "Voltaje insuficiente / no está lista",
+              "ownerCheck": "Revise/cargue la batería, vuelva a conectar el enchufe, revise el fusible de 5A del enchufe y el fusible del tomacorriente."
+            },
+            {
+              "code": "Err1 / Err2",
+              "meaning": "Dispositivo defectuoso",
+              "ownerCheck": "Solo servicio — llámenos. Use el interruptor de emergencia para mantener el enfriamiento mientras tanto."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

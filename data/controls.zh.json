@@ -1,0 +1,694 @@
+{
+  "intro": "海上空调和制冷控制器在系统为自我保护而关机时会显示一个简短代码。请在下方找到您的控制器，了解每个代码的含义以及哪些项目可以安全检查。当某个代码指向电气、制冷剂或水线以下的管路时，最安全的做法始终是联系我们。",
+  "sourceNote": "",
+  "needsManual": [
+    {
+      "brand": "Aqua Air",
+      "note": "我们的参考资料库中尚无 Aqua Air 手册——我们不会发布无法核实的代码。我们提供上门服务；一旦获得原厂手册，便会补充相应代码。"
+    },
+    {
+      "brand": "Isotherm (Indel Webasto)",
+      "note": "尚未收录到我们的参考资料库——有待原厂手册后再覆盖。"
+    },
+    {
+      "brand": "Vitrifrigo",
+      "note": "尚未收录到我们的参考资料库——有待原厂手册后再覆盖。"
+    },
+    {
+      "brand": "Flow Marine / Micro Air (FX-2)",
+      "note": "我们有 FX-2 控制板手册，但所显示的故障代码列表位于 EasyTouch 显示屏手册中，而我们尚未拥有该手册。控制板的工作方式已知；屏幕上显示的代码尚待补充。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "dx-controls",
+      "title": "自容式与空气处理机控制器 (DX)",
+      "blurb": "大多数直接膨胀机组上的舱内显示屏——Dometic、Cruisair、Marine Air。",
+      "accent": "ice",
+      "controls": [
+        {
+          "id": "elite",
+          "brand": "Dometic / Cruisair / Marine Air",
+          "name": "Elite",
+          "appliesTo": "DX 自容式机组与空气处理机",
+          "source": "Dometic Elite Control Manual L-2230",
+          "reset": "在连续四次 HPF、LPF 或 PLF 故障后，控制器会锁定。清除方法：按电源键关至 OFF，再按电源键开至 ON。如果再次出现故障，请交由我们处理。",
+          "codes": [
+            {
+              "code": "HPF",
+              "meaning": "制冷剂高压（制冷时）",
+              "ownerCheck": "几乎总是海水流量受限——确认海底阀已打开，清洁滤网，并检查舷外排水是否强劲。"
+            },
+            {
+              "code": "LPF",
+              "meaning": "制冷剂低压（10 分钟关机延迟）",
+              "ownerCheck": "检查回风气流（过滤网/格栅）。怀疑制冷剂不足 = 联系我们。"
+            },
+            {
+              "code": "ASF",
+              "meaning": "空气传感器故障",
+              "ownerCheck": "显示屏传感器失效，或显示屏线缆松动/损坏——请联系我们。"
+            },
+            {
+              "code": "LAC",
+              "meaning": "AC 电压过低（电压骤降）",
+              "ownerCheck": "检查岸电/发电机电源是否稳定，断路器是否已合上。"
+            },
+            {
+              "code": "FIL",
+              "meaning": "滤网提醒",
+              "ownerCheck": "只需清洁回风滤网，然后重置提醒。这不是故障。"
+            },
+            {
+              "code": "PLF",
+              "meaning": "冷凝器水温过高（Pump Sentry）",
+              "ownerCheck": "确认海水流动 —— 通海阀打开、滤器清洁、排水稳定。"
+            },
+            {
+              "code": "LC",
+              "meaning": "键盘已锁定 —— 不是故障。所有按钮都被忽略，所以设备看起来像死机/无响应（一种非常常见的误报）。",
+              "ownerCheck": "解锁方法：同时按下 Up（上）、Down（下）和 Fan（风扇）三个按钮。'UL' 闪烁即表示已解锁，键盘恢复工作。（同样这三个按钮可将其重新锁定。）"
+            }
+          ]
+        },
+        {
+          "id": "captouch",
+          "brand": "Dometic / Cruisair / Marine Air",
+          "name": "CapTouch",
+          "appliesTo": "DX 整体式与冷冻水舱室控制器（触摸屏）",
+          "source": "Dometic CapTouch Manual L-5119",
+          "reset": "与 Elite 同系列 —— 连续四次 HPF/LPF/PLF 故障后锁定；先 OFF 再 ON 即可清除。",
+          "codes": [
+            {
+              "code": "ASF",
+              "meaning": "空气传感器故障",
+              "ownerCheck": "传感器或显示屏线缆问题 —— 请致电我们。"
+            },
+            {
+              "code": "FIL",
+              "meaning": "滤网需要清洁",
+              "ownerCheck": "清洁滤网和格栅，然后重置滤网计时器。"
+            },
+            {
+              "code": "HPF",
+              "meaning": "制冷剂压力过高（制热模式下不使用）",
+              "ownerCheck": "清除回风口障碍物，并确认海水流量。"
+            },
+            {
+              "code": "LAC",
+              "meaning": "AC 电压过低",
+              "ownerCheck": "检查供电电压；第 4 次低压故障后将锁定。"
+            },
+            {
+              "code": "LPF",
+              "meaning": "制冷剂压力过低（延迟 10 分钟）",
+              "ownerCheck": "检查回风气流；疑似制冷剂不足 = 请致电我们。"
+            },
+            {
+              "code": "PLF",
+              "meaning": "冷凝器水温过高 / 水泵流量过低",
+              "ownerCheck": "确认海水流量 — 海水阀、滤网、排水口。"
+            }
+          ]
+        },
+        {
+          "id": "smx",
+          "brand": "Cruisair / Marine Air",
+          "name": "SMX / SMX-II",
+          "appliesTo": "DX 一体式机组和空气处理机（SMX 键盘）",
+          "source": "SMX II / SMX Online Net Owner's Manual",
+          "reset": "故障停机会持续 — 即使故障条件消除后，机组仍保持关闭。要清除闪烁的代码：按 OFF。键盘锁定时（非故障）会显示 'LC' — 用 LOCK 解锁，然后按 OFF + RESUME。",
+          "codes": [
+            {
+              "code": "HI/PS",
+              "meaning": "排气压力过高（约 400–425 PSI）— 通常是水泵故障或水流中断",
+              "ownerCheck": "确认海水阀打开、滤网清洁、排水强劲。重试 3 次后保持关闭，直到复位。"
+            },
+            {
+              "code": "LO/PS",
+              "meaning": "吸气压力过低 — 制冷剂泄漏，或制热时水温过低",
+              "ownerCheck": "检查回风气流（制冷）或海水温度（制热）。疑似制冷剂不足 = 请致电我们。"
+            },
+            {
+              "code": "LO/AC",
+              "meaning": "工作电压过低（低于 100V / 200V 持续 3 分钟以上）",
+              "ownerCheck": "检查是否存在电压骤降或电路过载；确认供电电压稳定。"
+            },
+            {
+              "code": "PE",
+              "meaning": "软件程序错误",
+              "ownerCheck": "控制故障——请致电我们。"
+            }
+          ]
+        },
+        {
+          "id": "vmd25",
+          "brand": "Marine Air",
+          "name": "VMD 2.5",
+          "appliesTo": "DX 自带式和变速（VFD）机组（触摸屏、联网）",
+          "source": "Dometic VMD 2.5 Display Manual (P/N 4445103927)",
+          "reset": "报警会按名称显示在报警指示灯上——点击它可查看报警内容，点击 CLR 可清除报警。清除提示并不能排除故障原因；在根本问题解决之前，报警会再次出现。",
+          "codes": [
+            {
+              "code": "High Discharge Pressure",
+              "meaning": "海水流动受阻/堵塞、冷凝器脏污或水泵有气阻",
+              "ownerCheck": "确认海水阀已打开且水流正常，清洁滤网，检查排水是否稳定。"
+            },
+            {
+              "code": "Low Suction Pressure",
+              "meaning": "回风温度过低（需 ≥65°F）或受阻",
+              "ownerCheck": "清除回风障碍物，清洁过滤网和格栅。"
+            },
+            {
+              "code": "AC Low Voltage / AC High Voltage",
+              "meaning": "供电电压过低/过高",
+              "ownerCheck": "在电源处检测电压；若问题持续，请致电我们。"
+            },
+            {
+              "code": "Low Refrigerant",
+              "meaning": "系统制冷剂已泄漏",
+              "ownerCheck": "请致电我们——制冷剂作业须由专业人员处理。"
+            },
+            {
+              "code": "High VFD Temperature",
+              "meaning": "通往驱动器散热片的气流被阻挡",
+              "ownerCheck": "清除任何阻挡冷却气流通道的物体。"
+            },
+            {
+              "code": "Filter",
+              "meaning": "过滤网定时器已到时",
+              "ownerCheck": "清洁/更换过滤器并重置“Filter Hours”（过滤器小时数）。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chiller-controls",
+      "title": "调温水与冷水机控制系统",
+      "blurb": "冷冻水系统的主控制器 — TWLC、DDC、CWMC、Q-Logic、PLC。",
+      "accent": "ocean",
+      "controls": [
+        {
+          "id": "twlc",
+          "brand": "Cruisair",
+          "name": "TWLC (Tempered Water Logic Control)",
+          "appliesTo": "Cruisair 调温水冷水机系统（最多 6 台冷水机）",
+          "source": "Cruisair TWLC Manual L-2199",
+          "reset": "冷水机在反复出现故障后会自我锁定；48 小时内锁定三次后，屏幕会显示“Call For Service”，且无法重新启用。该解锁属于经销商/工厂操作流程 — 请致电我们。我们总是先修复反复出现的故障，否则它会再次锁定。",
+          "codes": [
+            {
+              "code": "Flow Switch",
+              "meaning": "环路水流中断（5 次后锁定）",
+              "ownerCheck": "确认环路泵正在运行、阀门已打开、滤网清洁；排出环路中的空气。"
+            },
+            {
+              "code": "High Discharge",
+              "meaning": "排气压力过高",
+              "ownerCheck": "确认海水流量（制冷）— 海水阀、滤网、泵。"
+            },
+            {
+              "code": "Low Suction",
+              "meaning": "吸气压力过低",
+              "ownerCheck": "确认环路水流（制冷）/ 海水流量（制热）；压力问题 = 请致电我们。"
+            },
+            {
+              "code": "Low AC Voltage",
+              "meaning": "控制电压过低持续 2 分钟以上",
+              "ownerCheck": "检查供电电压是否稳定以及断路器。"
+            },
+            {
+              "code": "Loop High/Low Temp",
+              "meaning": "环路出水过热（130°F）或过冷（37°F）",
+              "ownerCheck": "确认环路水流；检查乙二醇/水混合比例。"
+            },
+            {
+              "code": "...Probe faults",
+              "meaning": "温度传感器开路/短路/超出范围",
+              "ownerCheck": "我们会更换出现问题的传感器——请致电我们。"
+            }
+          ]
+        },
+        {
+          "id": "ddc",
+          "brand": "Marine Air",
+          "name": "DDC (Digital Diagnostic Control)",
+          "appliesTo": "模块化冷水机组 / MCW 冷水机",
+          "source": "Dometic DDC Manual L-2281",
+          "reset": "在同一循环中连续出现四次 HiP 或 LoP 故障后锁定压缩机。将模式切换到 Off 再切回 Cool/Heat（或重新通断电源）即可解除锁定。",
+          "codes": [
+            {
+              "code": "HiP",
+              "meaning": "制冷剂压力过高",
+              "ownerCheck": "确认海水流量——通海阀、滤器、水泵。"
+            },
+            {
+              "code": "LoP",
+              "meaning": "制冷剂压力过低（延迟 10 分钟）",
+              "ownerCheck": "确认冷冻水/循环回路流量；制冷剂问题 = 请致电我们。"
+            },
+            {
+              "code": "FLO",
+              "meaning": "冷冻水流量故障",
+              "ownerCheck": "确认循环泵运转、阀门开启、滤器清洁；排出空气。"
+            },
+            {
+              "code": "FrE",
+              "meaning": "防冻保护——供水温度低于 38°F",
+              "ownerCheck": "确认冷冻水流量充足且乙二醇混合比例适当。"
+            },
+            {
+              "code": "HiL",
+              "meaning": "高水温限制（制热时供水温度高于 125°F）",
+              "ownerCheck": "可能是换向阀卡住或制热失控——请致电我们。"
+            },
+            {
+              "code": "Sen / FSn / HSn",
+              "meaning": "水温传感器故障",
+              "ownerCheck": "我们会更换传感器——请致电我们。"
+            },
+            {
+              "code": "LAC",
+              "meaning": "AC 电压过低（10 分钟延迟）",
+              "ownerCheck": "检查供电电压和断路器。"
+            }
+          ]
+        },
+        {
+          "id": "cwmc",
+          "brand": "Marine Air",
+          "name": "CWMC (Chilled Water Master Control)",
+          "appliesTo": "多级冷冻水系统（最多 6 个 DDC 模块）",
+          "source": "Dometic CWMC Manual L-2282",
+          "reset": "按级报告（上述）DDC 代码。Service-Required LED 常亮表示故障；闪烁表示某一级因严重故障（连续 4 次）被锁定。故障修复后，用 SELECT 按钮重启该级。",
+          "codes": [
+            {
+              "code": "(per-stage DDC codes)",
+              "meaning": "显示发生故障的那一级的 HiP/LoP/FLO/FrE/HiL/Sen/LAC",
+              "ownerCheck": "与上述 DDC 代码相同的检查；注意被标记的是哪一级。"
+            }
+          ]
+        },
+        {
+          "id": "qlogic",
+          "brand": "Cruisair / Marine Air",
+          "name": "Q-Logic (Q3 / Qht)",
+          "appliesTo": "调温水空气处理机舱室控制器",
+          "source": "Q-Logic TW Manual L-2962",
+          "reset": "按 MODE (Q3) 或 POWER (Qht) 取消故障。键盘上的 'LC/UL' 只是键盘锁（按 MODE + UP + FAN 切换），并非故障。",
+          "codes": [
+            {
+              "code": "IL / - -",
+              "meaning": "环路水传感器故障（开路/短路）——复位前无法运行",
+              "ownerCheck": "重新插好环路水传感器插头；按 MODE/POWER 复位。否则请致电我们。"
+            },
+            {
+              "code": "IS / - -",
+              "meaning": "室内温度传感器故障",
+              "ownerCheck": "重新插好室内温度传感器插头；仍允许紧急运行。"
+            },
+            {
+              "code": "Ar / FL",
+              "meaning": "回风滤网需要清洁",
+              "ownerCheck": "清洁/更换滤网；按 FAN + UP + DOWN 清除。"
+            },
+            {
+              "code": "OU / OL / HS",
+              "meaning": "可选的室外/回风/湿度传感器未安装或已故障",
+              "ownerCheck": "提示信息——请确认该可选传感器已插好，如未配备则可忽略。"
+            }
+          ]
+        },
+        {
+          "id": "plc",
+          "brand": "Dometic",
+          "name": "PLC Chiller Control / FAMU",
+          "appliesTo": "PLC 程序控制的冷水机组及新风补给（Fresh-Air Make-Up）机组（PGD1 / 触摸屏）",
+          "source": "Dometic PLC L-3388 / Basic PLC L-3527 / FAMU P/N 341819",
+          "reset": "命名告警（无短代码）。Alarm 按钮闪烁红色——故障排除后，按住该按钮约 3 秒即可清除。流量故障（30 分钟内出现 3 次）会锁定系统，需要手动重启。",
+          "codes": [
+            {
+              "code": "CW Flow / SW Flow",
+              "meaning": "冷冻水或海水流量丢失",
+              "ownerCheck": "确认对应水泵正在运行、阀门已打开、滤网清洁；并排放空气。"
+            },
+            {
+              "code": "HP / LP",
+              "meaning": "制冷剂高压/低压压力开关跳闸",
+              "ownerCheck": "HP → 检查海水流量；LP → 检查冷冻水流量／请联系我们处理制冷剂。"
+            },
+            {
+              "code": "High Limit / Freeze",
+              "meaning": "供水温度过高（125°F）或过低（38°F）",
+              "ownerCheck": "检查环路流量和乙二醇混合比例；四通换向阀卡死＝请联系我们。"
+            },
+            {
+              "code": "Low Voltage",
+              "meaning": "输入电压超出范围",
+              "ownerCheck": "检查岸电/发电机电压、断路器及接线。"
+            }
+          ]
+        },
+        {
+          "id": "varc",
+          "brand": "Dometic",
+          "name": "VARC (Variable-Speed Chiller)",
+          "appliesTo": "Dometic VARC 变容量/变频冷水机组（触摸屏，多级）",
+          "source": "Dometic VARC IOM L-3499",
+          "reset": "在冷水机组（或该级）重新启用之前，必须在 VARC 显示屏上确认并清除故障。点按告警按钮，查看当前告警，排除原因，然后清除它。",
+          "codes": [
+            {
+              "code": "Chilled Water Flow",
+              "meaning": "冷冻水（环路）流量丢失——流量开关必须闭合，某一级才能启动",
+              "ownerCheck": "确认循环泵正在运行、阀门已打开、滤网清洁；并排出循环管路中的空气。"
+            },
+            {
+              "code": "Chilled Water Freeze Limit",
+              "meaning": "循环水温过低（防冻保护）",
+              "ownerCheck": "确认循环流量充足，且乙二醇/水混合比例正确。"
+            },
+            {
+              "code": "Chilled Water High Temperature Limit",
+              "meaning": "循环水温过高",
+              "ownerCheck": "检查循环流量；换向阀卡滞或失控加热由我们来处理。"
+            },
+            {
+              "code": "High Discharge Pressure",
+              "meaning": "高压侧压力过高（压力传感器断路时也会触发跳停）",
+              "ownerCheck": "确认海水流量——通海阀已打开、滤网清洁、冷凝器畅通。"
+            },
+            {
+              "code": "High Discharge Temp",
+              "meaning": "排气温度过高",
+              "ownerCheck": "制冷剂侧——请致电我们。"
+            },
+            {
+              "code": "Low Suction Pressure",
+              "meaning": "吸气压力低于限值",
+              "ownerCheck": "制冷剂侧——请致电我们。"
+            },
+            {
+              "code": "Condenser Freeze",
+              "meaning": "冷凝器防冻保护已跳停",
+              "ownerCheck": "检查该模式下的海水流量并排出空气。"
+            },
+            {
+              "code": "Motor Phase",
+              "meaning": "压缩机电机缺相故障",
+              "ownerCheck": "电气/压缩机——请致电我们。"
+            },
+            {
+              "code": "Sensor fault",
+              "meaning": "温度传感器故障或未连接",
+              "ownerCheck": "我们会更换传感器——请致电我们。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "condaria",
+      "title": "Condaria / SeaStar",
+      "blurb": "意大利冷水机和风机盘管系统——Easy Chiller、LOGIQ 以及 IDEA 风机盘管控制板。",
+      "accent": "ocean",
+      "controls": [
+        {
+          "id": "easy-chiller",
+          "brand": "Condaria / SeaStar",
+          "name": "Easy Chiller / Top Chiller / LOGIQ",
+          "appliesTo": "Condaria/SeaStar 冷水机",
+          "source": "Condaria Easy Chiller (Rev 01/2010) & SeaStar LOGIQ training",
+          "reset": "一旦原因（流量、压力、探头）得到纠正，警报会自行清除——无需车主输入解锁码。编程菜单仅限技师使用（更改它会使 Condaria 保修失效）。",
+          "codes": [
+            {
+              "code": "HP1 / HP2",
+              "meaning": "制冷剂压力过高，压缩机 1 / 2",
+              "ownerCheck": "在制冷模式下，清洁海水过滤器并确认海水泵正在运行。"
+            },
+            {
+              "code": "LP1 / LP2",
+              "meaning": "制冷剂压力过低，压缩机 1 / 2",
+              "ownerCheck": "可能是回路中有泄漏或进入了空气——请致电我们。"
+            },
+            {
+              "code": "CP",
+              "meaning": "淡水（回路）循环警报",
+              "ownerCheck": "排出冷冻水回路中的空气，确认循环泵正在运行，检查是否有阀门关闭或管路弯折。"
+            },
+            {
+              "code": "SP",
+              "meaning": "海水泵警报",
+              "ownerCheck": "清洁海水过滤器，确认海水泵正在运行且进水口畅通。"
+            },
+            {
+              "code": "AF1–AF4 / HF1 / HF2",
+              "meaning": "防冻 / 高温冷凝器探头跳闸",
+              "ownerCheck": "排出空气并确认与该模式匹配的泵流量（制热时用海水，制冷时用回路）。"
+            },
+            {
+              "code": "PE1–PE4",
+              "meaning": "水探头或防冻液探头断开/损坏",
+              "ownerCheck": "我们会检查/更换探头——请致电我们。"
+            }
+          ]
+        },
+        {
+          "id": "fan-coil-idea",
+          "brand": "Condaria / SeaStar",
+          "name": "Fan Coil (IDEA board)",
+          "appliesTo": "Condaria/SeaStar 风机盘管空气处理机",
+          "source": "Condaria Fan Coil / IDEA training",
+          "reset": "大多数报警在传感器/状况被纠正后会自动清除。SE 热保护安全报警需要技术人员通过参数 P24 进行复位。",
+          "codes": [
+            {
+              "code": "Hourglass symbol",
+              "meaning": "水还不够冷/热，因此阀门保持关闭，盘管'不工作'",
+              "ownerCheck": "安全且常见——淡水回路中很可能有空气。排出/清除空气即可。这不属于保修问题。"
+            },
+            {
+              "code": "PE1 / PE2",
+              "meaning": "空气传感器/水传感器故障（PE2 是最常见的报警）",
+              "ownerCheck": "我们会检查传感器——请致电我们。"
+            },
+            {
+              "code": "SE1 / SE2",
+              "meaning": "加热器热保护安全装置已跳闸",
+              "ownerCheck": "检查风扇是否运转、进风口/风道是否未被堵塞；需要技术人员进行 P24 复位。"
+            },
+            {
+              "code": "DE1 / SC / BE",
+              "meaning": "设置冲突、鼓风机短路或更新失败",
+              "ownerCheck": "控制端问题——请致电我们。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-ac",
+      "title": "其他 A/C 系统",
+      "blurb": "MABRU 自带式机组和 PCWM-VAR 变频冷水机。",
+      "accent": "signal",
+      "controls": [
+        {
+          "id": "mabru",
+          "brand": "MABRU",
+          "name": "MABRU (MSCACS)",
+          "appliesTo": "MABRU 一体式船用 A/C（Standard、VFD、VI 变频器、12V）",
+          "source": "MABRU MSCACS Installation Manual (2025)",
+          "reset": "大多数故障可通过在断路器处重启来清除——对于水流／电压故障，请关闭 5 分钟；对于间歇性变频器（VFD/VI）电路板故障，请关闭 30 分钟。",
+          "codes": [
+            {
+              "code": "Error 1 / 15",
+              "meaning": "回风传感器读取错误／电路板与显示屏通信故障（可能受潮）",
+              "ownerCheck": "重新插好 RJ45 CAT5 显示屏线缆；检查是否受潮；尝试更换新的 CAT5 线缆。"
+            },
+            {
+              "code": "Error 4 / 9",
+              "meaning": "蒸发器高温／保护——空气不流通",
+              "ownerCheck": "清洁回风格栅和过滤器，确认风机运转，清除风管阻塞。"
+            },
+            {
+              "code": "Error 5",
+              "meaning": "可能制冷剂泄漏／冷凝器过热",
+              "ownerCheck": "确认冷凝器水温低于 110°F；12V 机型请检查电压 11.5–14.2。泄漏＝请致电我们。"
+            },
+            {
+              "code": "Error 8 / 10",
+              "meaning": "高压保护／冷凝器温度——海水受阻",
+              "ownerCheck": "清洁海水过滤器，为海水泵排气，确认穿壳出水口有水流。"
+            },
+            {
+              "code": "Error 12",
+              "meaning": "低电压保护（12V 机型，低于 10.5V）",
+              "ownerCheck": "提高供电电压／为蓄电池组充电。"
+            }
+          ]
+        },
+        {
+          "id": "pcwm-var",
+          "brand": "Condaria / SeaStar",
+          "name": "PCWM-VAR (Carel uPC inverter)",
+          "appliesTo": "变速变频冷水机（1–4 个回路）",
+          "source": "Carel 'Drive for uPC' IOM (PCWM VAR, Rev 04 2017)",
+          "reset": "此变频冷水机会记录大量技术报警（AL###）。船主可自行处理的项目列在下方；其余为内部变频器／传感器故障，由我们从日志中读取。故障修复后，按住显示屏上的报警键约 5 秒即可复位。",
+          "codes": [
+            {
+              "code": "AL098 / AL099",
+              "meaning": "无海水流量（海水泵）",
+              "ownerCheck": "清洁海水滤网/过滤器，确认海水泵运转，排出空气。"
+            },
+            {
+              "code": "AL100 / AL101",
+              "meaning": "无循环（冷冻水）流量",
+              "ownerCheck": "清洁过滤器，检查循环泵和阀门，排出空气。"
+            },
+            {
+              "code": "AL106–AL113",
+              "meaning": "制冷剂压力过高/过低（来自压力开关）",
+              "ownerCheck": "过高 → 清洁海水过滤器并确认水泵；过低 → 致电我们。"
+            },
+            {
+              "code": "AL102–AL105 / AL120",
+              "meaning": "防冻跳闸（系统内有空气／冷凝器流量不足）",
+              "ownerCheck": "排出/消除回路中的空气；清洁海水过滤器和冷凝器。"
+            },
+            {
+              "code": "AL015–AL018",
+              "meaning": "Power+ 变频器故障（显示屏上显示子代码）",
+              "ownerCheck": "等待几分钟后尝试重置；如果再次出现，请致电我们。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrigeration",
+      "title": "制冷与制冰",
+      "blurb": "Eskimo Ice、KRA 冷凝机组、Grunert Polar Mate 以及便携式冷藏箱。",
+      "accent": "ice",
+      "controls": [
+        {
+          "id": "eskimo-ice",
+          "brand": "Dometic",
+          "name": "Eskimo Ice (EI540D / EI540X)",
+          "appliesTo": "船载片冰/碎冰制冰机",
+          "source": "Eskimo Ice Installation Guide L-3040",
+          "reset": "闪烁的代码 = 锁定。可通过开关 On/Off、按下复位开关或 Function 按钮来清除。轻微故障通常通过 30 秒断路器重启即可清除。",
+          "codes": [
+            {
+              "code": "FULL",
+              "meaning": "冰仓已满（或冰仓传感器被遮挡）",
+              "ownerCheck": "如果冰箱确实已满，这是正常现象——冰减少后会重新启动。如果是空的但仍显示 FULL，则可能是冰仓传感器问题——请致电我们。"
+            },
+            {
+              "code": "H20",
+              "meaning": "饮用水开关 / 无淡水流量",
+              "ownerCheck": "确认淡水供应已开启；清洁主水过滤器和 Y 型滤网。"
+            },
+            {
+              "code": "HPF",
+              "meaning": "制冷剂压力过高",
+              "ownerCheck": "通常是海水流量过低——清洁滤网，确认排放流量（30 分钟内 3 = 锁定）。"
+            },
+            {
+              "code": "LPF",
+              "meaning": "制冷剂压力过低",
+              "ownerCheck": "注意海水温度（低于 50°F 可能触发跳闸）；制冷剂问题请致电我们。"
+            },
+            {
+              "code": "OCA / OCC / UCA",
+              "meaning": "绞龙或压缩机过流/欠流（冰堵或电机问题）",
+              "ownerCheck": "检查制冰输送软管是否有扭结/堵塞；内部故障请致电我们。"
+            },
+            {
+              "code": "LAC",
+              "meaning": "AC 线路电压过低",
+              "ownerCheck": "检查岸电/发电机组供电是否稳定。"
+            }
+          ]
+        },
+        {
+          "id": "kra",
+          "brand": "Dometic",
+          "name": "KRA (433X / 450X)",
+          "appliesTo": "制冷 / 鱼饵冷冻冷凝机组（数字控制）",
+          "source": "Dometic KRA Manual L-3571",
+          "reset": "控制器显示当前激活的代码，并在开关/探头状态恢复正常后清除（适用防短循环延迟）。",
+          "codes": [
+            {
+              "code": "1A",
+              "meaning": "高压故障",
+              "ownerCheck": "冷凝器冷却不良——检查原水流量/滤网，或为机组空间通风；然后致电我们。"
+            },
+            {
+              "code": "LP",
+              "meaning": "低压故障",
+              "ownerCheck": "确认通海阀已打开且水流正常；制冷剂问题=请致电我们。"
+            },
+            {
+              "code": "rE / E0",
+              "meaning": "温度探头故障（开路/短路）",
+              "ownerCheck": "我们会更换探头——请致电我们。"
+            },
+            {
+              "code": "EE / EF",
+              "meaning": "控制器内存（EEPROM）错误",
+              "ownerCheck": "控制器故障——请致电我们。"
+            }
+          ]
+        },
+        {
+          "id": "polar-mate",
+          "brand": "Grunert / Dometic",
+          "name": "Polar Mate (DC)",
+          "appliesTo": "一体式直流制冷（LED 闪烁诊断）",
+          "source": "Grunert Polar Mate Manual L-2058",
+          "reset": "直流控制器会在其 LED 上闪烁相应次数。当起因（电压、负载、温度）被纠正后，故障状态即自动解除。",
+          "codes": [
+            {
+              "code": "1 flash",
+              "meaning": "电池电压过低（低于 10.4V / 22.8V）",
+              "ownerCheck": "为电池组充电并检查接线。"
+            },
+            {
+              "code": "2 flashes",
+              "meaning": "风扇/继电器过载",
+              "ownerCheck": "请致电我们。"
+            },
+            {
+              "code": "3 flashes",
+              "meaning": "压缩机过载（转子卡死或压力过高）",
+              "ownerCheck": "改善冷凝器的冷却/气流；制冷剂问题=请致电我们。"
+            },
+            {
+              "code": "5 flashes",
+              "meaning": "过热（系统过载或环境温度过高）",
+              "ownerCheck": "改善设备周围的通风/气流。"
+            }
+          ]
+        },
+        {
+          "id": "cdf-11",
+          "brand": "Dometic",
+          "name": "BordBar CDF-11",
+          "appliesTo": "便携式 12/24V 压缩机冷藏箱",
+          "source": "Dometic CDF-11 Instructions",
+          "reset": "Err1/Err2 表示机组有故障（仅限维修人员处理）。如果内部电子元件失效，请将应急开关滑动到 'Emergency'（应急）位置，以保持冷却。",
+          "codes": [
+            {
+              "code": "Power LED flashes orange",
+              "meaning": "电压不足／未就绪",
+              "ownerCheck": "检查／给电池充电，重新插好插头，检查 5A 插头保险丝和插座保险丝。"
+            },
+            {
+              "code": "Err1 / Err2",
+              "meaning": "设备故障",
+              "ownerCheck": "仅限维修——请致电我们。在此期间，请使用应急开关保持冷却。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

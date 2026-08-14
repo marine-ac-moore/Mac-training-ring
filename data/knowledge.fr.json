@@ -1,0 +1,512 @@
+{
+  "meta": {
+    "business": "MAC & Moore — Marine Air Conditioning & Refrigeration",
+    "region": "South Florida",
+    "phone": "(954) 695-5280",
+    "phoneHref": "tel:+19546955280",
+    "tagline": "Pour que votre expérience nautique en Floride du Sud reste au frais.",
+    "generatedFrom": "2019–2026 field service history (3,642 analyzed jobs)",
+    "totalJobs": 3642,
+    "disclaimer": "Ce guide vous aide à comprendre ce qui se passe et ce qu'il est sûr de vérifier. Les interventions sur le réfrigérant, l'électricité et la pompe doivent être confiées à un technicien qualifié en A/C marine. En cas de doute, arrêtez-vous et appelez-nous.",
+    "safetyNote": "N'ouvrez jamais les conduites de réfrigérant scellées, ne travaillez jamais sur un câblage sous tension et ne faites jamais tourner une pompe à sec. Si vous sentez une odeur de brûlé, voyez de la fumée ou trouvez de l'eau près de composants électriques, coupez l'appareil au disjoncteur et appelez."
+  },
+  "safety": {
+    "headline": "À lire en premier — votre sécurité passe avant toute réparation",
+    "intro": "La climatisation marine n'est pas comme la climatisation domestique. Elle combine de l'électricité à haute tension, du réfrigérant sous pression extrême et une plomberie d'eau de mer qui passe sous la ligne de flottaison — souvent dans un compartiment moteur chaud et exigu. Chacun de ces éléments peut provoquer des blessures graves, la mort, un incendie ou un naufrage. Ce guide a pour but de vous aider à comprendre votre système et à effectuer en toute sécurité uniquement des vérifications de base, non invasives. Ce n'est pas un manuel de réparation.",
+    "coreRule": "Si une étape vous semble dangereuse — ou implique de l'électricité, du réfrigérant ou quoi que ce soit sous la ligne de flottaison — ARRÊTEZ-VOUS et appelez un technicien qualifié en A/C marine. Aucun problème de refroidissement ne vaut jamais une blessure, un incendie ou un navire coulé.",
+    "generalRules": [
+      "Avant de toucher quoi que ce soit au-delà de l'écran de commande, METTEZ l'appareil HORS TENSION à son disjoncteur et débranchez l'alimentation à quai. Si un générateur ou un onduleur alimente également le tableau, coupez aussi cette source.",
+      "Ne travaillez jamais sur le système ou à proximité avec les mains mouillées, debout dans l'eau, ou pendant que le navire fait eau.",
+      "Assurez-vous que l'espace est bien ventilé. Ne travaillez jamais près de l'échappement d'un générateur en marche, et quittez les lieux immédiatement si vous sentez du carburant ou si vous vous sentez étourdi ou pris de vertige.",
+      "Portez une protection oculaire et des gants, gardez une main libre, et ne travaillez jamais seul dans une salle des machines, une soute arrière ou tout autre espace confiné.",
+      "Si vous n'êtes pas absolument certain de ce qu'est une pièce ou de ce qu'elle fait, n'y touchez pas — prenez une photo et envoyez-la-nous."
+    ],
+    "hazards": [
+      {
+        "title": "Choc électrique et électrocution",
+        "level": "danger",
+        "warning": "Les unités d'A/C marine fonctionnent en 120–240 volts CA. Dans un environnement marin humide et relié à la masse, même un bref choc peut être mortel. N'ouvrez jamais les coffrets électriques, ne touchez jamais le câblage ou les bornes, et ne réparez jamais aucun composant avec l'alimentation branchée. Les condensateurs peuvent conserver une charge mortelle même après la coupure de l'alimentation — ne touchez jamais les bornes d'un condensateur. Tout diagnostic et toute réparation électrique doivent être effectués par un technicien qualifié, conformément aux pratiques électriques marines ABYC."
+      },
+      {
+        "title": "Réfrigérant sous haute pression",
+        "level": "danger",
+        "warning": "Le circuit de réfrigérant scellé est sous pression extrême. Le réfrigérant qui s'échappe peut provoquer des engelures instantanées, des lésions oculaires permanentes ou la cécité et — dans un espace clos — peut chasser l'oxygène et vous asphyxier. S'il entre en contact avec une flamme ou une surface chaude, il forme un gaz toxique. Ne desserrez, ne coupez et n'ouvrez jamais aucune conduite, aucun raccord ou aucun orifice de service de réfrigérant. Selon la loi américaine (EPA Section 608), seuls les techniciens certifiés peuvent ouvrir, récupérer ou charger ces systèmes — il est illégal de rejeter du réfrigérant dans l'atmosphère."
+      },
+      {
+        "title": "Inondation et naufrage (plomberie sous la ligne de flottaison)",
+        "level": "danger",
+        "warning": "Le système de refroidissement à eau brute de votre A/C est raccordé SOUS la ligne de flottaison. Ouvrir, desserrer ou débrancher un tuyau, un filtre, une pompe ou un raccord d'eau de mer peut inonder et FAIRE COULER votre navire — rapidement et sans avertissement. N'ouvrez ou ne fermez la vanne de coque (seacock) qu'exactement comme indiqué, et ne débranchez jamais vous-même la plomberie d'eau brute. Si vous n'êtes jamais sûr qu'un tuyau se trouve sous la ligne de flottaison, considérez qu'il l'est et n'y touchez pas."
+      },
+      {
+        "title": "Pièces en rotation et tranchantes",
+        "level": "warning",
+        "warning": "Les turbines de ventilateur et les moteurs de pompe peuvent démarrer automatiquement dès que le système le demande — même s'il semble arrêté — et peuvent provoquer des coupures profondes ou une amputation. Les ailettes de la batterie du condenseur et les bords en tôle sont tranchants comme des rasoirs. Gardez les mains et les outils à l'écart des ventilateurs, et ne retirez ni ne contournez jamais une protection de sécurité."
+      },
+      {
+        "title": "Espaces confinés, vapeurs et monoxyde de carbone",
+        "level": "warning",
+        "warning": "Les salles des machines, les soutes arrière et les cales sont des espaces confinés avec peu d'air, une chaleur élevée, d'éventuelles vapeurs de carburant et du monoxyde de carbone provenant des générateurs ou des moteurs en marche. Le CO est invisible et inodore et peut tuer avant même que vous ne vous en rendiez compte. Ventilez d'abord l'espace, ne travaillez jamais seul, et sortez immédiatement si vous vous sentez étourdi, avez mal à la tête, êtes nauséeux ou avez du mal à respirer."
+      },
+      {
+        "title": "Incendie et vapeurs de carburant",
+        "level": "warning",
+        "warning": "Un compartiment moteur de navire peut contenir des vapeurs de carburant explosives. N'utilisez jamais de flamme nue, ne créez jamais d'étincelles et n'effectuez jamais de tests électriques près de sources de carburant. Une connexion défectueuse peut déclencher un incendie électrique. Si vous voyez de la fumée ou sentez une odeur de brûlé, coupez le disjoncteur, quittez l'espace et appelez à l'aide."
+      }
+    ],
+    "doNotAttempt": [
+      "Ouvrir, couper, récupérer ou recharger toute conduite, tout raccord ou tout orifice de service de réfrigérant",
+      "Toute réparation électrique, tout recâblage ou ouverture d'un coffret électrique sous tension",
+      "Retirer, desserrer ou débrancher toute plomberie d'eau brute située sous la ligne de flottaison",
+      "Brasage, soudure ou tout travail impliquant de la chaleur ou une flamme nue",
+      "Retirer une protection de sécurité ou contourner tout dispositif de sécurité",
+      "Tout ce dont vous n'êtes pas absolument certain que c'est sûr — en cas de doute, arrêtez-vous et appelez"
+    ],
+    "emergency": [
+      {
+        "situation": "Quelqu'un subit un choc électrique",
+        "action": "Ne le touchez PAS. Coupez d'abord l'alimentation au disjoncteur et l'alimentation à quai, puis appelez le 911."
+      },
+      {
+        "situation": "Fumée, odeur de brûlé ou incendie",
+        "action": "Coupez l'appareil au disjoncteur, quittez l'espace et appelez à l'aide. N'utilisez un extincteur marin que s'il est sans danger de le faire."
+      },
+      {
+        "situation": "Entrée d'eau dans le navire",
+        "action": "Fermez immédiatement la vanne de coque (seacock) de l'A/C, localisez la source et appelez à l'aide. Ne continuez pas à travailler."
+      },
+      {
+        "situation": "Réfrigérant sur la peau ou dans les yeux, ou sensation de malaise",
+        "action": "Mettez-vous à l'air frais immédiatement. Rincez la peau et les yeux à l'eau claire pendant 15 minutes et consultez un médecin."
+      }
+    ],
+    "legal": {
+      "title": "Important — veuillez lire attentivement",
+      "body": "Ce guide est fourni à des fins d'information et d'éducation générales uniquement et ne constitue pas un avis professionnel, technique, d'ingénierie ou de sécurité. Les systèmes de climatisation marine impliquent de l'électricité à haute tension, du réfrigérant sous pression et une plomberie d'eau de mer sous la ligne de flottaison, dont chacun peut causer des blessures graves, la mort, un incendie, des dommages électriques ou un naufrage. Les vérifications de base décrites ici se limitent aux actions non invasives qu'un propriétaire de navire peut raisonnablement effectuer ; tout diagnostic, tout entretien et toute réparation doivent être effectués par un technicien qualifié et agréé en climatisation marine. En utilisant ce guide, vous reconnaissez et acceptez de le faire entièrement à vos propres risques ; que MAC & Moore ne donne aucune garantie ni déclaration d'aucune sorte, expresse ou implicite, concernant l'exactitude, l'exhaustivité ou l'adéquation de ces informations ; et que, dans toute la mesure permise par la loi, MAC & Moore ainsi que ses propriétaires, employés et sociétés affiliées ne sauraient être tenus responsables de toute blessure, décès, perte ou dommage de quelque nature que ce soit découlant de, ou lié à, votre utilisation de ce guide ou à votre confiance en celui-ci. Si vous n'êtes pas d'accord, n'utilisez pas ce guide. En cas de doute, arrêtez-vous et appelez un professionnel.",
+      "attorneyNote": "ESPACE RÉSERVÉ — le texte relatif à l'acceptation des risques et à la limitation de responsabilité doit être examiné et finalisé par un avocat agréé avant le lancement public."
+    },
+    "acknowledgement": "Je comprends que les travaux de climatisation marine peuvent être dangereux ; que ce guide est uniquement destiné à l'information générale et ne constitue pas un avis professionnel ; et que je ne tenterai aucune réparation impliquant l'électricité, le réfrigérant ou la plomberie située sous la ligne de flottaison. Je contacterai un technicien qualifié en A/C marine pour tout ce qui dépasse les vérifications de base décrites, et j'accepte d'utiliser ce guide entièrement à mes propres risques."
+  },
+  "categories": [
+    {
+      "id": "not-cooling",
+      "title": "Ne refroidit pas / Pas assez froid",
+      "shortTitle": "Ne refroidit pas",
+      "blurb": "L'appareil fonctionne mais la cabine ne devient pas froide, ou elle refroidit faiblement.",
+      "jobCount": 596,
+      "accent": "ice",
+      "symptoms": [
+        {
+          "id": "running-but-not-cold",
+          "question": "L'A/C fonctionne mais l'air n'est pas froid",
+          "summary": "Indice clé : s'il fonctionne de façon continue sans s'arrêter sur un défaut de haute pression (HPF), le principal suspect est un manque de réfrigérant — et non le débit d'eau. Une véritable restriction du débit d'eau de mer fait monter la pression de refoulement et déclenche l'arrêt de l'appareil sur haute pression ; elle ne le laisse pas tourner en restant tiède. Ainsi, un appareil qui tourne simplement sans jamais devenir froid présente généralement une fuite lente de réfrigérant.",
+          "likelyCauses": [
+            {
+              "cause": "Charge de réfrigérant insuffisante due à une fuite lente — le cas le plus fréquent lorsque l'appareil fonctionne de façon continue mais ne refroidit pas et ne déclenche pas de défaut de haute pression",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Batterie d'évaporateur givrée — due à une charge insuffisante ou à un filtre d'air de reprise sale/obstrué",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Filtre d'air de reprise sale qui prive le système de débit d'air",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Mauvais mode ou vanne d'inversion défectueuse — l'appareil demande en réalité du chauffage",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Débit d'eau de mer réduit — mais cela se manifeste normalement par un arrêt sur haute pression (HPF), et non par un fonctionnement continu tiède",
+              "likelihood": "rare"
+            }
+          ],
+          "checkYourself": [
+            "Vérifiez que l'appareil est en mode COOL (froid) avec la consigne réglée en dessous de la température de la cabine.",
+            "Retirez et rincez le filtre d'air de reprise derrière la grille — un filtre obstrué étouffe le débit d'air et peut givrer la batterie.",
+            "Jetez un œil au refoulement par-dessus bord : un jet fort et régulier signifie que votre débit d'eau de mer est correct et que le problème est ailleurs (le plus souvent le réfrigérant).",
+            "Notez s'il fonctionne sans arrêt ou s'il s'arrête sur un code de défaut, et dites-le-nous — un fonctionnement continu avec un bon débit d'air indique un manque de réfrigérant ; un arrêt sur haute pression (HPF) indique le débit d'eau."
+          ],
+          "whatWeDo": [
+            "Vérifiez les pressions de réfrigérant et la surchauffe par rapport aux spécifications et effectuez un test de fuite si la charge est basse — la perte de gaz se manifeste généralement au niveau des raccords du jeu de conduites ou des orifices des pressostats.",
+            "Inspectez la batterie de l'évaporateur pour détecter du givre (charge insuffisante ou débit d'air faible).",
+            "Confirmez le débit d'eau de mer et l'état du condenseur uniquement si les pressions l'indiquent — une batterie de condenseur trop chaude pour être touchée indique un débit d'eau insuffisant."
+          ],
+          "whenToCall": "Il fonctionne de façon continue avec un bon débit d'air et un refoulement régulier mais ne devient jamais froid — c'est presque toujours un manque de réfrigérant, ce qui nécessite une recherche de fuite et une recharge (par nous). Appelez aussi si vous voyez du givre sur l'appareil ou un code de défaut.",
+          "relatedParts": [
+            "Réfrigérant",
+            "Filtre d'air de reprise",
+            "Compresseur"
+          ]
+        },
+        {
+          "id": "cools-then-quits",
+          "question": "Il refroidit pendant un moment, puis souffle de l'air tiède ou s'arrête",
+          "summary": "Si le ventilateur continue de tourner mais que l'air devient tiède, c'est généralement la commande ou le compresseur qui se protège — et NON un problème de débit d'eau. Les trois grands suspects : le cycle anti-givre / dégivrage qui arrête brièvement le compresseur (il effectue même de courts cycles en mode Chauffage pour éliminer le givre de la batterie — il souffle donc littéralement de l'air tiède en plein cycle), une sonde de température d'air inexacte qui fait croire à l'appareil qu'il a atteint la consigne et arrête le compresseur, ou la protection thermique du compresseur qui s'ouvre lorsqu'il surchauffe et se réarme une fois refroidi.",
+          "likelyCauses": [
+            {
+              "cause": "Cycle anti-givre / dégivrage — la commande effectue de courts arrêts du compresseur et de brefs cycles en mode Chauffage pour éliminer le givre de la batterie ; déclenché par une consigne irréalistement basse, des écoutilles/portes ouvertes ou une sonde incapable de lire correctement la cabine",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Sonde de température d'air inexacte ou mal placée — peut lire la cabine avec un écart de 5–7 °F, de sorte que l'appareil se satisfait trop tôt et arrête le compresseur pendant que le ventilateur continue de souffler de l'air à température ambiante",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Ouverture de la protection thermique du compresseur due à une surchauffe — le compresseur se coupe (le ventilateur continue de tourner → air tiède), puis redémarre après refroidissement ; souvent à cause d'un condensateur/relais de démarrage faible ou d'une tension trop basse en arrière-plan",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Observez le schéma : le ventilateur continue-t-il de tourner pendant que l'air devient tiède ? Cela oriente vers la sonde d'air, le cycle de dégivrage ou la protection thermique du compresseur.",
+            "Vérifiez que la consigne n'est pas irréalistement basse (comme 65 °F) et que les écoutilles et les portes sont fermées — les deux favorisent le givrage de la batterie et le cyclage de dégivrage.",
+            "Notez approximativement combien de temps il refroidit avant de devenir tiède, et si l'air semble parfois brièvement chauffer — c'est le cycle de dégivrage.",
+            "Si le compresseur se coupe et ne revient qu'après un repos, ne le forcez pas à s'allumer/s'éteindre en boucle — laissez-le refroidir et dites-le-nous (probablement la protection thermique)."
+          ],
+          "whatWeDo": [
+            "Vérifiez le réglage de dégivrage (P-7) et si la batterie givre réellement, et corrigez le déclencheur — consigne, sonde ou débit d'air.",
+            "Testez et calibrez la sonde d'air (P-4), ou repositionnez-la/remplacez-la — une sonde avec un écart de lecture de 5–7 °F fera cycler l'appareil.",
+            "Testez la protection thermique du compresseur, le condensateur/relais de démarrage et la tension d'alimentation — une surchauffe qui ouvre la protection provient généralement d'un condensateur/relais faible ou d'une tension trop basse."
+          ],
+          "whenToCall": "Il souffle de l'air tiède alors que le ventilateur tourne encore, chauffe brièvement en plein cycle, ou le compresseur se coupe et revient après un repos — cela oriente vers le dégivrage, la sonde d'air ou la protection thermique du compresseur, qui relèvent de nos tests.",
+          "relatedParts": [
+            "Sonde de température",
+            "Condensateur",
+            "Compresseur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-flow",
+      "title": "Débit d'eau de mer et filtres",
+      "shortTitle": "Débit d'eau",
+      "blurb": "Refoulement à la mer faible ou nul, crépine obstruée, blocages d'admission.",
+      "jobCount": 736,
+      "accent": "ocean",
+      "symptoms": [
+        {
+          "id": "no-discharge",
+          "question": "Il ne sort pas d'eau du refoulement à la mer",
+          "summary": "C'est le symptôme où le débit d'eau de mer EST réellement la cause — pas de jet signifie pas d'eau de refroidissement, et l'appareil va surchauffer et se couper (généralement sur un défaut de haute pression HPF) pour se protéger. Commencez ici par le côté eau de mer.",
+          "likelyCauses": [
+            {
+              "cause": "Crépine de mer obstruée",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Admission bloquée / salissures à la prise d'eau de coque",
+              "likelihood": "common"
+            },
+            {
+              "cause": "La pompe à eau brute a perdu son amorçage ou est bloquée par de l'air (fréquent lorsque la ligne d'eau n'est pas une montée continue)",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Vanne de coque fermée",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Pompe à eau brute défaillante",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Vérifiez que la vanne de coque de l'admission A/C est OUVERTE.",
+            "Le nettoyage de la crépine de mer est à la discrétion du propriétaire : seulement si vous êtes à l'aise pour travailler près de la plomberie sous la ligne de flottaison, FERMEZ d'abord la vanne de coque A/C, puis ouvrez et nettoyez le panier de la crépine, et rouvrez la vanne de coque quand vous avez terminé. Si ce n'est pas votre truc, laissez tomber et appelez-nous — ne forcez jamais.",
+            "Recherchez des salissures marines ou des débris à la prise d'eau.",
+            "Ne faites pas fonctionner l'appareil sans débit — coupez-le jusqu'à ce que le débit soit rétabli pour protéger la pompe et l'appareil."
+          ],
+          "whatWeDo": [
+            "Amorcez le système et confirmez le débit de la pompe.",
+            "Rincez à contre-courant la prise d'eau et le passe-coque s'ils sont bouchés.",
+            "Testez ou reconstruisez/remplacez la pompe à eau brute si elle ne s'amorce pas."
+          ],
+          "whenToCall": "La crépine et la vanne de coque sont dégagées mais il n'y a toujours pas de jet, ou la pompe tourne mais ne déplace pas d'eau.",
+          "relatedParts": [
+            "Crépine de mer",
+            "Pompe à eau brute",
+            "Tuyau / plomberie"
+          ]
+        },
+        {
+          "id": "weak-discharge",
+          "question": "Le jet de refoulement est faible ou crachote",
+          "summary": "Un jet faible ou rempli d'air signifie un débit d'eau de mer réduit — il peut encore refroidir pour l'instant, mais c'est le prélude aux coupures de haute pression (HPF) ci-dessus. Le détecter ici évite le déclenchement plus tard. Un jet crachotant et rempli d'air indique une fuite d'air côté aspiration ; un jet régulier mais faible indique un blocage partiel ou une turbine usée.",
+          "likelyCauses": [
+            {
+              "cause": "Crépine ou prise d'eau partiellement obstruée",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Turbine de pompe usée",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Fuite d'air du côté aspiration de la pompe (crachotements, air dans le jet)",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Notez si le jet est régulier mais faible (blocage/turbine) ou crachotant avec de l'air (fuite d'air côté aspiration) — cela nous indique où chercher.",
+            "Vérifiez le serrage des colliers de serrage et des raccords entre la vanne de coque et la pompe.",
+            "Le nettoyage de la crépine de mer est à la discrétion du propriétaire — occupez-vous-en si vous êtes à l'aise, sinon laissez-le-nous."
+          ],
+          "whatWeDo": [
+            "Inspectez et remplacez la turbine de la pompe si elle est usée.",
+            "Effectuez un contrôle de pression du côté aspiration pour détecter les fuites d'air.",
+            "Confirmez que le débit respecte les spécifications de l'appareil."
+          ],
+          "whenToCall": "Le débit reste faible après le nettoyage, ou vous voyez des bulles d'air dans un bol de crépine transparent pendant le fonctionnement.",
+          "relatedParts": [
+            "Pompe à eau brute",
+            "Crépine de mer",
+            "Tuyau / plomberie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-intrusion",
+      "title": "Eau dans la cabine / Drainage",
+      "shortTitle": "Fuites d'eau",
+      "blurb": "Gouttes, débordement de condensats, eau près de l'appareil ou dans la cale.",
+      "jobCount": 420,
+      "accent": "ocean",
+      "symptoms": [
+        {
+          "id": "dripping-water",
+          "question": "De l'eau goutte de l'appareil ou s'accumule à proximité",
+          "summary": "D'abord, dites-nous une chose : l'eau est-elle douce ou salée ? DOUCE = de la condensation qui ne s'évacue pas (un problème de drainage, pas un défaut de réfrigérant ou d'eau de mer). SALÉE = une fuite d'eau de mer — peut-être un serpentin de condenseur rompu — ce qui est plus grave. La plupart de l'eau en cabine est de la condensation douce provenant d'un drain bouché ou d'un bac fissuré.",
+          "likelyCauses": [
+            {
+              "cause": "Conduite ou bac de condensats bouché (eau douce)",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Bac de drainage fissuré — souvent à cause d'un raccord de drain trop serré (il n'y a pas de pression d'eau à cet endroit, donc il suffit de le serrer à la main)",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Bac de drainage qui déborde parce que le bateau est incliné",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Serpentin de condenseur rompu laissant fuir l'eau de mer (eau salée — grave)",
+              "likelihood": "rare"
+            }
+          ],
+          "checkYourself": [
+            "D'abord, goûtez/touchez : l'eau est-elle douce ou salée ? Dites-le-nous — cela change tout.",
+            "Trouvez le bac à condensats sous l'appareil et vérifiez qu'il n'est pas plein ou bouché.",
+            "Dégagez la sortie de la conduite de drainage si vous pouvez l'atteindre en toute sécurité.",
+            "Si de l'eau se trouve près de composants électriques, coupez l'appareil au disjoncteur et appelez."
+          ],
+          "whatWeDo": [
+            "Rincez la conduite de drainage et le bac, et confirmez qu'il s'évacue à l'assiette normale du bateau.",
+            "Rescellez ou remplacez un bac / raccord de drain fissuré — serré à la main, puisque la conduite ne supporte aucune pression.",
+            "Effectuez un test de pression du serpentin de condenseur si l'eau est salée."
+          ],
+          "whenToCall": "L'eau est salée, elle revient rapidement après avoir dégagé le drain, ou elle se trouve près de composants électriques.",
+          "relatedParts": [
+            "Tuyau / plomberie",
+            "Serpentin de condenseur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controls-power",
+      "title": "Affichage, commandes et alimentation",
+      "shortTitle": "Affichage et alimentation",
+      "blurb": "L'appareil ne s'allume pas, l'écran est vide, ou il affiche un défaut / code d'erreur.",
+      "jobCount": 1405,
+      "accent": "signal",
+      "symptoms": [
+        {
+          "id": "wont-turn-on",
+          "question": "L'appareil ne s'allume pas / l'écran est vide",
+          "summary": "Un écran vide signifie presque toujours un problème d'alimentation (disjoncteur déclenché ou perte d'alimentation à quai/groupe électrogène) ou une connexion du câble d'affichage — généralement vite réglé. Si l'alimentation est confirmée mais qu'il reste éteint, les coupables habituels sont le câble d'affichage ou une carte touchée par une surtension.",
+          "likelyCauses": [
+            {
+              "cause": "Disjoncteur A/C déclenché",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Pas d'alimentation à quai/groupe électrogène au tableau A/C",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Câble d'affichage 8 broches qui ne fait pas contact — débranché, encrassé, ou broches tordues/cassées",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "L'affichage/clavier lui-même est défaillant",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Protecteur de surtension de la carte (MOV) grillé en circuit ouvert par une surtension",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Carte de commande défaillante",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Confirmez que l'alimentation à quai ou le groupe électrogène est en marche et que le disjoncteur principal A/C est enclenché.",
+            "Réarmez le disjoncteur dédié à cet appareil.",
+            "Avec l'alimentation COUPÉE, vérifiez que la fiche du câble d'affichage est bien enfoncée et que les broches ne sont pas tordues ou corrodées.",
+            "Testez le clavier : si l'appareil d'une autre cabine utilise le même type d'affichage, branchez ce clavier sur cet appareil. S'il s'allume avec le clavier emprunté, c'est l'affichage d'origine qui pose problème."
+          ],
+          "whatWeDo": [
+            "Vérifiez la tension à l'appareil et à la carte de commande.",
+            "Inspectez/remplacez le câble d'affichage 8 broches et testez l'affichage.",
+            "Vérifiez la protection contre les surtensions de la carte (une surtension peut griller le MOV) et remplacez la carte si elle est défaillante."
+          ],
+          "whenToCall": "L'alimentation est confirmée au tableau mais l'écran reste éteint, ou vous soupçonnez que le bateau a subi une surtension/pointe de tension.",
+          "relatedParts": [
+            "Tête d'affichage / commande",
+            "Câble d'affichage",
+            "Contacteur / relais"
+          ]
+        },
+        {
+          "id": "fault-code",
+          "question": "L'affichage indique un défaut ou un code d'erreur (HPF, LPF, ASF, LAC, FIL, PLF)",
+          "summary": "Les commandes Dometic/Cruisair/Marine Air (comme l'Elite) affichent un court code à lettres lorsque l'appareil se coupe pour se protéger — chacun correspond à une cause précise. Après quatre défauts HPF, LPF ou PLF consécutifs, la commande se verrouille jusqu'à ce qu'elle soit réinitialisée.",
+          "likelyCauses": [
+            {
+              "cause": "HPF — haute pression de réfrigérant : presque toujours un débit d'eau de mer restreint (crépine obstruée, vanne de coque fermée, tuyau plié, ou pompe faible)",
+              "likelihood": "common"
+            },
+            {
+              "cause": "FIL — rappel de filtre : le filtre d'air de retour a simplement besoin d'être nettoyé. Ce n'est pas une panne.",
+              "likelihood": "common"
+            },
+            {
+              "cause": "LPF — basse pression de réfrigérant : charge insuffisante, ou eau de mer / air de retour très froid (délai d'arrêt de 10 minutes)",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "ASF — défaillance du capteur d'air : capteur d'air d'affichage défectueux ou câble d'affichage desserré/endommagé",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "LAC — basse tension AC : tension d'alimentation trop faible (baisse de tension ou problème d'alimentation à quai)",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "PLF — température d'eau élevée dans le serpentin du condenseur",
+              "likelihood": "rare"
+            }
+          ],
+          "checkYourself": [
+            "Notez les lettres exactes affichées — HPF, LPF, ASF, LAC, FIL ou PLF — chacune indique une cause différente.",
+            "FIL signifie simplement qu'il faut nettoyer le filtre d'air de reprise, puis réinitialiser le rappel de filtre. Aucune intervention nécessaire.",
+            "Pour HPF (le plus courant), vérifiez d'abord le débit d'eau de mer et nettoyez la crépine — c'est la cause dans la grande majorité des cas.",
+            "Si l'appareil s'est verrouillé après des défauts répétés, une commande de type Elite se réinitialise en mettant hors tension (Power OFF), puis sous tension (Power ON). S'il se remet en défaut, laissez-nous nous en occuper."
+          ],
+          "whatWeDo": [
+            "Lisez le code et confirmez la véritable cause première — débit, charge de réfrigérant, capteur ou tension.",
+            "Corrigez la cause sous-jacente : rétablir le débit d'eau de mer, effectuer un test d'étanchéité et recharger, ou remplacer un capteur ou un câble d'affichage défectueux.",
+            "Réinitialisez correctement le verrouillage et vérifiez ensuite les pressions et les températures."
+          ],
+          "whenToCall": "Tout code qui réapparaît après une seule réinitialisation, un HPF/LPF qui ne se réinitialise pas une fois la crépine nettoyée, ou une commande affichant « Call For Service ».",
+          "relatedParts": [
+            "Tête d'affichage / de commande",
+            "Capteur de température",
+            "Réfrigérant"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pump",
+      "title": "Problèmes de pompe",
+      "shortTitle": "Pompes",
+      "blurb": "La pompe à eau brute ne fonctionne pas, n'amorce pas ou est bruyante.",
+      "jobCount": 784,
+      "accent": "ocean",
+      "symptoms": [
+        {
+          "id": "pump-not-running",
+          "question": "La pompe à eau de mer ne fonctionne pas",
+          "summary": "Distinguez d'abord les deux cas : une pompe SILENCIEUSE est un problème électrique (alimentation, relais ou moteur) ; une pompe qui FONCTIONNE mais ne déplace pas d'eau correspond à un problème d'amorçage/de poche d'air ou à une obstruction — voir « pas d'eau au refoulement ». Cette section concerne le cas silencieux. Si la pompe ne démarre jamais, l'appareil perd son eau de refroidissement et se met en sécurité.",
+          "likelyCauses": [
+            {
+              "cause": "Disjoncteur de pompe déclenché ou fusible grillé",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Relais ou contacteur de pompe défectueux",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Moteur de pompe grippé ou grillé (émet souvent un bourdonnement mais ne tourne pas)",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Écoutez la pompe lorsque l'A/C démarre un cycle de refroidissement — silencieuse, bourdonnante ou en marche ?",
+            "Vérifiez le disjoncteur/fusible propre à la pompe et réarmez-le une fois.",
+            "Ne faites pas redémarrer l'appareil à répétition si la pompe ne fonctionne pas — cela peut surchauffer un moteur bloqué."
+          ],
+          "whatWeDo": [
+            "Confirmez la tension à la pompe et testez le relais/contacteur.",
+            "Testez le moteur de la pompe et remplacez-le s'il est grippé ou grillé.",
+            "Réamorcez et confirmez le débit une fois l'alimentation rétablie."
+          ],
+          "whenToCall": "La pompe est silencieuse alors que le disjoncteur est enclenché, ou elle bourdonne mais ne fonctionne pas.",
+          "relatedParts": [
+            "Pompe à eau brute",
+            "Contacteur / relais"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "title": "Bruits et vibrations",
+      "shortTitle": "Bruits",
+      "blurb": "Nouveaux cliquetis, grincements ou vibrations provenant de l'appareil ou de la pompe.",
+      "jobCount": 92,
+      "accent": "signal",
+      "symptoms": [
+        {
+          "id": "new-noise",
+          "question": "L'appareil émet un nouveau bruit",
+          "summary": "Le type de bruit permet de cibler rapidement : un CLIQUETIS ou bourdonnement provient généralement d'un élément desserré (grille, panneau, gaine) ; un FROTTEMENT ou ronronnement correspond à des débris contre la turbine du ventilateur ; un GRINCEMENT ou couinement indique un roulement qui commence à lâcher dans le ventilateur ou la pompe — celui-là vaut la peine d'être détecté tôt, avant qu'il ne se grippe.",
+          "likelyCauses": [
+            {
+              "cause": "Fixation, gaine, grille ou panneau desserré qui vibre (cliquetis/bourdonnement)",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Débris contre la turbine du ventilateur (frottement/ronronnement)",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Roulement de pompe ou de ventilateur usé (grincement/couinement)",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Notez à quel moment le bruit se produit — au démarrage, pendant le refroidissement, ou en permanence.",
+            "Vérifiez les grilles, panneaux ou gaines desserrés que vous pouvez atteindre et resserrer en toute sécurité.",
+            "Décrivez le bruit (cliquetis, frottement, couinement, grincement) — cela nous indique où chercher."
+          ],
+          "whatWeDo": [
+            "Localisez la source et fixez ou isolez le composant desserré.",
+            "Inspectez la turbine du ventilateur à la recherche de débris et les roulements du ventilateur/de la pompe pour détecter l'usure."
+          ],
+          "whenToCall": "Grincement ou couinement (usure de roulement) — intervenir tôt coûte moins cher que tard, avant qu'il ne se grippe.",
+          "relatedParts": [
+            "Pompe à eau brute",
+            "Turbine du ventilateur"
+          ]
+        }
+      ]
+    }
+  ]
+}

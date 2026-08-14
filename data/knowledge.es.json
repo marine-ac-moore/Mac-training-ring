@@ -1,0 +1,512 @@
+{
+  "meta": {
+    "business": "MAC & Moore — Marine Air Conditioning & Refrigeration",
+    "region": "South Florida",
+    "phone": "(954) 695-5280",
+    "phoneHref": "tel:+19546955280",
+    "tagline": "Mantenga fresca su experiencia náutica en el sur de Florida.",
+    "generatedFrom": "2019–2026 field service history (3,642 analyzed jobs)",
+    "totalJobs": 3642,
+    "disclaimer": "Esta guía le ayuda a entender qué está ocurriendo y qué es seguro revisar. El trabajo con refrigerante, electricidad y bombas debe ser realizado por un técnico calificado en A/C marino. Ante la duda, deténgase y llámenos.",
+    "safetyNote": "Nunca abra líneas de refrigerante selladas, trabaje con cableado energizado ni haga funcionar una bomba en seco. Si huele a quemado, ve humo o encuentra agua cerca de componentes eléctricos, apague la unidad en el interruptor y llame."
+  },
+  "safety": {
+    "headline": "Lea esto primero — su seguridad está antes que cualquier reparación",
+    "intro": "El aire acondicionado marino no es como el A/C de una casa. Combina electricidad de alto voltaje, refrigerante a presión extrema y plomería de agua de mar que corre por debajo de la línea de flotación — a menudo dentro de un espacio de motor caluroso y estrecho. Cualquiera de estos puede causar lesiones graves, muerte, incendio o hundimiento. Esta guía busca ayudarle a entender su sistema y a realizar de forma segura solo verificaciones básicas y no invasivas. No es un manual de reparación.",
+    "coreRule": "Si un paso alguna vez se siente inseguro — o involucra electricidad, refrigerante o cualquier cosa por debajo de la línea de flotación — DETÉNGASE y llame a un técnico calificado en A/C marino. Ningún problema de enfriamiento vale jamás una lesión, un incendio o una embarcación hundida.",
+    "generalRules": [
+      "Antes de tocar cualquier cosa más allá de la pantalla de control, apague la unidad en su interruptor y desconecte la energía de muelle. Si un generador o inversor también alimenta el panel, apague también esa fuente.",
+      "Nunca trabaje en el sistema ni cerca de él con las manos mojadas, parado sobre agua, o mientras la embarcación está embarcando agua.",
+      "Asegúrese de que el espacio esté bien ventilado. Nunca trabaje cerca del escape de un generador en marcha, y salga de inmediato si huele combustible o se siente mareado o aturdido.",
+      "Use protección para los ojos y guantes, mantenga una mano libre, y nunca trabaje solo en una sala de máquinas, lazareto u otro espacio confinado.",
+      "Si no está completamente seguro de qué es una pieza o qué hace, no la toque — tome una foto y envíenosla."
+    ],
+    "hazards": [
+      {
+        "title": "Descarga eléctrica y electrocución",
+        "level": "danger",
+        "warning": "Las unidades de A/C marino funcionan con 120–240 voltios CA. En un entorno marino húmedo y conectado a tierra, incluso una descarga breve puede ser mortal. Nunca abra los gabinetes eléctricos, toque cableado o terminales, ni dé servicio a ningún componente con la energía conectada. Los capacitores pueden retener una carga letal incluso después de cortar la energía — nunca toque los terminales de un capacitor. Todo diagnóstico y reparación eléctrica debe realizarlo un técnico calificado siguiendo la práctica eléctrica marina ABYC."
+      },
+      {
+        "title": "Refrigerante a alta presión",
+        "level": "danger",
+        "warning": "El circuito de refrigerante sellado está bajo presión extrema. El refrigerante que escapa puede causar congelación instantánea, lesión ocular permanente o ceguera y — en un espacio cerrado — puede desplazar el oxígeno y asfixiarlo. Si entra en contacto con una llama o una superficie caliente, forma un gas tóxico. Nunca afloje, corte ni abra ninguna línea, conexión o puerto de servicio de refrigerante. Por ley de EE. UU. (EPA Sección 608), solo técnicos certificados pueden abrir, recuperar o cargar estos sistemas — es ilegal ventear refrigerante."
+      },
+      {
+        "title": "Inundación y hundimiento (plomería por debajo de la línea de flotación)",
+        "level": "danger",
+        "warning": "El sistema de enfriamiento por agua cruda de su A/C está conectado POR DEBAJO de la línea de flotación. Abrir, aflojar o desconectar cualquier manguera, filtro, bomba o conexión de agua de mar puede inundar y HUNDIR su embarcación — rápidamente y sin previo aviso. Abra o cierre el grifo de fondo (seacock) únicamente tal como se le indica, y nunca desconecte usted mismo la plomería de agua cruda. Si alguna vez no está seguro de si una manguera está por debajo de la línea de flotación, trátela como si lo estuviera y no la toque."
+      },
+      {
+        "title": "Piezas giratorias y filosas",
+        "level": "warning",
+        "warning": "Los rodetes de los ventiladores y los motores de las bombas pueden arrancar automáticamente cada vez que el sistema lo requiera — incluso si parece apagado — y pueden causar cortes profundos o amputación. Las aletas del serpentín del condensador y los bordes de chapa metálica están filosos como navajas. Mantenga manos y herramientas alejadas de los ventiladores, y nunca retire ni anule una protección de seguridad."
+      },
+      {
+        "title": "Espacios confinados, gases y monóxido de carbono",
+        "level": "warning",
+        "warning": "Las salas de máquinas, los lazaretos y las sentinas son espacios confinados con aire limitado, alto calor, posibles vapores de combustible y monóxido de carbono de generadores o motores en marcha. El CO es invisible e inodoro y puede matar antes de que usted se dé cuenta. Ventile primero el espacio, nunca trabaje solo, y salga de inmediato si se siente mareado, con dolor de cabeza, con náuseas o con falta de aire."
+      },
+      {
+        "title": "Incendio y vapores de combustible",
+        "level": "warning",
+        "warning": "Un espacio de motor marino puede contener vapores de combustible explosivos. Nunca use una llama abierta, genere chispas ni realice pruebas eléctricas cerca de fuentes de combustible. Una conexión defectuosa puede iniciar un incendio eléctrico. Si ve humo o huele a quemado, apague el interruptor, salga del espacio y llame para pedir ayuda."
+      }
+    ],
+    "doNotAttempt": [
+      "Abrir, cortar, recuperar o recargar cualquier línea, conexión o puerto de servicio de refrigerante",
+      "Cualquier reparación eléctrica, recableado o apertura de un gabinete eléctrico energizado",
+      "Retirar, aflojar o desconectar cualquier plomería de agua cruda por debajo de la línea de flotación",
+      "Soldadura fuerte, soldadura blanda o cualquier trabajo que involucre calor o llama abierta",
+      "Retirar una protección de seguridad o anular cualquier dispositivo de seguridad",
+      "Cualquier cosa de la que no esté completamente seguro de que sea segura — ante la duda, deténgase y llame"
+    ],
+    "emergency": [
+      {
+        "situation": "Alguien está recibiendo una descarga eléctrica",
+        "action": "NO lo toque. Corte la energía en el interruptor y la energía de muelle primero, luego llame al 911."
+      },
+      {
+        "situation": "Humo, olor a quemado o fuego",
+        "action": "Apague la unidad en el interruptor, salga del espacio y llame para pedir ayuda. Use un extintor marino solo si es seguro hacerlo."
+      },
+      {
+        "situation": "Agua entrando en la embarcación",
+        "action": "Cierre de inmediato el grifo de fondo (seacock) del A/C, localice la fuente y llame para pedir ayuda. No siga trabajando."
+      },
+      {
+        "situation": "Refrigerante en la piel o en los ojos, o sensación de desmayo",
+        "action": "Salga al aire fresco de inmediato. Enjuague la piel y los ojos con agua limpia durante 15 minutos y busque atención médica."
+      }
+    ],
+    "legal": {
+      "title": "Importante — lea con atención",
+      "body": "Esta guía se proporciona únicamente con fines informativos y educativos generales y no constituye asesoramiento profesional, técnico, de ingeniería ni de seguridad. Los sistemas de aire acondicionado marino involucran electricidad de alto voltaje, refrigerante presurizado y plomería de agua de mar por debajo de la línea de flotación, cualquiera de los cuales puede causar lesiones graves, muerte, incendio, daño eléctrico o hundimiento. Las verificaciones básicas aquí descritas se limitan a acciones no invasivas que el propietario de una embarcación puede razonablemente realizar; todo diagnóstico, servicio y reparación debe ser realizado por un técnico en aire acondicionado marino calificado y con licencia. Al usar esta guía, usted reconoce y acepta que lo hace enteramente bajo su propio riesgo; que MAC & Moore no ofrece garantías ni declaraciones de ningún tipo, expresas o implícitas, respecto a la exactitud, integridad o idoneidad de esta información; y que, en la máxima medida permitida por la ley, MAC & Moore y sus propietarios, empleados y afiliados no serán responsables de ninguna lesión, muerte, pérdida o daño de cualquier tipo que surja de o se relacione con su uso de, o confianza en, esta guía. Si no está de acuerdo, no use esta guía. Ante la duda, deténgase y llame a un profesional.",
+      "attorneyNote": "MARCADOR DE POSICIÓN — el lenguaje de asunción de riesgo y limitación de responsabilidad debe ser revisado y finalizado por un abogado con licencia antes del lanzamiento público."
+    },
+    "acknowledgement": "Entiendo que el trabajo de aire acondicionado marino puede ser peligroso; que esta guía es solo para información general y no es asesoramiento profesional; y que no intentaré ninguna reparación que involucre electricidad, refrigerante o plomería por debajo de la línea de flotación. Contactaré a un técnico calificado en A/C marino para cualquier cosa más allá de las verificaciones básicas aquí descritas, y acepto que uso esta guía enteramente bajo mi propio riesgo."
+  },
+  "categories": [
+    {
+      "id": "not-cooling",
+      "title": "No enfría / No está suficientemente frío",
+      "shortTitle": "No enfría",
+      "blurb": "La unidad funciona pero la cabina no se enfría, o enfría débilmente.",
+      "jobCount": 596,
+      "accent": "ice",
+      "symptoms": [
+        {
+          "id": "running-but-not-cold",
+          "question": "El A/C está funcionando pero el aire no está frío",
+          "summary": "Pista clave: si funciona de forma constante sin apagarse por una falla de alta presión (HPF), el principal sospechoso es la falta de refrigerante — no el flujo de agua. Una restricción real del flujo de agua de mar eleva la presión de descarga y apaga la unidad por alta presión; no la deja funcionando caliente. Por eso, una unidad que simplemente funciona y nunca se enfría suele tener una fuga lenta de refrigerante.",
+          "likelyCauses": [
+            {
+              "cause": "Carga baja de refrigerante por una fuga lenta — lo más común cuando la unidad funciona de forma constante pero no enfría y no activa una falla de alta presión",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Serpentín del evaporador congelado — por carga baja o por un filtro de aire de retorno sucio/obstruido",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Filtro de aire de retorno sucio que limita el flujo de aire",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Modo incorrecto o una válvula inversora defectuosa — la unidad en realidad está pidiendo calor",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Flujo reducido de agua de mar — pero esto normalmente se manifiesta como un apagado por alta presión (HPF), no como un funcionamiento caliente constante",
+              "likelihood": "rare"
+            }
+          ],
+          "checkYourself": [
+            "Confirme que la unidad esté en modo COOL con el punto de ajuste por debajo de la temperatura de la cabina.",
+            "Retire y enjuague el filtro de aire de retorno detrás de la rejilla — un filtro obstruido ahoga el flujo de aire y puede congelar el serpentín.",
+            "Observe la descarga al mar: un chorro fuerte y constante significa que su flujo de agua de mar está bien y que el problema está en otra parte (lo más frecuente, el refrigerante).",
+            "Note si funciona sin parar o se apaga con un código de falla, y avísenos — funcionar de forma constante con buen flujo de aire apunta a falta de refrigerante; un apagado por alta presión (HPF) apunta al flujo de agua."
+          ],
+          "whatWeDo": [
+            "Revise las presiones de refrigerante y el sobrecalentamiento según especificación y haga una prueba de fugas si están bajos — la pérdida de gas suele aparecer en las conexiones del conjunto de líneas o en los puertos del presostato.",
+            "Inspeccione el serpentín del evaporador en busca de congelamiento (carga baja o flujo de aire bajo).",
+            "Confirme el flujo de agua de mar y el estado del condensador solo si las presiones lo indican — un serpentín del condensador demasiado caliente para tocarlo indica bajo flujo de agua."
+          ],
+          "whenToCall": "Funciona de forma constante con buen flujo de aire y una descarga constante pero nunca se enfría — eso casi siempre es falta de refrigerante, que es una localización y recarga de fugas (nosotros). Llame también si ve hielo en la unidad o cualquier código de falla.",
+          "relatedParts": [
+            "Refrigerante",
+            "Filtro de aire de retorno",
+            "Compresor"
+          ]
+        },
+        {
+          "id": "cools-then-quits",
+          "question": "Enfría por un rato, luego sopla caliente o se apaga",
+          "summary": "Si el ventilador sigue funcionando pero el aire se vuelve caliente, esto suele ser el control o el compresor protegiéndose — NO un problema de flujo de agua. Los tres grandes: el ciclo anti-hielo / descongelamiento deteniendo brevemente el compresor (incluso realiza ciclos cortos en modo Calor para eliminar el hielo del serpentín — por eso literalmente sopla caliente a mitad del ciclo), un sensor de temperatura de aire inexacto que hace que la unidad crea que alcanzó el punto de ajuste y apague el compresor, o la protección térmica del compresor abriéndose cuando se sobrecalienta y reiniciándose una vez que se enfría.",
+          "likelyCauses": [
+            {
+              "cause": "Ciclo anti-hielo / descongelamiento — el control realiza apagados cortos del compresor y ciclos breves en modo Calor para eliminar el hielo del serpentín; se activa por un punto de ajuste irrealmente bajo, escotillas/puertas abiertas, o un sensor que no puede leer la cabina con precisión",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Sensor de temperatura de aire inexacto o mal ubicado — puede leer la cabina con 5–7 °F de desviación, por lo que la unidad se satisface antes de tiempo y detiene el compresor mientras el ventilador sigue soplando aire a temperatura ambiente",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Protección térmica del compresor abriéndose por sobrecalentamiento — el compresor se corta (el ventilador sigue funcionando → aire caliente), luego reinicia después de enfriarse; a menudo detrás hay un capacitor/relé de arranque débil o bajo voltaje",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Note el patrón: ¿sigue funcionando el ventilador mientras el aire se vuelve caliente? Eso apunta al sensor de aire, al ciclo de descongelamiento o a la protección del compresor.",
+            "Verifique que el punto de ajuste no sea irrealmente bajo (como 65 °F) y que las escotillas y puertas estén cerradas — ambas provocan congelamiento del serpentín y ciclos de descongelamiento.",
+            "Note aproximadamente cuánto tiempo enfría antes de calentarse, y si el aire alguna vez se siente brevemente como si calentara — ese es el ciclo de descongelamiento.",
+            "Si el compresor se corta y vuelve solo después de un descanso, no siga forzándolo a encender/apagar — déjelo enfriar y avísenos (probablemente la protección)."
+          ],
+          "whatWeDo": [
+            "Revise el ajuste de descongelamiento (P-7) y si el serpentín realmente se está congelando, y corrija el desencadenante — punto de ajuste, sensor o flujo de aire.",
+            "Pruebe y calibre el sensor de aire (P-4), o reubíquelo/reemplácelo — un sensor que lee con 5–7 °F de desviación hará que la unidad cicle.",
+            "Pruebe la protección térmica del compresor, el capacitor/relé de arranque y el voltaje de suministro — un sobrecalentamiento que abre la protección suele rastrearse hasta un capacitor/relé débil o bajo voltaje."
+          ],
+          "whenToCall": "Sopla caliente con el ventilador aún funcionando, calienta brevemente a mitad del ciclo, o el compresor se corta y regresa tras un descanso — eso apunta al descongelamiento, al sensor de aire o a la protección del compresor, que son nuestras para probar.",
+          "relatedParts": [
+            "Sensor de temperatura",
+            "Capacitor",
+            "Compresor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-flow",
+      "title": "Flujo de agua de mar y filtros",
+      "shortTitle": "Flujo de agua",
+      "blurb": "Descarga al exterior débil o nula, obstrucciones en el filtro, bloqueos en la toma.",
+      "jobCount": 736,
+      "accent": "ocean",
+      "symptoms": [
+        {
+          "id": "no-discharge",
+          "question": "No sale agua por la descarga al exterior",
+          "summary": "Este es el síntoma en el que el flujo de agua de mar realmente SÍ es la causa: sin chorro no hay agua de enfriamiento, y la unidad se sobrecalentará y se apagará (normalmente por una falla de alta presión HPF) para protegerse. Aquí trabaje primero el lado del agua de mar.",
+          "likelyCauses": [
+            {
+              "cause": "Filtro de mar obstruido",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Toma bloqueada / incrustaciones en el pasacascos",
+              "likelihood": "common"
+            },
+            {
+              "cause": "La bomba de agua cruda perdió el cebado o tiene aire atrapado (común cuando la línea de agua no es una subida continua)",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Grifo de fondo cerrado",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Bomba de agua cruda averiada",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Confirme que el grifo de fondo de la toma del A/C esté ABIERTO.",
+            "Limpiar el filtro de mar queda a criterio del propietario: solo si se siente cómodo trabajando cerca de tuberías por debajo de la línea de flotación, CIERRE primero el grifo de fondo del A/C, luego abra y limpie la cesta del filtro, y vuelva a abrir el grifo de fondo cuando termine. Si no es lo suyo, omítalo y llámenos; nunca lo fuerce.",
+            "Busque incrustaciones marinas o residuos en la toma.",
+            "No haga funcionar la unidad sin flujo: apáguela hasta que se restablezca el flujo para proteger la bomba y la unidad."
+          ],
+          "whatWeDo": [
+            "Cebe el sistema y confirme el caudal de la bomba.",
+            "Haga un retrolavado de la toma y el pasacascos si están bloqueados.",
+            "Pruebe o reconstruya/reemplace la bomba de agua cruda si no ceba."
+          ],
+          "whenToCall": "El filtro y el grifo de fondo están despejados pero aún no hay chorro, o la bomba funciona pero no mueve agua.",
+          "relatedParts": [
+            "Filtro de mar",
+            "Bomba de agua cruda",
+            "Manguera / tubería"
+          ]
+        },
+        {
+          "id": "weak-discharge",
+          "question": "El chorro de descarga es débil o entrecortado",
+          "summary": "Un chorro débil o lleno de aire significa flujo de agua de mar reducido: puede que aún enfríe ahora, pero es el preludio de los apagados por alta presión (HPF) mencionados arriba. Detectarlo aquí evita el disparo más adelante. Un chorro entrecortado y lleno de aire indica una fuga de aire en el lado de succión; un chorro constante pero débil indica un bloqueo parcial o un impulsor desgastado.",
+          "likelyCauses": [
+            {
+              "cause": "Filtro o toma parcialmente obstruidos",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Impulsor de la bomba desgastado",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Fuga de aire en el lado de succión de la bomba (chorro entrecortado, aire en el chorro)",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Observe si el chorro es constante pero débil (bloqueo/impulsor) o entrecortado con aire (fuga de aire en el lado de succión); eso nos dice dónde buscar.",
+            "Revise que las abrazaderas de manguera y las conexiones entre el grifo de fondo y la bomba no estén flojas.",
+            "Limpiar el filtro de mar queda a criterio del propietario: hágalo si se siente cómodo, de lo contrario déjelo para nosotros."
+          ],
+          "whatWeDo": [
+            "Inspeccione y reemplace el impulsor de la bomba si está desgastado.",
+            "Haga una prueba de presión en el lado de succión para detectar fugas de aire.",
+            "Confirme que el caudal cumple con la especificación de la unidad."
+          ],
+          "whenToCall": "El flujo sigue débil después de limpiar, o ve burbujas de aire en una cazoleta de filtro transparente mientras funciona.",
+          "relatedParts": [
+            "Bomba de agua cruda",
+            "Filtro de mar",
+            "Manguera / tubería"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-intrusion",
+      "title": "Agua en la cabina / Drenaje",
+      "shortTitle": "Fugas de agua",
+      "blurb": "Goteo, desborde de condensado, agua cerca de la unidad o en la sentina.",
+      "jobCount": 420,
+      "accent": "ocean",
+      "symptoms": [
+        {
+          "id": "dripping-water",
+          "question": "Está goteando agua de la unidad o se acumula cerca de ella",
+          "summary": "Primero díganos una cosa: ¿el agua es dulce o salada? DULCE = condensación que no está drenando (un problema de drenaje, no una falla de refrigerante o de agua de mar). SALADA = una fuga de agua de mar, posiblemente un serpentín del condensador roto, lo cual es más grave. La mayor parte del agua en la cabina es condensado dulce de un drenaje obstruido o una bandeja agrietada.",
+          "likelyCauses": [
+            {
+              "cause": "Línea o bandeja de drenaje de condensado obstruida (agua dulce)",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Bandeja de drenaje agrietada, a menudo por un accesorio de drenaje apretado en exceso (ahí no hay presión de agua, así que solo necesita estar apretado a mano)",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "La bandeja de drenaje se desborda porque el barco está inclinado",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Serpentín del condensador roto que filtra agua de mar (agua salada — grave)",
+              "likelihood": "rare"
+            }
+          ],
+          "checkYourself": [
+            "Primero, pruebe/sienta: ¿el agua es dulce o salada? Díganos; eso lo cambia todo.",
+            "Localice la bandeja de condensado debajo de la unidad y revise que no esté llena ni bloqueada.",
+            "Despeje la salida de la línea de drenaje si puede alcanzarla de forma segura.",
+            "Si hay agua cerca de componentes eléctricos, apague la unidad en el interruptor y llame."
+          ],
+          "whatWeDo": [
+            "Limpie la línea de drenaje y la bandeja, y confirme que drena con el barco en su asiento normal.",
+            "Vuelva a sellar o reemplace una bandeja / accesorio de drenaje agrietado, apretado a mano, ya que la línea no soporta presión.",
+            "Haga una prueba de presión al serpentín del condensador si el agua es salada."
+          ],
+          "whenToCall": "El agua es salada, vuelve rápidamente después de despejar el drenaje, o está cerca de componentes eléctricos.",
+          "relatedParts": [
+            "Manguera / tubería",
+            "Serpentín del condensador"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controls-power",
+      "title": "Pantalla, controles y energía",
+      "shortTitle": "Pantalla y energía",
+      "blurb": "La unidad no enciende, la pantalla está en blanco, o muestra una falla / código de error.",
+      "jobCount": 1405,
+      "accent": "signal",
+      "symptoms": [
+        {
+          "id": "wont-turn-on",
+          "question": "La unidad no enciende / la pantalla está en blanco",
+          "summary": "Una pantalla en blanco casi siempre significa un problema de energía (interruptor disparado o pérdida de energía de muelle/generador) o una conexión del cable de la pantalla; normalmente es rápido de resolver. Si se confirma la energía pero sigue oscura, los culpables habituales son el cable de la pantalla o una placa dañada por un pico de voltaje.",
+          "likelyCauses": [
+            {
+              "cause": "Interruptor del A/C disparado",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Sin energía de muelle/generador al panel del A/C",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Cable de pantalla de 8 pines sin contacto: desenchufado, sucio, o con pines doblados/rotos",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "La pantalla/teclado en sí ha fallado",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "El protector contra sobretensiones de la placa (MOV) se quemó en circuito abierto por un pico de voltaje",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Placa de control averiada",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Confirme que la energía de muelle o el generador esté encendido y que el interruptor principal del A/C esté activado.",
+            "Reinicie el interruptor dedicado de esa unidad.",
+            "Con la energía APAGADA, revise que el conector del cable de la pantalla esté bien asentado y que los pines no estén doblados ni corroídos.",
+            "Pruebe el teclado: si la unidad de otra cabina usa el mismo tipo de pantalla, cambie ese teclado a esta unidad. Si enciende con el teclado prestado, el problema es la pantalla original."
+          ],
+          "whatWeDo": [
+            "Verifique el voltaje en la unidad y en la placa de control.",
+            "Inspeccione/reemplace el cable de pantalla de 8 pines y pruebe la pantalla.",
+            "Revise la protección contra sobretensiones de la placa (un pico de voltaje puede quemar el MOV) y reemplace la placa si ha fallado."
+          ],
+          "whenToCall": "Se confirma energía en el panel pero la pantalla sigue oscura, o sospecha que el barco recibió un pico/sobretensión de voltaje.",
+          "relatedParts": [
+            "Pantalla / panel de control",
+            "Cable de pantalla",
+            "Contactor / relé"
+          ]
+        },
+        {
+          "id": "fault-code",
+          "question": "La pantalla muestra una falla o código de error (HPF, LPF, ASF, LAC, FIL, PLF)",
+          "summary": "Los controles Dometic/Cruisair/Marine Air (como el Elite) muestran un código corto de letras cuando la unidad se apaga para protegerse; cada uno corresponde a una causa específica. Después de cuatro fallas seguidas de HPF, LPF o PLF, el control se bloquea hasta que se reinicia.",
+          "likelyCauses": [
+            {
+              "cause": "HPF — alta presión de refrigerante: casi siempre flujo de agua de mar restringido (filtro obstruido, grifo de fondo cerrado, manguera doblada, o una bomba débil)",
+              "likelihood": "common"
+            },
+            {
+              "cause": "FIL — recordatorio de filtro: el filtro de aire de retorno solo necesita limpieza. No es una falla.",
+              "likelihood": "common"
+            },
+            {
+              "cause": "LPF — baja presión de refrigerante: carga baja, o agua de mar / aire de retorno muy fríos (retardo de apagado de 10 minutos)",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "ASF — falla del sensor de aire: el sensor de aire de la pantalla falló o un cable de la pantalla está suelto/dañado",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "LAC — bajo voltaje de CA: el voltaje de suministro es demasiado bajo (caída de tensión o problema de la energía de muelle)",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "PLF — temperatura del agua demasiado alta en el serpentín del condensador",
+              "likelihood": "rare"
+            }
+          ],
+          "checkYourself": [
+            "Anote las letras exactas que aparecen — HPF, LPF, ASF, LAC, FIL o PLF — cada una indica una causa diferente.",
+            "FIL solo significa limpiar el filtro de aire de retorno y luego restablecer el recordatorio del filtro. No se necesita llamar al servicio técnico.",
+            "Para HPF (la más común), revise primero el flujo de agua de mar y limpie el filtro/colador — esa es la causa la gran mayoría de las veces.",
+            "Si la unidad se bloqueó tras fallas repetidas, un control tipo Elite se restablece apagando (Power OFF) y luego encendiendo (Power ON). Si vuelve a fallar, déjelo para nosotros."
+          ],
+          "whatWeDo": [
+            "Lea el código y confirme la verdadera causa de raíz — flujo, carga de refrigerante, sensor o voltaje.",
+            "Corrija lo que lo provoca: restablezca el flujo de agua de mar, haga prueba de fugas y recargue, o reemplace un sensor o cable de pantalla averiado.",
+            "Borre el bloqueo correctamente y verifique después las presiones y temperaturas."
+          ],
+          "whenToCall": "Cualquier código que regrese tras un solo restablecimiento, un HPF/LPF que no se borre después de limpiar el colador, o un control que muestre 'Call For Service.'",
+          "relatedParts": [
+            "Pantalla / cabezal de control",
+            "Sensor de temperatura",
+            "Refrigerante"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pump",
+      "title": "Problemas de la bomba",
+      "shortTitle": "Bombas",
+      "blurb": "La bomba de agua cruda no funciona, no ceba o hace ruido.",
+      "jobCount": 784,
+      "accent": "ocean",
+      "symptoms": [
+        {
+          "id": "pump-not-running",
+          "question": "La bomba de agua de mar no funciona",
+          "summary": "Primero distinga entre las dos: una bomba SILENCIOSA es un problema eléctrico (energía, relé o motor); una bomba que FUNCIONA pero no mueve agua es un problema de cebado/bloqueo de aire o una obstrucción — vea 'no sale agua por la descarga.' Esta sección trata la silenciosa. Si la bomba nunca arranca, la unidad pierde el agua de enfriamiento y se apaga.",
+          "likelyCauses": [
+            {
+              "cause": "Disyuntor de la bomba disparado o fusible quemado",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Relé o contactor de la bomba averiado",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Motor de la bomba agarrotado o quemado (a menudo zumba pero no gira)",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Escuche la bomba cuando el A/C inicia un ciclo de enfriamiento — ¿silenciosa, zumbando o funcionando?",
+            "Revise el disyuntor/fusible propio de la bomba y restablézcalo una vez.",
+            "No siga encendiendo y apagando la unidad si la bomba no funciona — eso puede sobrecalentar un motor atascado."
+          ],
+          "whatWeDo": [
+            "Confirme el voltaje a la bomba y pruebe el relé/contactor.",
+            "Pruebe el motor de la bomba y reemplácelo si está agarrotado o quemado.",
+            "Vuelva a cebar y confirme el flujo una vez que se restablezca la energía."
+          ],
+          "whenToCall": "La bomba está silenciosa con el disyuntor activado, o zumba pero no funciona.",
+          "relatedParts": [
+            "Bomba de agua cruda",
+            "Contactor / relé"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "title": "Ruidos y vibración",
+      "shortTitle": "Ruidos",
+      "blurb": "Nuevos traqueteos, chirridos o vibración de la unidad o la bomba.",
+      "jobCount": 92,
+      "accent": "signal",
+      "symptoms": [
+        {
+          "id": "new-noise",
+          "question": "La unidad está haciendo un ruido nuevo",
+          "summary": "El tipo de ruido lo acota rápido: un TRAQUETEO o zumbido suele ser algo suelto (rejilla, panel, ductos); un RASPADO o zumbido giratorio es residuos contra la rueda del soplador; un RECHINIDO o CHIRRIDO es un rodamiento que empieza a fallar en el soplador o la bomba — ese conviene detectarlo temprano antes de que se agarrote.",
+          "likelyCauses": [
+            {
+              "cause": "Montaje, ductos, rejilla o panel sueltos que vibran (traqueteo/zumbido)",
+              "likelihood": "common"
+            },
+            {
+              "cause": "Residuos contra la rueda del soplador (raspado/zumbido giratorio)",
+              "likelihood": "occasional"
+            },
+            {
+              "cause": "Rodamiento gastado de la bomba o del soplador (rechinido/chirrido)",
+              "likelihood": "occasional"
+            }
+          ],
+          "checkYourself": [
+            "Anote cuándo ocurre el ruido — al arrancar, durante el enfriamiento o todo el tiempo.",
+            "Revise si hay rejillas, paneles o ductos sueltos que pueda alcanzar y ajustar con seguridad.",
+            "Describa el ruido (traqueteo, raspado, chirrido, rechinido) — nos indica dónde buscar."
+          ],
+          "whatWeDo": [
+            "Localice la fuente y asegure o aísle el componente suelto.",
+            "Inspeccione la rueda del soplador en busca de residuos y los rodamientos del soplador/bomba en busca de desgaste."
+          ],
+          "whenToCall": "Rechinido o chirrido (desgaste del rodamiento) — antes sale más barato que después, antes de que se agarrote.",
+          "relatedParts": [
+            "Bomba de agua cruda",
+            "Rueda del soplador"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,694 @@
+{
+  "intro": "Les commandes de climatisation et de réfrigération marines affichent un code court lorsque le système s'arrête pour se protéger. Repérez votre commande ci-dessous pour comprendre la signification de chaque code et ce qu'il est sûr de vérifier. Lorsqu'un code concerne l'électricité, le fluide frigorigène ou la plomberie sous la ligne de flottaison, la solution sûre est toujours de nous appeler.",
+  "sourceNote": "",
+  "needsManual": [
+    {
+      "brand": "Aqua Air",
+      "note": "Aucun manuel Aqua Air ne figure encore dans notre bibliothèque de référence — nous ne publions pas de codes que nous ne pouvons pas vérifier. Nous effectuons ces entretiens en personne ; les codes seront ajoutés une fois que nous aurons le manuel d'usine."
+    },
+    {
+      "brand": "Isotherm (Indel Webasto)",
+      "note": "Pas encore dans notre bibliothèque de référence — couverture en attente du manuel d'usine."
+    },
+    {
+      "brand": "Vitrifrigo",
+      "note": "Pas encore dans notre bibliothèque de référence — couverture en attente du manuel d'usine."
+    },
+    {
+      "brand": "Flow Marine / Micro Air (FX-2)",
+      "note": "Nous disposons du manuel de la carte de commande FX-2, mais la liste des codes de défaut affichés se trouve dans le manuel de l'afficheur EasyTouch, que nous n'avons pas encore. Le comportement de la carte est connu ; les codes à l'écran sont en attente."
+    }
+  ],
+  "groups": [
+    {
+      "id": "dx-controls",
+      "title": "Commandes autonomes et de centrale de traitement d'air (DX)",
+      "blurb": "L'affichage en cabine sur la plupart des unités à détente directe — Dometic, Cruisair, Marine Air.",
+      "accent": "ice",
+      "controls": [
+        {
+          "id": "elite",
+          "brand": "Dometic / Cruisair / Marine Air",
+          "name": "Elite",
+          "appliesTo": "Unités autonomes DX et centrales de traitement d'air",
+          "source": "Dometic Elite Control Manual L-2230",
+          "reset": "Après quatre défauts HPF, LPF ou PLF consécutifs, la commande se verrouille. Pour réinitialiser : appuyez sur Power pour passer à OFF, puis sur Power pour passer à ON. En cas de nouveau défaut, laissez-nous nous en occuper.",
+          "codes": [
+            {
+              "code": "HPF",
+              "meaning": "Haute pression de fluide frigorigène (refroidissement)",
+              "ownerCheck": "Presque toujours un débit d'eau de mer restreint — vérifiez que le passe-coque est ouvert, nettoyez la crépine et contrôlez la présence d'un fort rejet à la mer."
+            },
+            {
+              "code": "LPF",
+              "meaning": "Basse pression de fluide frigorigène (délai d'arrêt de 10 min)",
+              "ownerCheck": "Vérifiez le débit d'air de reprise (filtre/grille). Suspicion de charge insuffisante = appelez-nous."
+            },
+            {
+              "code": "ASF",
+              "meaning": "Défaillance du capteur d'air",
+              "ownerCheck": "Capteur d'affichage défaillant ou câble d'affichage desserré/endommagé — appelez-nous."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Tension CA faible (baisse de tension)",
+              "ownerCheck": "Vérifiez que l'alimentation du quai/groupe électrogène est stable et que le disjoncteur est enclenché."
+            },
+            {
+              "code": "FIL",
+              "meaning": "Rappel de filtre",
+              "ownerCheck": "Nettoyez simplement le filtre d'air de reprise, puis réinitialisez le rappel. Ce n'est pas une panne."
+            },
+            {
+              "code": "PLF",
+              "meaning": "Température élevée de l'eau du condenseur (Pump Sentry)",
+              "ownerCheck": "Confirmez le débit d'eau de mer — passe-coque ouvert, crépine propre, rejet régulier."
+            },
+            {
+              "code": "LC",
+              "meaning": "Clavier VERROUILLÉ — pas un défaut. Chaque bouton est ignoré, l'unité semble donc morte/insensible (fausse alerte très fréquente).",
+              "ownerCheck": "Déverrouillez-le : appuyez en même temps sur les boutons Up, Down et Fan. 'UL' clignote pour confirmer le déverrouillage, et le clavier fonctionne de nouveau. (Les mêmes trois boutons le reverrouillent.)"
+            }
+          ]
+        },
+        {
+          "id": "captouch",
+          "brand": "Dometic / Cruisair / Marine Air",
+          "name": "CapTouch",
+          "appliesTo": "Commande de cabine autonome DX et à eau glacée (écran tactile)",
+          "source": "Dometic CapTouch Manual L-5119",
+          "reset": "Même famille qu'Elite — se verrouille après quatre défauts HPF/LPF/PLF consécutifs ; réinitialisez avec OFF puis ON.",
+          "codes": [
+            {
+              "code": "ASF",
+              "meaning": "Défaillance du capteur d'air",
+              "ownerCheck": "Capteur ou câble d'affichage — appelez-nous."
+            },
+            {
+              "code": "FIL",
+              "meaning": "Le filtre doit être nettoyé",
+              "ownerCheck": "Nettoyez le filtre et la grille, puis réinitialisez la minuterie du filtre."
+            },
+            {
+              "code": "HPF",
+              "meaning": "Haute pression de fluide frigorigène (non utilisée en mode Chauffage)",
+              "ownerCheck": "Dégagez les obstructions de l'air de reprise et confirmez le débit d'eau de mer."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Tension CA faible",
+              "ownerCheck": "Vérifiez la tension d'alimentation ; se verrouille après le 4e défaut de tension faible."
+            },
+            {
+              "code": "LPF",
+              "meaning": "Basse pression de fluide frigorigène (délai de 10 min)",
+              "ownerCheck": "Vérifiez le débit d'air de reprise ; suspicion de charge insuffisante = appelez-nous."
+            },
+            {
+              "code": "PLF",
+              "meaning": "Température élevée de l'eau du condenseur / faible débit de pompe",
+              "ownerCheck": "Confirmez le débit d'eau de mer — passe-coque, crépine, rejet."
+            }
+          ]
+        },
+        {
+          "id": "smx",
+          "brand": "Cruisair / Marine Air",
+          "name": "SMX / SMX-II",
+          "appliesTo": "Unités autonomes DX et centrales de traitement d'air (claviers SMX)",
+          "source": "SMX II / SMX Online Net Owner's Manual",
+          "reset": "Les arrêts sur défaut sont maintenus — l'unité reste éteinte même après la disparition de la condition. Pour effacer un code clignotant : appuyez sur OFF. Le clavier affiche 'LC' lorsqu'il est verrouillé (pas un défaut) — déverrouillez avec LOCK, puis OFF + RESUME.",
+          "codes": [
+            {
+              "code": "HI/PS",
+              "meaning": "Haute pression de refoulement (~400–425 PSI) — généralement une défaillance de pompe ou une perte de débit d'eau",
+              "ownerCheck": "Confirmez le passe-coque ouvert, la crépine propre, un rejet vigoureux. Réessaie 3× puis reste à l'arrêt jusqu'à réinitialisation."
+            },
+            {
+              "code": "LO/PS",
+              "meaning": "Basse pression d'aspiration — perte de gaz, ou en mode chauffage l'eau est trop froide",
+              "ownerCheck": "Vérifiez le débit d'air de reprise (refroidissement) ou la température de l'eau de mer (chauffage). Suspicion de charge insuffisante = appelez-nous."
+            },
+            {
+              "code": "LO/AC",
+              "meaning": "Tension de fonctionnement faible (sous 100 V / 200 V pendant 3 min et plus)",
+              "ownerCheck": "Vérifiez la présence d'une baisse de tension ou d'un circuit surchargé ; confirmez une tension d'alimentation stable."
+            },
+            {
+              "code": "PE",
+              "meaning": "Erreur de programme dans le logiciel",
+              "ownerCheck": "Défaut de commande — appelez-nous."
+            }
+          ]
+        },
+        {
+          "id": "vmd25",
+          "brand": "Marine Air",
+          "name": "VMD 2.5",
+          "appliesTo": "Unités autonomes DX et à vitesse variable (VFD) (écran tactile, en réseau)",
+          "source": "Dometic VMD 2.5 Display Manual (P/N 4445103927)",
+          "reset": "Les alarmes s'affichent par nom sur l'indicateur d'alarme — touchez-le pour lire l'alarme, touchez CLR pour l'effacer. Effacer l'avis ne corrige pas la cause ; il réapparaît jusqu'à ce que le problème sous-jacent soit résolu.",
+          "codes": [
+            {
+              "code": "High Discharge Pressure",
+              "meaning": "Débit d'eau de mer obstrué/bloqué, condenseur encrassé ou pompe désamorcée par une poche d'air",
+              "ownerCheck": "Confirmez que le passe-coque est ouvert et que l'eau circule, nettoyez la crépine, vérifiez un rejet régulier."
+            },
+            {
+              "code": "Low Suction Pressure",
+              "meaning": "Air de reprise trop froid (nécessite ≥65°F) ou restreint",
+              "ownerCheck": "Dégagez les obstructions de l'air de reprise, nettoyez le filtre et la grille."
+            },
+            {
+              "code": "AC Low Voltage / AC High Voltage",
+              "meaning": "Tension d'alimentation trop basse / trop élevée",
+              "ownerCheck": "Vérifiez la tension à la source d'alimentation ; si cela persiste, appelez-nous."
+            },
+            {
+              "code": "Low Refrigerant",
+              "meaning": "Le système a perdu du fluide frigorigène",
+              "ownerCheck": "Appelez-nous — travail sur le fluide frigorigène uniquement."
+            },
+            {
+              "code": "High VFD Temperature",
+              "meaning": "Le flux d'air vers le dissipateur thermique du variateur est bloqué",
+              "ownerCheck": "Retirez tout objet bloquant le chemin du flux d'air de refroidissement."
+            },
+            {
+              "code": "Filter",
+              "meaning": "Minuterie du filtre atteinte",
+              "ownerCheck": "Nettoyez/remplacez le filtre et réinitialisez les heures de filtre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chiller-controls",
+      "title": "Commandes à eau tempérée et de refroidisseurs",
+      "blurb": "Commandes maîtresses sur les systèmes à eau glacée — TWLC, DDC, CWMC, Q-Logic, PLC.",
+      "accent": "ocean",
+      "controls": [
+        {
+          "id": "twlc",
+          "brand": "Cruisair",
+          "name": "TWLC (Tempered Water Logic Control)",
+          "appliesTo": "Systèmes de refroidisseurs à eau tempérée Cruisair (jusqu'à 6 refroidisseurs)",
+          "source": "Cruisair TWLC Manual L-2199",
+          "reset": "Un refroidisseur se verrouille après des défauts répétés ; après trois verrouillages en 48 heures, l'écran affiche 'Call For Service' et il ne peut plus être réactivé. Ce déverrouillage est une procédure réservée au concessionnaire/à l'usine — appelez-nous. Nous corrigeons toujours d'abord le défaut récurrent, sinon il se reverrouille.",
+          "codes": [
+            {
+              "code": "Flow Switch",
+              "meaning": "Perte du débit d'eau de la boucle (se verrouille après 5)",
+              "ownerCheck": "Confirmez que la pompe de boucle fonctionne, que les vannes sont ouvertes, que les crépines sont propres ; purgez l'air de la boucle."
+            },
+            {
+              "code": "High Discharge",
+              "meaning": "Haute pression de refoulement",
+              "ownerCheck": "Confirmez le débit d'eau de mer (refroidissement) — passe-coque, crépine, pompe."
+            },
+            {
+              "code": "Low Suction",
+              "meaning": "Basse pression d'aspiration",
+              "ownerCheck": "Confirmez le débit de la boucle (refroidissement) / le débit d'eau de mer (chauffage) ; les pressions = appelez-nous."
+            },
+            {
+              "code": "Low AC Voltage",
+              "meaning": "Tension de commande trop basse pendant 2 min et plus",
+              "ownerCheck": "Vérifiez une tension d'alimentation stable et le disjoncteur."
+            },
+            {
+              "code": "Loop High/Low Temp",
+              "meaning": "Eau de boucle en sortie trop chaude (130°F) ou trop froide (37°F)",
+              "ownerCheck": "Confirmez le débit de la boucle ; vérifiez le mélange glycol/eau."
+            },
+            {
+              "code": "...Probe faults",
+              "meaning": "Un capteur de température s'est ouvert/court-circuité/est hors plage",
+              "ownerCheck": "Nous remplaçons le capteur concerné — appelez-nous."
+            }
+          ]
+        },
+        {
+          "id": "ddc",
+          "brand": "Marine Air",
+          "name": "DDC (Digital Diagnostic Control)",
+          "appliesTo": "Ensembles de refroidisseurs modulaires / refroidisseurs MCW",
+          "source": "Dometic DDC Manual L-2281",
+          "reset": "Verrouille le compresseur après quatre défauts HiP ou LoP consécutifs en un cycle. Réinitialisez en plaçant le mode sur Off puis de nouveau sur Cool/Heat (ou en coupant et rétablissant l'alimentation).",
+          "codes": [
+            {
+              "code": "HiP",
+              "meaning": "Haute pression de fluide frigorigène",
+              "ownerCheck": "Confirmez le débit d'eau de mer — vanne de prise d'eau, crépine, pompe."
+            },
+            {
+              "code": "LoP",
+              "meaning": "Basse pression de réfrigérant (délai de 10 min)",
+              "ownerCheck": "Confirmez le débit d'eau glacée/de boucle ; réfrigérant = appelez-nous."
+            },
+            {
+              "code": "FLO",
+              "meaning": "Défaut de débit d'eau glacée",
+              "ownerCheck": "Confirmez que la pompe de circulation tourne, que les vannes sont ouvertes et que la crépine est propre ; purgez l'air."
+            },
+            {
+              "code": "FrE",
+              "meaning": "Thermostat antigel — eau d'alimentation sous 38°F",
+              "ownerCheck": "Confirmez un débit d'eau glacée suffisant et le mélange de glycol."
+            },
+            {
+              "code": "HiL",
+              "meaning": "Limite haute d'eau (alimentation au-dessus de 125°F en chauffage)",
+              "ownerCheck": "Vanne d'inversion possiblement bloquée ou chauffage emballé — appelez-nous."
+            },
+            {
+              "code": "Sen / FSn / HSn",
+              "meaning": "Une sonde de température d'eau est en panne",
+              "ownerCheck": "Nous remplaçons la sonde — appelez-nous."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Basse tension AC (délai de 10 min)",
+              "ownerCheck": "Vérifiez la tension d'alimentation et le disjoncteur."
+            }
+          ]
+        },
+        {
+          "id": "cwmc",
+          "brand": "Marine Air",
+          "name": "CWMC (Chilled Water Master Control)",
+          "appliesTo": "Systèmes d'eau glacée multi-étages (jusqu'à 6 modules DDC)",
+          "source": "Dometic CWMC Manual L-2282",
+          "reset": "Indique les codes DDC (ci-dessus) par étage. Une LED Service-Required fixe signale un défaut ; clignotante, elle signifie qu'un étage est verrouillé sur un défaut fatal (4 consécutifs). Redémarrez un étage avec le bouton SELECT une fois le défaut corrigé.",
+          "codes": [
+            {
+              "code": "(per-stage DDC codes)",
+              "meaning": "Affiche HiP/LoP/FLO/FrE/HiL/Sen/LAC pour l'étage en défaut",
+              "ownerCheck": "Mêmes vérifications que pour les codes DDC ci-dessus ; notez quel étage est signalé."
+            }
+          ]
+        },
+        {
+          "id": "qlogic",
+          "brand": "Cruisair / Marine Air",
+          "name": "Q-Logic (Q3 / Qht)",
+          "appliesTo": "Commandes de cabine du traitement d'air à eau tempérée",
+          "source": "Q-Logic TW Manual L-2962",
+          "reset": "Annulez un défaut en appuyant sur MODE (Q3) ou POWER (Qht). « LC/UL » sur le clavier n'est que le verrouillage du clavier (MODE + UP + FAN pour basculer), pas un défaut.",
+          "codes": [
+            {
+              "code": "IL / - -",
+              "meaning": "Sonde d'eau de boucle en panne (circuit ouvert/court-circuit) — aucun fonctionnement avant réinitialisation",
+              "ownerCheck": "Rebranchez la fiche de la sonde d'eau de boucle ; appuyez sur MODE/POWER pour réinitialiser. Sinon appelez-nous."
+            },
+            {
+              "code": "IS / - -",
+              "meaning": "Défaillance de la sonde de température intérieure",
+              "ownerCheck": "Rebranchez la fiche de la sonde de température intérieure ; le fonctionnement d'urgence reste autorisé."
+            },
+            {
+              "code": "Ar / FL",
+              "meaning": "Le filtre d'air de reprise doit être nettoyé",
+              "ownerCheck": "Nettoyez/remplacez le filtre ; effacez avec FAN + UP + DOWN."
+            },
+            {
+              "code": "OU / OL / HS",
+              "meaning": "Sonde optionnelle extérieure / de boucle / d'humidité non installée ou en panne",
+              "ownerCheck": "Informatif — vérifiez que la sonde optionnelle est branchée, ou ignorez si elle n'est pas installée."
+            }
+          ]
+        },
+        {
+          "id": "plc",
+          "brand": "Dometic",
+          "name": "PLC Chiller Control / FAMU",
+          "appliesTo": "Centrales d'eau glacée séquencées par automate et unités d'air neuf (PGD1 / écran tactile)",
+          "source": "Dometic PLC L-3388 / Basic PLC L-3527 / FAMU P/N 341819",
+          "reset": "Alarmes nommées (pas de codes courts). Le bouton Alarm clignote en rouge — appuyez et maintenez-le ~3 secondes pour l'effacer une fois le défaut corrigé. Les défauts de débit (3 en 30 min) verrouillent le système et nécessitent un redémarrage manuel.",
+          "codes": [
+            {
+              "code": "CW Flow / SW Flow",
+              "meaning": "Perte de débit d'eau glacée ou d'eau de mer",
+              "ownerCheck": "Confirmez que la pompe correspondante tourne, que les vannes sont ouvertes et que la crépine est propre ; purgez l'air."
+            },
+            {
+              "code": "HP / LP",
+              "meaning": "Pressostat haute / basse pression de réfrigérant déclenché",
+              "ownerCheck": "HP → débit d'eau de mer ; LP → débit d'eau glacée / appelez-nous pour le réfrigérant."
+            },
+            {
+              "code": "High Limit / Freeze",
+              "meaning": "Eau d'alimentation trop chaude (125°F) ou trop froide (38°F)",
+              "ownerCheck": "Vérifiez le débit de boucle et le mélange de glycol ; vanne d'inversion bloquée = appelez-nous."
+            },
+            {
+              "code": "Low Voltage",
+              "meaning": "Tension d'entrée hors plage",
+              "ownerCheck": "Vérifiez la tension du quai/groupe électrogène, le disjoncteur et les connexions."
+            }
+          ]
+        },
+        {
+          "id": "varc",
+          "brand": "Dometic",
+          "name": "VARC (Variable-Speed Chiller)",
+          "appliesTo": "Refroidisseurs Dometic VARC à capacité variable / onduleur (écran tactile, multi-étages)",
+          "source": "Dometic VARC IOM L-3499",
+          "reset": "Un défaut doit être acquitté ET effacé sur l'écran VARC avant que le refroidisseur (ou cet étage) ne se réactive. Touchez le bouton d'alarme, affichez l'alarme active, corrigez la cause, puis effacez-la.",
+          "codes": [
+            {
+              "code": "Chilled Water Flow",
+              "meaning": "Perte de débit d'eau glacée (boucle) — le contacteur de débit doit être fermé avant qu'un étage puisse démarrer",
+              "ownerCheck": "Confirmez que la pompe de boucle tourne, que les vannes sont ouvertes et que la crépine est propre ; purgez l'air de la boucle."
+            },
+            {
+              "code": "Chilled Water Freeze Limit",
+              "meaning": "Eau de boucle trop froide (protection antigel)",
+              "ownerCheck": "Confirmez un débit de boucle suffisant et le bon mélange glycol/eau."
+            },
+            {
+              "code": "Chilled Water High Temperature Limit",
+              "meaning": "Eau de boucle trop chaude",
+              "ownerCheck": "Vérifiez le débit de boucle ; une vanne d'inversion bloquée ou un chauffage emballé est à notre charge."
+            },
+            {
+              "code": "High Discharge Pressure",
+              "meaning": "Pression de refoulement trop élevée (se déclenche aussi si une sonde de pression s'ouvre)",
+              "ownerCheck": "Confirmez le débit d'eau de mer — vanne de prise d'eau ouverte, crépine propre, condenseur dégagé."
+            },
+            {
+              "code": "High Discharge Temp",
+              "meaning": "Température des gaz de refoulement trop élevée",
+              "ownerCheck": "Côté réfrigérant — appelez-nous."
+            },
+            {
+              "code": "Low Suction Pressure",
+              "meaning": "Pression d'aspiration sous la limite",
+              "ownerCheck": "Côté réfrigérant — appelez-nous."
+            },
+            {
+              "code": "Condenser Freeze",
+              "meaning": "Protection antigel du condenseur déclenchée",
+              "ownerCheck": "Vérifiez le débit d'eau de mer pour le mode et purgez l'air."
+            },
+            {
+              "code": "Motor Phase",
+              "meaning": "Défaut de phase du moteur du compresseur",
+              "ownerCheck": "Électrique / compresseur — appelez-nous."
+            },
+            {
+              "code": "Sensor fault",
+              "meaning": "Une sonde de température est défectueuse ou non connectée",
+              "ownerCheck": "Nous remplaçons la sonde — appelez-nous."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "condaria",
+      "title": "Condaria / SeaStar",
+      "blurb": "Systèmes italiens de refroidisseur et de ventilo-convecteur — Easy Chiller, LOGIQ et la carte de ventilo-convecteur IDEA.",
+      "accent": "ocean",
+      "controls": [
+        {
+          "id": "easy-chiller",
+          "brand": "Condaria / SeaStar",
+          "name": "Easy Chiller / Top Chiller / LOGIQ",
+          "appliesTo": "Refroidisseurs Condaria/SeaStar",
+          "source": "Condaria Easy Chiller (Rev 01/2010) & SeaStar LOGIQ training",
+          "reset": "Les alarmes s'effacent d'elles-mêmes une fois la cause (débit, pression, sonde) corrigée — aucun déverrouillage propriétaire à saisir. Le menu de programmation est réservé aux techniciens (le modifier annule la garantie Condaria).",
+          "codes": [
+            {
+              "code": "HP1 / HP2",
+              "meaning": "Haute pression de réfrigérant, compresseur 1 / 2",
+              "ownerCheck": "En refroidissement, nettoyez la crépine d'eau de mer et confirmez que la pompe d'eau de mer tourne."
+            },
+            {
+              "code": "LP1 / LP2",
+              "meaning": "Basse pression de réfrigérant, compresseur 1 / 2",
+              "ownerCheck": "Probablement une fuite ou de l'air dans le circuit — appelez-nous."
+            },
+            {
+              "code": "CP",
+              "meaning": "Alarme de circulation d'eau douce (boucle)",
+              "ownerCheck": "Purgez l'air de la boucle d'eau glacée, confirmez que la pompe de circulation tourne, vérifiez l'absence de vannes fermées/de coudes."
+            },
+            {
+              "code": "SP",
+              "meaning": "Alarme de pompe d'eau de mer",
+              "ownerCheck": "Nettoyez la crépine d'eau de mer, confirmez que la pompe d'eau de mer tourne et que la prise d'eau est dégagée."
+            },
+            {
+              "code": "AF1–AF4 / HF1 / HF2",
+              "meaning": "Déclenchements de la sonde de condenseur antigel / haute température",
+              "ownerCheck": "Purgez l'air et confirmez le débit de la pompe correspondante pour le mode (eau de mer en chauffage, boucle en refroidissement)."
+            },
+            {
+              "code": "PE1–PE4",
+              "meaning": "Une sonde d'eau ou d'antigel est débranchée/endommagée",
+              "ownerCheck": "Nous vérifions/remplaçons la sonde — appelez-nous."
+            }
+          ]
+        },
+        {
+          "id": "fan-coil-idea",
+          "brand": "Condaria / SeaStar",
+          "name": "Fan Coil (IDEA board)",
+          "appliesTo": "Traitements d'air à ventilo-convecteur Condaria/SeaStar",
+          "source": "Condaria Fan Coil / IDEA training",
+          "reset": "La plupart des alarmes s'effacent lorsque la sonde/condition est corrigée. Les alarmes de sécurité thermique SE nécessitent une réinitialisation par un technicien via le paramètre P24.",
+          "codes": [
+            {
+              "code": "Hourglass symbol",
+              "meaning": "L'eau n'est pas encore assez froide/chaude, donc la vanne reste fermée et le serpentin « ne fonctionne pas »",
+              "ownerCheck": "Sûr et courant — il y a probablement de l'air dans la boucle d'eau douce. Purgez l'air. Ce n'est PAS un problème de garantie."
+            },
+            {
+              "code": "PE1 / PE2",
+              "meaning": "Défaillance de la sonde d'air / sonde d'eau (PE2 est l'alarme la plus courante)",
+              "ownerCheck": "Nous vérifions les sondes — appelez-nous."
+            },
+            {
+              "code": "SE1 / SE2",
+              "meaning": "Sécurité thermique du chauffage déclenchée",
+              "ownerCheck": "Vérifiez que le ventilateur tourne et que les prises d'air/conduits ne sont pas obstrués ; nécessite une réinitialisation P24 par un technicien."
+            },
+            {
+              "code": "DE1 / SC / BE",
+              "meaning": "Conflit de réglages, soufflerie en court-circuit ou échec de mise à jour",
+              "ownerCheck": "Côté commande — appelez-nous."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-ac",
+      "title": "Autres systèmes A/C",
+      "blurb": "Unités autonomes MABRU et le refroidisseur à onduleur PCWM-VAR.",
+      "accent": "signal",
+      "controls": [
+        {
+          "id": "mabru",
+          "brand": "MABRU",
+          "name": "MABRU (MSCACS)",
+          "appliesTo": "A/C marine autonome MABRU (Standard, VFD, VI inverter, 12V)",
+          "source": "MABRU MSCACS Installation Manual (2025)",
+          "reset": "La plupart des défauts se corrigent en redémarrant au disjoncteur — laissez-le éteint 5 minutes pour les défauts d'eau/tension, ou 30 minutes pour un défaut intermittent de carte d'onduleur (VFD/VI).",
+          "codes": [
+            {
+              "code": "Error 1 / 15",
+              "meaning": "Erreur de lecture du capteur de retour / communication carte-vers-afficheur (humidité possible)",
+              "ownerCheck": "Rebranchez le câble d'afficheur RJ45 CAT5 ; vérifiez l'humidité ; essayez un nouveau câble CAT5."
+            },
+            {
+              "code": "Error 4 / 9",
+              "meaning": "Température élevée de l'évaporateur / protection — l'air ne circule pas",
+              "ownerCheck": "Nettoyez la grille de retour et le filtre, confirmez que le ventilateur tourne, dégagez les obstructions des conduits."
+            },
+            {
+              "code": "Error 5",
+              "meaning": "Fuite de réfrigérant possible / condenseur trop chaud",
+              "ownerCheck": "Confirmez que la température de l'eau du condenseur est inférieure à 110°F ; sur 12V, vérifiez la tension 11,5–14,2. Fuite = appelez-nous."
+            },
+            {
+              "code": "Error 8 / 10",
+              "meaning": "Protection haute pression / température du condenseur — restriction d'eau de mer",
+              "ownerCheck": "Nettoyez le filtre à eau de mer, purgez la pompe à eau de mer, confirmez le débit au passe-coque."
+            },
+            {
+              "code": "Error 12",
+              "meaning": "Protection basse tension (modèles 12V, sous 10,5V)",
+              "ownerCheck": "Augmentez la tension d'alimentation / chargez le parc de batteries."
+            }
+          ]
+        },
+        {
+          "id": "pcwm-var",
+          "brand": "Condaria / SeaStar",
+          "name": "PCWM-VAR (Carel uPC inverter)",
+          "appliesTo": "Refroidisseur à onduleur à vitesse variable (1 à 4 circuits)",
+          "source": "Carel 'Drive for uPC' IOM (PCWM VAR, Rev 04 2017)",
+          "reset": "Ce refroidisseur à onduleur enregistre un vaste ensemble d'alarmes techniques (AL###). Celles sur lesquelles le propriétaire peut agir figurent ci-dessous ; les autres sont des défauts internes d'onduleur/capteur que nous lisons dans le journal. Appuyez sur la touche d'alarme de l'afficheur pendant environ 5 secondes pour réinitialiser après correction du défaut.",
+          "codes": [
+            {
+              "code": "AL098 / AL099",
+              "meaning": "Aucun débit d'eau de mer (pompe de mer)",
+              "ownerCheck": "Nettoyez le filtre/crépine d'eau de mer, confirmez que la pompe à eau de mer tourne, purgez l'air."
+            },
+            {
+              "code": "AL100 / AL101",
+              "meaning": "Aucun débit de recirculation (eau glacée)",
+              "ownerCheck": "Nettoyez le filtre, vérifiez la pompe de recirculation et les vannes, purgez l'air."
+            },
+            {
+              "code": "AL106–AL113",
+              "meaning": "Pression de réfrigérant haute/basse (depuis le pressostat)",
+              "ownerCheck": "Haute → nettoyez le filtre à eau de mer et confirmez la pompe ; basse → appelez-nous."
+            },
+            {
+              "code": "AL102–AL105 / AL120",
+              "meaning": "Déclenchement antigel (air dans le système / mauvais débit au condenseur)",
+              "ownerCheck": "Purgez/éliminez l'air du circuit ; nettoyez le filtre à eau de mer et le condenseur."
+            },
+            {
+              "code": "AL015–AL018",
+              "meaning": "Défaut d'onduleur Power+ (sous-code à l'afficheur)",
+              "ownerCheck": "Attendez quelques minutes et essayez de réinitialiser ; si cela revient, appelez-nous."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrigeration",
+      "title": "Réfrigération et glace",
+      "blurb": "Eskimo Ice, groupes de condensation KRA, Grunert Polar Mate et boîtes portables.",
+      "accent": "ice",
+      "controls": [
+        {
+          "id": "eskimo-ice",
+          "brand": "Dometic",
+          "name": "Eskimo Ice (EI540D / EI540X)",
+          "appliesTo": "Machine à glace en flocons/copeaux à bord",
+          "source": "Eskimo Ice Installation Guide L-3040",
+          "reset": "Un code clignotant = verrouillage. Effacez en cyclant On/Off, en appuyant sur l'interrupteur de réinitialisation ou sur le bouton Function. Les défauts mineurs se corrigent souvent par un redémarrage du disjoncteur de 30 secondes.",
+          "codes": [
+            {
+              "code": "FULL",
+              "meaning": "Bac à glace plein (ou capteur de bac obstrué)",
+              "ownerCheck": "Si la boîte est réellement pleine, c'est normal — elle redémarre à mesure que la glace se dégage. Si elle est vide mais affiche toujours FULL, le capteur de bac est suspect — appelez-nous."
+            },
+            {
+              "code": "H20",
+              "meaning": "Interrupteur d'eau potable / aucun débit d'eau douce",
+              "ownerCheck": "Confirmez que l'alimentation en eau douce est ouverte ; nettoyez le filtre à eau principal et le filtre en Y."
+            },
+            {
+              "code": "HPF",
+              "meaning": "Pression de réfrigérant élevée",
+              "ownerCheck": "Généralement un faible débit d'eau de mer — nettoyez la crépine, confirmez le débit de refoulement (3 en 30 min = verrouillage)."
+            },
+            {
+              "code": "LPF",
+              "meaning": "Pression de réfrigérant basse",
+              "ownerCheck": "Notez la température de l'eau de mer (sous 50°F peut la déclencher) ; réfrigérant = appelez-nous."
+            },
+            {
+              "code": "OCA / OCC / UCA",
+              "meaning": "Surintensité/sous-intensité de la vis ou du compresseur (bourrage de glace ou moteur)",
+              "ownerCheck": "Vérifiez que le tuyau de distribution de glace n'est pas plié/bouché ; défauts internes = appelez-nous."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Tension de ligne AC basse",
+              "ownerCheck": "Vérifiez une alimentation à quai/génératrice stable."
+            }
+          ]
+        },
+        {
+          "id": "kra",
+          "brand": "Dometic",
+          "name": "KRA (433X / 450X)",
+          "appliesTo": "Groupes de condensation de réfrigération / congélation d'appâts (commande numérique)",
+          "source": "Dometic KRA Manual L-3571",
+          "reset": "La commande affiche le code actif et s'efface lorsque la condition de l'interrupteur/sonde est corrigée (des délais anti-cycle-court s'appliquent).",
+          "codes": [
+            {
+              "code": "1A",
+              "meaning": "Défaut de haute pression",
+              "ownerCheck": "Mauvais refroidissement du condenseur — vérifiez le débit/la crépine d'eau brute, ou ventilez l'espace de l'unité ; puis appelez-nous."
+            },
+            {
+              "code": "LP",
+              "meaning": "Défaut de basse pression",
+              "ownerCheck": "Confirmez que le passe-coque est ouvert et que l'eau circule ; réfrigérant = appelez-nous."
+            },
+            {
+              "code": "rE / E0",
+              "meaning": "Défaut de sonde de température (ouverte/court-circuit)",
+              "ownerCheck": "Nous remplaçons la sonde — appelez-nous."
+            },
+            {
+              "code": "EE / EF",
+              "meaning": "Erreur de mémoire de commande (EEPROM)",
+              "ownerCheck": "Défaut de commande — appelez-nous."
+            }
+          ]
+        },
+        {
+          "id": "polar-mate",
+          "brand": "Grunert / Dometic",
+          "name": "Polar Mate (DC)",
+          "appliesTo": "Réfrigération DC autonome (diagnostic par clignotement de LED)",
+          "source": "Grunert Polar Mate Manual L-2058",
+          "reset": "La commande DC fait clignoter un nombre sur sa LED. Les conditions s'effacent lorsque la cause (tension, charge, température) est corrigée.",
+          "codes": [
+            {
+              "code": "1 flash",
+              "meaning": "Tension de batterie basse (sous 10,4V / 22,8V)",
+              "ownerCheck": "Chargez le parc et vérifiez les connexions."
+            },
+            {
+              "code": "2 flashes",
+              "meaning": "Surcharge du ventilateur/relais",
+              "ownerCheck": "Appelez-nous."
+            },
+            {
+              "code": "3 flashes",
+              "meaning": "Surcharge du compresseur (rotor bloqué ou haute pression)",
+              "ownerCheck": "Améliorez le refroidissement/la ventilation du condenseur ; réfrigérant = appelez-nous."
+            },
+            {
+              "code": "5 flashes",
+              "meaning": "Surchauffe (système surchargé ou température ambiante trop élevée)",
+              "ownerCheck": "Améliorez la ventilation/circulation d'air autour de l'unité."
+            }
+          ]
+        },
+        {
+          "id": "cdf-11",
+          "brand": "Dometic",
+          "name": "BordBar CDF-11",
+          "appliesTo": "Glacière portable à compresseur 12/24V",
+          "source": "Dometic CDF-11 Instructions",
+          "reset": "Err1/Err2 signifient que l'unité est défectueuse (réparation uniquement). Si l'électronique intérieure tombe en panne, glissez l'interrupteur d'urgence sur 'Emergency' pour maintenir le refroidissement.",
+          "codes": [
+            {
+              "code": "Power LED flashes orange",
+              "meaning": "Tension insuffisante / pas prêt",
+              "ownerCheck": "Vérifiez/chargez la batterie, rebranchez la fiche, vérifiez le fusible 5A de la fiche et le fusible de la prise."
+            },
+            {
+              "code": "Err1 / Err2",
+              "meaning": "Appareil défectueux",
+              "ownerCheck": "Réparation uniquement — appelez-nous. Utilisez l'interrupteur d'urgence pour maintenir le refroidissement en attendant."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

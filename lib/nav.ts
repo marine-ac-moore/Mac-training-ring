@@ -1,0 +1,13 @@
+/** Shared site navigation — used by the top bar and the menu dropdown. */
+export interface NavLink {
+  href: string;
+  label: string;
+}
+
+export const NAV_LINKS: readonly NavLink[] = [
+  { href: "/assistant", label: "Ask AI" },
+  { href: "/", label: "Home" },
+  { href: "/safety", label: "Safety" },
+  { href: "/troubleshooting", label: "Troubleshooting" },
+  { href: "/fault-codes", label: "Fault Codes" },
+];
