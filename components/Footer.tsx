@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AnchorMark } from "./icons";
+import Image from "next/image";
 import { getMetaFor, totalSymptomCount } from "@/lib/knowledge";
 import { NAV_LINKS } from "@/lib/nav";
 import { useLang, useT } from "./LangProvider";
@@ -23,8 +23,8 @@ export function Footer(): React.ReactElement {
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-[1.5fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
-            <AnchorMark className="size-6 text-aqua" />
-            <span className="font-bold text-ink">
+            <Image src="/logo-mark.png" alt="" width={28} height={28} className="size-7" />
+            <span className="font-[family-name:var(--font-brand)] uppercase tracking-wide text-ink">
               {meta.business.split("—")[0].trim()}
             </span>
           </div>
@@ -62,7 +62,7 @@ export function Footer(): React.ReactElement {
             {meta.disclaimer}
           </p>
           <p className="mt-2 text-[11px] text-muted">
-            {totalSymptomCount()} guides · {meta.generatedFrom} · build LIVE-32
+            {totalSymptomCount()} guides · {meta.generatedFrom} · build LIVE-33
             (prod)
           </p>
         </div>

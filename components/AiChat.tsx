@@ -12,12 +12,15 @@ interface AiChatProps {
   business: string;
   phone: string;
   initialQuestion?: string;
+  /** Override the chat backend (tech portal uses /api/tech/chat). */
+  endpoint?: string;
 }
 
 export function AiChat({
   business,
   phone,
   initialQuestion,
+  endpoint = "/api/chat",
 }: AiChatProps): React.ReactElement {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -71,10 +74,10 @@ export function AiChat({
     setLoading(true);
 
     try {
-      const res = await fetch("/api/chat", {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next, lang }),
+        body: JSON.stringify({ messages: next, lang, tech: (() => { try { return localStorage.getItem("macm_tech") ?? undefined; } catch { return undefined; } })() }),
       });
       const data = (await res.json()) as { reply?: string; error?: string };
       if (!res.ok || data.error) {

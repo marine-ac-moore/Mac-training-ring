@@ -1,8 +1,5 @@
 import knowledge from "@/data/knowledge.json";
 import knowledgeEs from "@/data/knowledge.es.json";
-import knowledgeZh from "@/data/knowledge.zh.json";
-import knowledgeFr from "@/data/knowledge.fr.json";
-import knowledgeRu from "@/data/knowledge.ru.json";
 import type { Lang } from "@/lib/i18n";
 
 export type Likelihood = "common" | "occasional" | "rare";
@@ -112,9 +109,6 @@ export interface IndexedSymptom extends Symptom {
 const BY_LANG: Record<Lang, Knowledge> = {
   en: data,
   es: knowledgeEs as Knowledge,
-  zh: knowledgeZh as Knowledge,
-  fr: knowledgeFr as Knowledge,
-  ru: knowledgeRu as Knowledge,
 };
 
 /** Locale-aware accessors (fall back to English). */

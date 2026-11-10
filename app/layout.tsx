@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import { Archivo_Black, Fraunces, Geist } from "next/font/google";
 import "./globals.css";
 import { SafetyGate } from "@/components/SafetyGate";
 import { SiteNav } from "@/components/SiteNav";
@@ -19,10 +19,17 @@ const body = Geist({
   subsets: ["latin"],
 });
 
+// The wordmark font from marineacandmoore.com — the brand IS the type.
+const brand = Archivo_Black({
+  variable: "--font-brand",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 export const metadata: Metadata = {
-  title: "MAC & Moore | Marine Air Conditioning & Refrigeration",
+  title: "Marine A/C & Moore | Marine Air Conditioning & Refrigeration",
   description:
-    "MAC & Moore — your one-stop marine air conditioning and refrigeration company serving South Florida. Plain-language troubleshooting, fault codes, and 24/7 service.",
+    "Marine A/C & Moore — your one-stop marine air conditioning and refrigeration company serving South Florida. Plain-language troubleshooting, fault codes, and 24/7 service.",
 };
 
 export default function RootLayout({
@@ -36,7 +43,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
-      className={`${display.variable} ${body.variable} h-full antialiased`}
+      className={`${display.variable} ${brand.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         {/* Apply saved theme + language before paint to avoid a flash */}

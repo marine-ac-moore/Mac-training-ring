@@ -27,9 +27,10 @@ function runClaude(system: string, prompt: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const bin = process.env.CLAUDE_BIN || "claude";
     // --system-prompt REPLACES the CLI's default coding-agent persona, so the
-    // model answers purely as the MAC & Moore assistant (no tool/agent meta).
+    // model answers purely as the Marine A/C & Moore assistant (no tool/agent meta).
     const child = spawn(bin, ["-p", "--system-prompt", system, prompt], {
       timeout: CLAUDE_TIMEOUT_MS,
+      killSignal: "SIGKILL",
     });
 
     let out = "";

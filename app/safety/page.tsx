@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SafetySection } from "@/components/SafetySection";
 
 export const metadata: Metadata = {
-  title: "Safety | MAC & Moore",
+  title: "Safety | Marine A/C & Moore",
   description:
     "Read this first — the real hazards of marine air conditioning work and what you should never attempt yourself.",
 };

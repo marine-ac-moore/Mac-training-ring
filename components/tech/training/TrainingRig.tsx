@@ -1,0 +1,97 @@
+"use client";
+
+import { memo, useCallback, useEffect, useRef, useState } from "react";
+import "./training.css";
+import { RIG_MARKUP } from "./rig-markup";
+import { UnitPicker } from "./UnitPicker";
+import { UnitVisual } from "./UnitVisual";
+import { SpecPlate } from "./SpecPlate";
+import { mountRig, type RigHandle } from "@/lib/training/rig";
+import { DEFAULT_UNIT_ID, UNITS, brandsForKind, findUnit, unitsFor } from "@/lib/training/units";
+import type { SystemKind, UnitModel } from "@/lib/training/types";
+
+const KEY_UNIT = "macm_training_unit";
+const KEY_VOLT = "macm_training_volt";
+const KEY_TECH = "macm_tech_name";
+
+function readLocal(key: string, fallback: string): string {
+  try {
+    return localStorage.getItem(key) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocal(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* fine without memory */
+  }
+}
+
+/** The engine owns everything inside this root; React renders it exactly once. */
+const RigMount = memo(function RigMount({ rootRef }: { rootRef: React.RefObject<HTMLDivElement | null> }): React.ReactElement {
+  return <div ref={rootRef} className="trig" dangerouslySetInnerHTML={{ __html: RIG_MARKUP }} />;
+});
+
+export function TrainingRig(): React.ReactElement {
+  // Client-only component (loaded with ssr:false), so lazy initializers may read localStorage.
+  const [unit, setUnit] = useState<UnitModel>(() => findUnit(readLocal(KEY_UNIT, DEFAULT_UNIT_ID)) ?? UNITS[0]);
+  const [voltageIndex, setVoltageIndex] = useState(() => {
+    const vi = Number(readLocal(KEY_VOLT, "0"));
+    return Number.isFinite(vi) && vi >= 0 ? vi : 0;
+  });
+  const [techName, setTechName] = useState(() => readLocal(KEY_TECH, ""));
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const rigRef = useRef<RigHandle | null>(null);
+  const techRef = useRef("");
+
+  useEffect(() => {
+    techRef.current = techName;
+  }, [techName]);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const v = unit.voltages[voltageIndex] ?? unit.voltages[0];
+    if (!rigRef.current) {
+      rigRef.current = mountRig({ root: rootRef.current, unit, voltage: v, techName: () => techRef.current });
+    } else {
+      rigRef.current.setUnit(unit, v);
+    }
+    writeLocal(KEY_UNIT, unit.id);
+    writeLocal(KEY_VOLT, String(voltageIndex));
+  }, [unit, voltageIndex]);
+
+  useEffect(() => () => { rigRef.current?.destroy(); rigRef.current = null; }, []);
+
+  const pick = useCallback((u: UnitModel | undefined) => {
+    if (!u) return;
+    setUnit(u);
+    setVoltageIndex(0);
+  }, []);
+
+  const onKind = useCallback((kind: SystemKind) => {
+    const brand = brandsForKind(kind)[0];
+    pick(brand ? unitsFor(kind, brand.name)[0] : undefined);
+  }, [pick]);
+
+  const onBrand = useCallback((brand: string) => pick(unitsFor(unit.kind, brand)[0]), [pick, unit.kind]);
+  const onUnit = useCallback((id: string) => pick(findUnit(id)), [pick]);
+  const onTech = useCallback((name: string) => { setTechName(name); writeLocal(KEY_TECH, name.trim()); }, []);
+
+  return (
+    <div className="flex flex-col gap-5">
+      <UnitPicker unit={unit} voltageIndex={voltageIndex} techName={techName} onKind={onKind} onBrand={onBrand} onUnit={onUnit} onVoltage={setVoltageIndex} onTech={onTech} />
+      <section aria-label="What the unit looks like" className="flex flex-col gap-3">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-aqua">What you&apos;re looking at</p>
+        <UnitVisual unit={unit} />
+      </section>
+      <SpecPlate unit={unit} voltageIndex={voltageIndex} />
+      <section aria-label="Simulator">
+        <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-aqua">Hands on · {unit.brand} {unit.model}</p>
+        <RigMount rootRef={rootRef} />
+      </section>
+    </div>
+  );
+}

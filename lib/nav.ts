@@ -10,4 +10,9 @@ export const NAV_LINKS: readonly NavLink[] = [
   { href: "/safety", label: "Safety" },
   { href: "/troubleshooting", label: "Troubleshooting" },
   { href: "/fault-codes", label: "Fault Codes" },
+  { href: "/tech", label: "Tech Portal" },
+  { href: "/tech/inventory", label: "Inventory" },
+  { href: "/tech/photos", label: "Boat Photos" },
+  { href: "/tech/assistant", label: "Tech Assistant" },
+  { href: "/tech/training", label: "Training Rig" },
 ];

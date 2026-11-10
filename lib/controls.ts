@@ -1,8 +1,5 @@
 import controlsData from "@/data/controls.json";
 import controlsEs from "@/data/controls.es.json";
-import controlsZh from "@/data/controls.zh.json";
-import controlsFr from "@/data/controls.fr.json";
-import controlsRu from "@/data/controls.ru.json";
 import type { Accent } from "@/lib/knowledge";
 import type { Lang } from "@/lib/i18n";
 
@@ -57,9 +54,6 @@ export interface IndexedControl extends Control {
 const BY_LANG: Record<Lang, ControlsData> = {
   en: data,
   es: controlsEs as ControlsData,
-  zh: controlsZh as ControlsData,
-  fr: controlsFr as ControlsData,
-  ru: controlsRu as ControlsData,
 };
 
 /** Locale-aware accessors (fall back to English). */

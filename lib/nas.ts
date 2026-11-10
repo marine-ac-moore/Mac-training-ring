@@ -1,0 +1,207 @@
+import { access, mkdir, readdir, writeFile, stat } from "node:fs/promises";
+import { join } from "node:path";
+
+/**
+ * Write-only NAS access for the tech portal.
+ *
+ * Techs never touch the NAS directly — the app (running on the Mac with the
+ * share mounted) files things for them, and ONLY into the shapes Mr. Moore
+ * approved: vessel folders containing "<unit> information -spec", "Evidence",
+ * or a named job-photos folder. Nothing is ever overwritten or deleted.
+ */
+
+const MOUNT_CANDIDATES = ["/Volumes/MarineAC Team", "/Volumes/MarineAC Team-1"];
+const VESSEL_ROOT = "1. Vessel";
+const NAS_OP_TIMEOUT_MS = 10_000;
+
+/**
+ * Every NAS call goes through this guard: if macOS blocks the service's
+ * network-volume access (TCC prompt waiting on the Mac's screen), fs calls
+ * hang forever — this turns that into a clean, actionable error instead.
+ */
+export async function nasGuard<T>(op: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () =>
+        reject(
+          new Error(
+            "NAS not responding — likely a macOS permission prompt waiting on the Mac (Allow network-volume access for node), or the share is unmounted",
+          ),
+        ),
+      NAS_OP_TIMEOUT_MS,
+    );
+  });
+  try {
+    return await Promise.race([op, timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** The share can mount as "MarineAC Team" or "MarineAC Team-1" (stale dirs). */
+export async function shareRoot(): Promise<string> {
+  for (const mount of MOUNT_CANDIDATES) {
+    try {
+      const root = join(mount, VESSEL_ROOT);
+      await access(root);
+      const entries = await readdir(root);
+      if (entries.length > 0) return mount;
+    } catch {
+      // try next candidate
+    }
+  }
+  throw new Error("NAS is not mounted");
+}
+
+export async function vesselRoot(): Promise<string> {
+  return join(await shareRoot(), VESSEL_ROOT);
+}
+
+/** Human text → safe single folder/file segment (no traversal, no slashes). */
+export function safeName(input: string): string {
+  const cleaned = input
+    .replace(/[/\\:*?"<>|]/g, " ")
+    .replace(/\.\.+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!cleaned) throw new Error("Empty name");
+  return cleaned.slice(0, 80);
+}
+
+export async function listVessels(): Promise<string[]> {
+  const root = await vesselRoot();
+  const entries = await readdir(root, { withFileTypes: true });
+  return entries
+    .filter((e) => e.isDirectory() && !e.name.startsWith("."))
+    .map((e) => e.name)
+    .sort((a, b) => a.localeCompare(b));
+}
+
+function normVessel(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[#\d]*[✅✔✓]/g, "")
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function bigrams(s: string): Set<string> {
+  const t = normVessel(s).replace(/ /g, "");
+  const out = new Set<string>();
+  for (let i = 0; i < t.length - 1; i++) out.add(t.slice(i, i + 2));
+  return out;
+}
+
+/** Dice coefficient on character bigrams — 0..1 similarity. */
+function similarity(a: string, b: string): number {
+  const A = bigrams(a);
+  const B = bigrams(b);
+  if (A.size === 0 || B.size === 0) return 0;
+  let hits = 0;
+  for (const g of A) if (B.has(g)) hits++;
+  return (2 * hits) / (A.size + B.size);
+}
+
+export type VesselResolution =
+  | { kind: "exact"; name: string }
+  | { kind: "suggest"; suggestions: string[] }
+  | { kind: "new" };
+
+/**
+ * Resolve a typed boat name against existing folders. NEVER creates.
+ * exact = normalized match or one folder containing/contained-by the name;
+ * suggest = close-but-not-certain candidates (typos, partial names);
+ * new = nothing remotely similar.
+ */
+export async function resolveVessel(typed: string): Promise<VesselResolution> {
+  const vessels = await listVessels();
+  const want = normVessel(typed);
+  if (!want) return { kind: "new" };
+
+  const exact = vessels.find((v) => normVessel(v) === want);
+  if (exact) return { kind: "exact", name: exact };
+
+  // one unambiguous containment ("lucy" -> "143 lucy (halter marine )")
+  const containing = vessels.filter((v) => {
+    const n = normVessel(v);
+    return n.includes(want) || want.includes(n);
+  });
+  if (containing.length === 1) return { kind: "exact", name: containing[0] };
+
+  const scored = vessels
+    .map((v) => ({ v, score: similarity(typed, v) }))
+    .filter((x) => x.score >= 0.45)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((x) => x.v);
+  const suggestions = [...new Set([...containing.slice(0, 3), ...scored])].slice(0, 3);
+  return suggestions.length ? { kind: "suggest", suggestions } : { kind: "new" };
+}
+
+/** Existing folder (case-insensitive) or — only when allowed — a new one. */
+async function ensureVesselDir(vessel: string, allowCreate: boolean): Promise<string> {
+  const root = await vesselRoot();
+  const want = safeName(vessel);
+  const existing = (await listVessels()).find(
+    (v) => v.toLowerCase() === want.toLowerCase(),
+  );
+  if (existing) return join(root, existing);
+  if (!allowCreate) {
+    throw new Error(`Vessel folder "${want}" does not exist and creation was not confirmed`);
+  }
+  const dir = join(root, want);
+  await mkdir(dir, { recursive: true });
+  return dir;
+}
+
+export type TechSubfolder =
+  | { kind: "evidence" }
+  | { kind: "spec"; unit: string }
+  | { kind: "job"; name: string };
+
+function subfolderName(sub: TechSubfolder): string {
+  switch (sub.kind) {
+    case "evidence":
+      return "Evidence";
+    case "spec":
+      return `${safeName(sub.unit)} information -spec`;
+    case "job":
+      return safeName(sub.name);
+  }
+}
+
+/** Save uploaded files; never overwrite (unique suffix on collision). */
+export async function savePhotos(
+  vessel: string,
+  sub: TechSubfolder,
+  files: { name: string; data: Buffer }[],
+  allowCreate = false,
+): Promise<{ folder: string; saved: string[] }> {
+  const vesselDir = await ensureVesselDir(vessel, allowCreate);
+  const dir = join(vesselDir, subfolderName(sub));
+  await mkdir(dir, { recursive: true });
+
+  const saved: string[] = [];
+  for (const f of files) {
+    let name = safeName(f.name || "photo.jpg");
+    if (await exists(join(dir, name))) {
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+      const dot = name.lastIndexOf(".");
+      name = dot > 0 ? `${name.slice(0, dot)}_${stamp}${name.slice(dot)}` : `${name}_${stamp}`;
+    }
+    await writeFile(join(dir, name), f.data, { flag: "wx" });
+    saved.push(name);
+  }
+  return { folder: dir, saved };
+}
+
+async function exists(p: string): Promise<boolean> {
+  try {
+    await stat(p);
+    return true;
+  } catch {
+    return false;
+  }
+}

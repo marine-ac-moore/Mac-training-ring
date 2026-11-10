@@ -1,0 +1,1269 @@
+{
+  "parts": [
+    {
+      "id": "p01",
+      "name": "Hose — raw water / drain / AC",
+      "aliases": [
+        "hose",
+        "raw water hose",
+        "drain hose",
+        "AC hose",
+        "discharge hose",
+        "supply hose"
+      ],
+      "unit": "ft",
+      "par": {
+        "edgar": 50,
+        "brandon": 50,
+        "shop": 100
+      },
+      "onHand": {
+        "edgar": 42,
+        "brandon": 50,
+        "shop": 100
+      }
+    },
+    {
+      "id": "p02",
+      "name": "Nitrogen (pressure test)",
+      "aliases": [
+        "nitrogen",
+        "nitro",
+        "N2",
+        "pressure test gas"
+      ],
+      "unit": "bottle",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p03",
+      "name": "Display / thermostat / control head",
+      "aliases": [
+        "display",
+        "thermostat",
+        "t-stat",
+        "tstat",
+        "control",
+        "control box",
+        "keypad",
+        "captouch",
+        "elite control"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p04",
+      "name": "Water / air / temp sensor / probe",
+      "aliases": [
+        "sensor",
+        "probe",
+        "thermistor",
+        "water sensor",
+        "air sensor",
+        "temp sensor",
+        "coil sensor"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      },
+      "onHand": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      }
+    },
+    {
+      "id": "p05",
+      "name": "Raw water pump (common sizes)",
+      "aliases": [
+        "raw water pump",
+        "pump head",
+        "pump motor",
+        "march pump",
+        "oberdorfer",
+        "circ pump"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p06",
+      "name": "High / low pressure switch",
+      "aliases": [
+        "pressure switch",
+        "HP switch",
+        "LP switch",
+        "hi/lo switch",
+        "HPF switch",
+        "hpc",
+        "lpc"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 3,
+        "brandon": 3,
+        "shop": 6
+      },
+      "onHand": {
+        "edgar": 3,
+        "brandon": 3,
+        "shop": 6
+      }
+    },
+    {
+      "id": "p07",
+      "name": "Blower assembly / motor (common sizes)",
+      "aliases": [
+        "blower",
+        "blower motor",
+        "squirrel cage",
+        "blower wheel",
+        "fan motor"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p08",
+      "name": "Fittings / hose barbs / plumbing",
+      "aliases": [
+        "fitting",
+        "barb",
+        "hose barb",
+        "elbow",
+        "nipple",
+        "coupling",
+        "tee",
+        "bushing"
+      ],
+      "unit": "assorted",
+      "par": {
+        "edgar": 20,
+        "brandon": 20,
+        "shop": 40
+      },
+      "onHand": {
+        "edgar": 20,
+        "brandon": 20,
+        "shop": 40
+      }
+    },
+    {
+      "id": "p09",
+      "name": "Capacitor (run / start)",
+      "aliases": [
+        "capacitor",
+        "cap",
+        "run cap",
+        "start cap",
+        "dual cap",
+        "uf"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      },
+      "onHand": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      }
+    },
+    {
+      "id": "p10",
+      "name": "Relay / start relay",
+      "aliases": [
+        "relay",
+        "start relay",
+        "potential relay",
+        "ice cube relay"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      },
+      "onHand": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      }
+    },
+    {
+      "id": "p11",
+      "name": "Sea strainer / basket / lid",
+      "aliases": [
+        "sea strainer",
+        "strainer",
+        "basket",
+        "strainer basket",
+        "strainer lid",
+        "groco",
+        "raritan"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p12",
+      "name": "Hose clamp",
+      "aliases": [
+        "clamp",
+        "hose clamp",
+        "worm clamp",
+        "t-bolt clamp"
+      ],
+      "unit": "assorted",
+      "par": {
+        "edgar": 25,
+        "brandon": 25,
+        "shop": 50
+      },
+      "onHand": {
+        "edgar": 25,
+        "brandon": 25,
+        "shop": 50
+      }
+    },
+    {
+      "id": "p13",
+      "name": "Breaker",
+      "aliases": [
+        "breaker",
+        "circuit breaker",
+        "cbf"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      },
+      "onHand": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      }
+    },
+    {
+      "id": "p14",
+      "name": "Wire / Romex / control cable",
+      "aliases": [
+        "wire",
+        "romex",
+        "romax",
+        "thermostat cable",
+        "display cable",
+        "control cable"
+      ],
+      "unit": "rolls",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p15",
+      "name": "Air filter",
+      "aliases": [
+        "air filter",
+        "filter",
+        "return filter"
+      ],
+      "unit": "assorted",
+      "par": {
+        "edgar": 6,
+        "brandon": 6,
+        "shop": 12
+      },
+      "onHand": {
+        "edgar": 6,
+        "brandon": 6,
+        "shop": 12
+      }
+    },
+    {
+      "id": "p16",
+      "name": "Braze rods / brazing supplies",
+      "aliases": [
+        "braze",
+        "brazing",
+        "braze rod",
+        "silfos",
+        "sil-fos",
+        "stay-silv",
+        "flux"
+      ],
+      "unit": "box",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p17",
+      "name": "Barnacle Buster / descale chem",
+      "aliases": [
+        "barnacle buster",
+        "barnacle",
+        "descale",
+        "seaflush",
+        "sea flush",
+        "rydlyme"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p18",
+      "name": "Pump impeller",
+      "aliases": [
+        "impeller",
+        "pump impeller"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      },
+      "onHand": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      }
+    },
+    {
+      "id": "p19",
+      "name": "Copper / lineset",
+      "aliases": [
+        "copper",
+        "lineset",
+        "line set",
+        "copper tubing",
+        "soft copper"
+      ],
+      "unit": "roll ea size",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p20",
+      "name": "Smart Start / soft start",
+      "aliases": [
+        "smart start",
+        "smartstart",
+        "soft start"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p21",
+      "name": "Motorized / 3-way / reversing valve",
+      "aliases": [
+        "motorized valve",
+        "3-way valve",
+        "reversing valve",
+        "MOV",
+        "diverter valve"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p22",
+      "name": "Refrigerant R-410A",
+      "aliases": [
+        "410a",
+        "410",
+        "r-410",
+        "r410a"
+      ],
+      "unit": "jugs",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p23",
+      "name": "Refrigerant R-422B",
+      "aliases": [
+        "422b",
+        "422",
+        "r-422"
+      ],
+      "unit": "jugs",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p24",
+      "name": "Refrigerant R-134a",
+      "aliases": [
+        "134a",
+        "134",
+        "r-134"
+      ],
+      "unit": "jug",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p25",
+      "name": "Refrigerant R-407C",
+      "aliases": [
+        "407c",
+        "407",
+        "r-407"
+      ],
+      "unit": "jug",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p26",
+      "name": "TXV / expansion valve",
+      "aliases": [
+        "txv",
+        "expansion valve",
+        "tev",
+        "tx valve"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p27",
+      "name": "Filter drier",
+      "aliases": [
+        "filter drier",
+        "filter dryer",
+        "drier",
+        "dryer",
+        "liquid line drier"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      },
+      "onHand": {
+        "edgar": 4,
+        "brandon": 4,
+        "shop": 8
+      }
+    },
+    {
+      "id": "p28",
+      "name": "Contactor",
+      "aliases": [
+        "contactor"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p29",
+      "name": "Fuse (assorted)",
+      "aliases": [
+        "fuse",
+        "blade fuse",
+        "agc",
+        "glass fuse"
+      ],
+      "unit": "assorted",
+      "par": {
+        "edgar": 20,
+        "brandon": 20,
+        "shop": 40
+      },
+      "onHand": {
+        "edgar": 20,
+        "brandon": 20,
+        "shop": 40
+      }
+    },
+    {
+      "id": "p30",
+      "name": "PVC pipe / fittings",
+      "aliases": [
+        "pvc",
+        "pvc fitting",
+        "pvc pipe",
+        "pvc elbow"
+      ],
+      "unit": "assorted",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p31",
+      "name": "Pump seal / shaft seal / seal kit",
+      "aliases": [
+        "pump seal",
+        "shaft seal",
+        "seal kit",
+        "mechanical seal",
+        "lip seal"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 3,
+        "brandon": 3,
+        "shop": 6
+      },
+      "onHand": {
+        "edgar": 3,
+        "brandon": 3,
+        "shop": 6
+      }
+    },
+    {
+      "id": "p32",
+      "name": "O-ring / gasket",
+      "aliases": [
+        "o-ring",
+        "oring",
+        "o ring",
+        "gasket"
+      ],
+      "unit": "assorted kit",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p33",
+      "name": "Duct — insulated runs (mostly 12\")",
+      "aliases": [
+        "duct",
+        "ducting",
+        "duct bag",
+        "insulated duct",
+        "12 duct"
+      ],
+      "unit": "boxes",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p34",
+      "name": "Condensate / drain pan / pan tablets",
+      "aliases": [
+        "condensate",
+        "drain pan",
+        "pan tablet",
+        "condensate tablet"
+      ],
+      "unit": "box tablets",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p35",
+      "name": "Drain cleaner",
+      "aliases": [
+        "drain cleaner",
+        "drain-o",
+        "draino"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p36",
+      "name": "VFD / drive",
+      "aliases": [
+        "vfd",
+        "variable frequency drive",
+        "drive"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p37",
+      "name": "Refrigerant / POE oil",
+      "aliases": [
+        "oil",
+        "poe oil",
+        "refrigerant oil",
+        "compressor oil",
+        "ester oil"
+      ],
+      "unit": "qt",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p38",
+      "name": "Vacuum pump oil",
+      "aliases": [
+        "vac oil",
+        "vacuum oil"
+      ],
+      "unit": "qt",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p39",
+      "name": "Zip ties (assorted)",
+      "aliases": [
+        "zip tie",
+        "ziptie",
+        "cable tie"
+      ],
+      "unit": "bags",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p40",
+      "name": "Electrical tape",
+      "aliases": [
+        "electrical tape",
+        "elec tape"
+      ],
+      "unit": "rolls",
+      "par": {
+        "edgar": 5,
+        "brandon": 5,
+        "shop": 10
+      },
+      "onHand": {
+        "edgar": 5,
+        "brandon": 5,
+        "shop": 10
+      }
+    },
+    {
+      "id": "p41",
+      "name": "Heat shrink / connectors",
+      "aliases": [
+        "heat shrink",
+        "shrink",
+        "wire nut",
+        "butt connector",
+        "ring terminal"
+      ],
+      "unit": "kit",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p42",
+      "name": "Coil cleaner",
+      "aliases": [
+        "coil cleaner",
+        "coil clean"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      },
+      "onHand": {
+        "edgar": 2,
+        "brandon": 2,
+        "shop": 4
+      }
+    },
+    {
+      "id": "p43",
+      "name": "Dielectric grease / anti-seize",
+      "aliases": [
+        "dielectric grease",
+        "anti-seize",
+        "antiseize"
+      ],
+      "unit": "ea",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p44",
+      "name": "Cat5 / RJ45 network cable (DDC controls)",
+      "aliases": [
+        "cat5",
+        "cat 5",
+        "rj45",
+        "rj-45",
+        "network cable"
+      ],
+      "unit": "roll",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    },
+    {
+      "id": "p45",
+      "name": "Refrigerant tap / access valve / cores",
+      "aliases": [
+        "access valve",
+        "schrader",
+        "valve core",
+        "saddle valve",
+        "piercing valve"
+      ],
+      "unit": "assorted",
+      "par": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      },
+      "onHand": {
+        "edgar": 1,
+        "brandon": 1,
+        "shop": 2
+      }
+    }
+  ],
+  "log": [
+    {
+      "ts": "2026-09-04T02:00:23.469Z",
+      "partId": "p22",
+      "location": "edgar",
+      "delta": -2,
+      "by": "edgar",
+      "note": "paperwork: 410a refrigerant"
+    },
+    {
+      "ts": "2026-09-04T02:00:23.472Z",
+      "partId": "p18",
+      "location": "edgar",
+      "delta": -1,
+      "by": "edgar",
+      "note": "paperwork: pump impeller"
+    },
+    {
+      "ts": "2026-09-04T02:00:34.932Z",
+      "partId": "p22",
+      "location": "edgar",
+      "delta": 2,
+      "by": "claude",
+      "note": "undo e2e test"
+    },
+    {
+      "ts": "2026-09-04T02:00:43.878Z",
+      "partId": "p18",
+      "location": "edgar",
+      "delta": 1,
+      "by": "claude",
+      "note": "undo e2e test"
+    },
+    {
+      "ts": "2026-09-04T02:03:26.491Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:03:26.741Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:03:26.961Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:03:27.121Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:03:27.300Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:03:27.471Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:03:27.710Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:03:27.911Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:03:35.647Z",
+      "partId": "p02",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:03:42.596Z",
+      "partId": "p02",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:04:58.847Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:04:59.021Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:04:59.205Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:04:59.411Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:04:59.572Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:04:59.816Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:00.321Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:00.465Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:00.551Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:00.750Z",
+      "partId": "p02",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:00.870Z",
+      "partId": "p03",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:02.961Z",
+      "partId": "p04",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:12.371Z",
+      "partId": "p02",
+      "location": "brandon",
+      "delta": 1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:14.685Z",
+      "partId": "p02",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:15.349Z",
+      "partId": "p02",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:17.317Z",
+      "partId": "p03",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:18.766Z",
+      "partId": "p04",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T02:05:19.946Z",
+      "partId": "p01",
+      "location": "brandon",
+      "delta": -1,
+      "by": "brandon"
+    },
+    {
+      "ts": "2026-09-04T12:36:06.058Z",
+      "partId": "p01",
+      "location": "edgar",
+      "delta": -1,
+      "by": "edgar"
+    },
+    {
+      "ts": "2026-09-04T12:36:06.738Z",
+      "partId": "p01",
+      "location": "edgar",
+      "delta": 1,
+      "by": "edgar"
+    },
+    {
+      "ts": "2026-09-04T12:36:08.176Z",
+      "partId": "p01",
+      "location": "edgar",
+      "delta": -1,
+      "by": "edgar"
+    },
+    {
+      "ts": "2026-09-04T12:36:08.331Z",
+      "partId": "p01",
+      "location": "edgar",
+      "delta": -1,
+      "by": "edgar"
+    },
+    {
+      "ts": "2026-09-04T12:36:08.516Z",
+      "partId": "p01",
+      "location": "edgar",
+      "delta": -1,
+      "by": "edgar"
+    },
+    {
+      "ts": "2026-09-04T12:36:08.630Z",
+      "partId": "p01",
+      "location": "edgar",
+      "delta": -1,
+      "by": "edgar"
+    },
+    {
+      "ts": "2026-09-04T12:36:08.815Z",
+      "partId": "p01",
+      "location": "edgar",
+      "delta": -1,
+      "by": "edgar"
+    },
+    {
+      "ts": "2026-09-04T12:36:08.965Z",
+      "partId": "p01",
+      "location": "edgar",
+      "delta": -1,
+      "by": "edgar"
+    },
+    {
+      "ts": "2026-09-04T12:36:09.099Z",
+      "partId": "p01",
+      "location": "edgar",
+      "delta": -1,
+      "by": "edgar"
+    },
+    {
+      "ts": "2026-09-04T12:36:09.263Z",
+      "partId": "p01",
+      "location": "edgar",
+      "delta": -1,
+      "by": "edgar"
+    }
+  ]
+}
