@@ -79,6 +79,8 @@ export interface UnitModel {
   visual: VisualFlags;
   /** Dimensions text, e.g. "12.2 × 20.4 × 12.4 in" */
   dims?: string;
+  /** Product photo under /public/training (from the factory spec sheet or catalog) */
+  photo?: { src: string; credit: string; small?: boolean };
 }
 
 export interface Brand {

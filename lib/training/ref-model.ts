@@ -26,11 +26,22 @@ export interface RefParams {
   restr: number;
   ncg: number;
   rvStuck: boolean;
+  /** Worn impeller / tired pump, % of flow lost */
+  impeller: number;
+  /** Thru-hull / inlet hose restriction, % */
+  thruhull: number;
+  /** Low-pressure switch condition */
+  lpSwitch: "ok" | "bad";
+  /** High-pressure switch condition: bad = trips with normal head, wireOff = compressor never gets a call */
+  hpSwitch: "ok" | "bad" | "wireOff";
+  /** Chiller flow switch stuck open */
+  flowSwitchBad: boolean;
 }
 
 export const REF_DEFAULTS: RefParams = {
   refrig: "410A", hold: true, power: true, mode: "cool", cabin: 78, blower: 100, filter: 0,
   seacock: true, airlock: false, strainer: 0, foul: 0, sw: 82, charge: 100, restr: 0, ncg: 0, rvStuck: false,
+  impeller: 0, thruhull: 0, lpSwitch: "ok", hpSwitch: "ok", flowSwitchBad: false,
 };
 
 export const CHILLER_DEFAULTS: RefParams = { ...REF_DEFAULTS, cabin: 54 };
@@ -67,6 +78,8 @@ export interface RefDyn {
 }
 
 export type RefTrip = "HPF" | "LPF" | "OL" | "FLOW" | "FRZ" | null;
+
+export const isCalling = (p: RefParams): boolean => p.power && p.hpSwitch !== "wireOff";
 
 export interface RefState {
   t: number;
@@ -135,7 +148,7 @@ export function refModel(p: RefParams, ice: number, e: RefEngine): RefModelOut {
   const eff = p.mode === "heat" && !p.rvStuck ? "heat" : "cool";
   const air = (p.blower / 100) * (1 - p.filter / 100);
   const airEff = Math.max(0, air * (1 - 0.88 * ice));
-  const water = (p.seacock ? 1 : 0) * (p.airlock ? 0 : 1) * (1 - p.strainer / 100);
+  const water = (p.seacock ? 1 : 0) * (p.airlock ? 0 : 1) * (1 - p.strainer / 100) * (1 - (0.9 * p.impeller) / 100) * (1 - p.thruhull / 100);
   const waterEff = water * (1 - (0.8 * p.foul) / 100);
   const c = p.charge / 100, r = p.restr / 100, over = Math.max(0, c - 1), under = Math.max(0, 1 - c);
   const approach = chiller ? 12 : 31;
@@ -182,6 +195,9 @@ function applySafeties(rs: RefState, p: RefParams, m: RefModelOut, e: RefEngine,
     rs.lpT = 0;
     return;
   }
+  if (p.hpSwitch === "bad") trip(rs, "HPF");
+  if (p.lpSwitch === "bad" && rs.t > 2) trip(rs, "LPF");
+  if (chiller && p.flowSwitchBad) trip(rs, "FLOW");
   if (d.headP > e.HP_CUT) {
     rs.hpT += dt;
     if (rs.hpT > 2) trip(rs, "HPF");
@@ -201,7 +217,7 @@ function applySafeties(rs: RefState, p: RefParams, m: RefModelOut, e: RefEngine,
 export function refStep(rs: RefState, p: RefParams, e: RefEngine, dt: number): void {
   const m = refModel(p, rs.ice, e);
   rs.m = m;
-  const running = p.power && !rs.trip && !rs.failed;
+  const running = isCalling(p) && !rs.trip && !rs.failed;
   rs.running = running;
   const d = rs.d, amb = (p.cabin + p.sw) / 2, eq = e.satP(amb);
   const k = (tau: number): number => 1 - Math.exp(-dt / tau);

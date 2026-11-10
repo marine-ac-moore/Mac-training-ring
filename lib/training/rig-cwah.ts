@@ -1,8 +1,9 @@
 /** Water-side tab controller for chilled-water air handlers. */
 import { CWAH_DEFAULTS, cwahModel, cwahStep, initialCwahState, type CwahOut, type CwahParams, type CwahSpec, type CwahState } from "./cwah-model";
-import { CWAH_FAULTS, faultsFor, type Fault } from "./faults";
+import { CWAH_FAULTS, faultsFor, grade, resultHtml, type Fault } from "./faults";
+import { CWAH_CASES } from "./cases";
 import { cwahSvg } from "./svg";
-import { StyleCache, bindPresets, buildControls, drawFins, f0, f1, listHtml, readingsRows, segBind, setRow, setSeg, shuffle, type ControlGroup, type Preset } from "./rig-ui";
+import { StyleCache, bindPresets, buildControls, drawFins, f0, f1, listHtml, readingsRows, resetInto, segBind, setRow, setSeg, shuffle, type ControlGroup, type Preset } from "./rig-ui";
 import type { SectionCtx } from "./rig-progress";
 import type { UnitModel } from "./types";
 
@@ -38,13 +39,14 @@ const ROWS: [string, string][] = [["sa", "Supply air"], ["wi", "Water in"], ["wo
 export function createCwahSection(ctx: SectionCtx): CwahSection {
   const { $ } = ctx;
   let unit!: UnitModel, spec: CwahSpec = { loopGpm: 3, cfm: 400 };
-  let cp: CwahParams = { ...CWAH_DEFAULTS };
+  const cp: CwahParams = { ...CWAH_DEFAULTS };
   let cs: CwahState = initialCwahState(cp);
   let m: CwahOut = cwahModel(cp, spec);
   let syncCtl: () => void = () => {}, updChips: () => void = () => {};
   const sc = new StyleCache();
   let explainT = 0;
   let quiz: { f: Fault<CwahParams>; answered: boolean } | null = null;
+  let lastQuizId = "";
   let quizMode = false;
   const section: CwahSection = { speed: 10, setUnit, step, render, onShow: () => {} };
 
@@ -55,7 +57,7 @@ export function createCwahSection(ctx: SectionCtx): CwahSection {
   function setUnit(u: UnitModel): void {
     unit = u;
     spec = { loopGpm: u.loopGpm ?? 3, cfm: Math.round((u.btu / 1000) * 32) };
-    cp = { ...CWAH_DEFAULTS };
+    resetInto(cp, CWAH_DEFAULTS);
     cs = initialCwahState(cp);
     syncCtl = buildControls($("#cwControls"), GROUPS, cp as unknown as Record<string, unknown>, "cw-", () => updChips());
     updChips = bindPresets($("#cwPresets"), PRESETS, cp as unknown as Record<string, unknown>, CWAH_DEFAULTS as unknown as Record<string, unknown>, ["power"], () => syncCtl());
@@ -139,15 +141,19 @@ export function createCwahSection(ctx: SectionCtx): CwahSection {
 
   /* ---- quiz ---- */
   function newQuiz(): void {
-    const pool = faultsFor(CWAH_FAULTS, "cwah");
-    const f = pool[Math.floor(Math.random() * pool.length)];
+    const pool = [...faultsFor(CWAH_FAULTS, "cwah"), ...faultsFor(CWAH_CASES, "cwah")];
+    const ps = pool.filter((x) => x.id !== lastQuizId);
+    const f = ps[Math.floor(Math.random() * ps.length)];
+    lastQuizId = f.id;
     quiz = { f, answered: false };
-    cp = { ...CWAH_DEFAULTS, ...f.set };
+    resetInto(cp, CWAH_DEFAULTS, f.set);
     cs = initialCwahState(cp);
     $("#cwComplaint").textContent = `"${f.c}"`;
     buildControls($("#cwQuizCtrls"), [{ name: "", items: GROUPS[0].items.slice(0, 2) }], cp as unknown as Record<string, unknown>, "cwq-");
-    const others = shuffle([...new Set(pool.map((x) => x.ans))].filter((a) => a !== f.ans)).slice(0, 5);
-    $("#cwChoices").innerHTML = shuffle([f.ans, ...others]).map((a) => `<button type="button" class="choice">${a}</button>`).join("");
+    const answers = [...new Set(pool.map((x) => x.ans))].filter((a) => a !== f.ans);
+    const alt = f.accept ? shuffle(f.accept.filter((a) => answers.includes(a))).slice(0, 1) : [];
+    const others = shuffle(answers.filter((a) => !alt.includes(a))).slice(0, 5 - alt.length);
+    $("#cwChoices").innerHTML = shuffle([f.ans, ...alt, ...others]).map((a) => `<button type="button" class="choice">${a}</button>`).join("");
     $("#cwResult").hidden = true;
     $("#cwExplainCard").hidden = true;
     syncCtl();
@@ -157,16 +163,18 @@ export function createCwahSection(ctx: SectionCtx): CwahSection {
     const b = (e.target as HTMLElement).closest(".choice") as HTMLButtonElement | null;
     if (!b || !quiz || quiz.answered) return;
     quiz.answered = true;
-    const ok = b.textContent === quiz.f.ans;
+    const chosen = b.textContent ?? "";
+    const g = grade(quiz.f, chosen);
+    const ok = g !== "wrong";
     [...$("#cwChoices").children].forEach((c) => {
       const cb = c as HTMLButtonElement;
       cb.disabled = true;
       if (cb.textContent === quiz!.f.ans) cb.classList.add("right");
-      else if (cb === b) cb.classList.add("wrong");
+      else if (cb === b) cb.classList.add(g === "direction" ? "right" : "wrong");
     });
     const r = $("#cwResult");
     r.hidden = false;
-    r.innerHTML = `<b>${ok ? "Correct" : "Not quite"}</b> · It was: ${quiz.f.ans}.<br>${quiz.f.teach}`;
+    r.innerHTML = resultHtml(quiz.f, chosen);
     $("#cwExplainCard").hidden = false;
     ctx.log("Water side", quiz.f.ans, ok, 0);
   });
@@ -178,7 +186,7 @@ export function createCwahSection(ctx: SectionCtx): CwahSection {
     $("#cwQuizCard").hidden = !quizMode;
     $("#cwExplainCard").hidden = quizMode;
     if (quizMode) newQuiz();
-    else { quiz = null; cp = { ...CWAH_DEFAULTS }; cs = initialCwahState(cp); syncCtl(); }
+    else { quiz = null; resetInto(cp, CWAH_DEFAULTS); cs = initialCwahState(cp); syncCtl(); }
   });
   setSeg($("#cwSpeed"), "10");
   void unit;

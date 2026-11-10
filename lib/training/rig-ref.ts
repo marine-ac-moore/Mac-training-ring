@@ -1,12 +1,14 @@
 /** Refrigeration tab controller: controls, gauges, schematic animation, explanations and the mystery-fault quiz. */
 import { REFRIGERANTS } from "./refrigerants";
 import { CHILLER_DEFAULTS, REF_DEFAULTS, initialRefState, makeRefEngine, refModel, refStep, resetTrip, type RefEngine, type RefModelOut, type RefParams, type RefState } from "./ref-model";
-import { REF_FAULTS, faultsFor, type Fault } from "./faults";
+import { REF_FAULTS, faultsFor, grade, resultHtml, type Fault } from "./faults";
+import { REF_CASES } from "./cases";
 import { refSpec } from "./sim-spec";
 import { refSvg } from "./svg";
-import { StyleCache, bindPresets, buildControls, clamp, drawFins, f0, f1, listHtml, makeGauge, mountSvg, readingsRows, segBind, setRow, setSeg, shuffle, type ControlGroup, type Preset, type SvgMount } from "./rig-ui";
+import { StyleCache, bindPresets, buildControls, clamp, drawFins, f0, f1, listHtml, makeGauge, mountSvg, readingsRows, resetInto, segBind, setRow, setSeg, shuffle, type ControlGroup, type Preset, type SvgMount } from "./rig-ui";
 import type { SectionCtx } from "./rig-progress";
 import type { RefKey, SystemKind, UnitModel, VoltageSpec } from "./types";
+import type { ControlDef } from "./rig-ui";
 
 export interface RefSection {
   speed: number;
@@ -55,7 +57,13 @@ function groups(unit: UnitModel, w: Words): ControlGroup[] {
       { id: "seacock", type: "toggle", label: "Seacock open" },
       { id: "airlock", type: "toggle", label: "Pump air-locked" },
       { id: "strainer", type: "range", label: "Strainer clogged", min: 0, max: 100, step: 5, unit: "%" },
+      { id: "thruhull", type: "range", label: "Thru-hull / hose restricted", min: 0, max: 100, step: 5, unit: "%" },
+      { id: "impeller", type: "range", label: "Impeller worn / pump tired", min: 0, max: 100, step: 5, unit: "%" },
       { id: "foul", type: "range", label: "Coil scale / growth", min: 0, max: 90, step: 5, unit: "%" } ] },
+    { name: "Switches & safeties", items: [
+      { id: "hpSwitch", type: "seg", label: "HP switch", opts: [["ok", "OK"], ["bad", "Trips early"], ["wireOff", "Wire off"]] },
+      { id: "lpSwitch", type: "seg", label: "LP switch", opts: [["ok", "OK"], ["bad", "Trips early"]] },
+      ...(unit.kind === "chiller" ? [{ id: "flowSwitchBad", type: "toggle", label: "Flow switch stuck open" } as ControlDef] : []) ] },
     { name: "Refrigerant", items: [
       { id: "charge", type: "range", label: "Charge (of nameplate)", min: 50, max: 150, step: 5, unit: "%" },
       { id: "restr", type: "range", label: "Restriction (drier / metering)", min: 0, max: 90, step: 5, unit: "%" },
@@ -64,7 +72,7 @@ function groups(unit: UnitModel, w: Words): ControlGroup[] {
 }
 
 function presets(kind: SystemKind): Preset[] {
-  const common: Preset[] = [["Normal", {}], ["Overcharged", { charge: 135 }], ["Undercharged", { charge: 65 }], ["Clogged strainer", { strainer: 85 }], ["Pump air-locked", { airlock: true }], ["Seacock closed", { seacock: false }], ["Scaled coil", { foul: 65 }], ["Restriction", { restr: 65 }], ["Air in system", { ncg: 70 }]];
+  const common: Preset[] = [["Normal", {}], ["Overcharged", { charge: 135 }], ["Undercharged", { charge: 65 }], ["Clogged strainer", { strainer: 85 }], ["Worn impeller", { impeller: 75 }], ["Thru-hull restricted", { thruhull: 80 }], ["Pump air-locked", { airlock: true }], ["Seacock closed", { seacock: false }], ["Scaled coil", { foul: 65 }], ["Restriction", { restr: 65 }], ["Air in system", { ncg: 70 }], ["Bad HP switch", { hpSwitch: "bad" }], ["HP switch wire off", { hpSwitch: "wireOff" }], ["Bad LP switch", { lpSwitch: "bad" }]];
   if (kind === "chiller") return [...common, ["Loop pump off", { blower: 0 }], ["Air in loop", { filter: 70 }], ["Cold loop + low flow", { blower: 35, cabin: 44 }], ["Heat + cold water", { mode: "heat", sw: 48, cabin: 62 }]];
   return [...common, ["Blower off", { blower: 0 }], ["Dirty filter", { filter: 70 }], ["Heat + dirty filter", { mode: "heat", filter: 70, sw: 68, cabin: 64 }], ["Heat + cold water", { mode: "heat", sw: 48, cabin: 62 }], ["Stuck reversing valve", { mode: "heat", rvStuck: true, sw: 68, cabin: 64 }]];
 }
@@ -74,7 +82,8 @@ const ROWS: [string, string][] = [["sh", "Superheat"], ["sc", "Subcooling"], ["d
 export function createRefSection(ctx: SectionCtx): RefSection {
   const { $ } = ctx;
   let unit!: UnitModel, w = words("sc"), kind: SystemKind = "sc";
-  let rp: RefParams = { ...REF_DEFAULTS }, defaults = REF_DEFAULTS;
+  const rp: RefParams = { ...REF_DEFAULTS };
+  let defaults = REF_DEFAULTS;
   let eng!: RefEngine, rs!: RefState;
   let gLow: (p: number) => void = () => {}, gHigh: (p: number) => void = () => {};
   let syncCtl: () => void = () => {}, updChips: () => void = () => {};
@@ -83,6 +92,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
   let pipes: Record<string, SVGElement> = {}, flows: Record<string, SVGElement> = {};
   let explainT = 0;
   let quiz: { f: Fault<RefParams>; answered: boolean } | null = null;
+  let lastQuizId = "";
   let quizMode = false;
   const section: RefSection = { speed: 10, setUnit, step, render, onShow: () => svgMount?.go() };
 
@@ -110,7 +120,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     unit = u; currentV = v; kind = u.kind;
     w = words(kind);
     defaults = kind === "chiller" ? CHILLER_DEFAULTS : REF_DEFAULTS;
-    rp = { ...defaults, refrig: u.refrigerant };
+    resetInto(rp, defaults, { refrig: u.refrigerant });
     rebuildEngine();
     rs = initialRefState(rp, eng);
     $("#refSub").textContent = w.sub;
@@ -139,6 +149,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     if (rs.trip === "FLOW") return ["Lockout · FLOW", "crit"];
     if (rs.trip === "FRZ") return ["Lockout · FREEZE", "crit"];
     if (rs.trip === "OL") return ["Thermal overload", "warn"];
+    if (rp.hpSwitch === "wireOff") return ["Calling · compressor off", "crit"];
     return [`Running · ${rp.mode === "cool" ? "Cool" : "Heat"}`, m.flood > 0.05 || d.headP > 400 || d.suctP < 70 ? "warn" : "ok"];
   }
 
@@ -218,7 +229,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     sc.set(bl, "animationDuration", `${(0.5 / Math.max(rp.blower / 100, 0.05)).toFixed(2)}s`);
     const pi = $("#pumpImp");
     sc.set(pi, "animationPlayState", run ? "running" : "paused");
-    sc.set(pi, "animationDuration", rp.airlock ? ".25s" : ".6s");
+    sc.set(pi, "animationDuration", rp.airlock ? ".25s" : rp.impeller > 40 ? "1.4s" : ".6s");
     $("#bubbles").setAttribute("opacity", rp.airlock && run ? "1" : "0");
     const wd = $("#wdash"), wOn = run && m.water > 0.02;
     sc.set(wd, "animationPlayState", wOn ? "running" : "paused");
@@ -228,7 +239,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     $("#overTxt").textContent = run ? (wOn ? (m.water < 0.5 ? "weak stream" : "good stream") : "NO STREAM") : "";
     $("#compG").classList.toggle("shake", run);
     $("#compBody").style.stroke = rs.failed ? "var(--crit)" : d.dischT > 225 ? "var(--warn)" : "var(--ink)";
-    $("#compState").textContent = rs.failed ? "Failed: broken valves / bearings" : !rp.power ? "Off" : rs.trip ? (rs.trip === "OL" ? "Off on internal overload" : `Off: ${rs.trip} lockout`) : flood ? "Running, slugging liquid" : "Running";
+    $("#compState").textContent = rs.failed ? "Failed: broken valves / bearings" : !rp.power ? "Off" : rs.trip ? (rs.trip === "OL" ? "Off on internal overload" : `Off: ${rs.trip} lockout`) : rp.hpSwitch === "wireOff" ? "Off: no call (HP switch circuit open)" : flood ? "Running, slugging liquid" : "Running";
   }
 
   function render(dtReal: number): void {
@@ -246,11 +257,16 @@ export function createRefSection(ctx: SectionCtx): RefSection {
   function explainTrips(add: (l: string, t: string) => void): void {
     const d = rs.d;
     if (rs.failed) add("crit", "Compressor is destroyed. Liquid slugging and/or overheating broke the valves or washed out the bearings. On the boat: confirm with a locked-rotor / megger test, replace compressor and filter-drier, evacuate to 500 microns, weigh in the charge, and fix the original cause.");
+    if (rp.power && rp.hpSwitch === "wireOff" && !rs.failed) add("info", "Compressor is not being called, so pressures sit at the equalized value for the ambient. Compare with the display: it says COOL.");
     if (!rp.power) add("info", "Unit is off. Pressures equalize toward the saturation pressure of the surrounding temperature. A reading like this on a running unit means the compressor isn't pumping.");
-    if (rs.trip === "HPF") add("crit", `High-pressure switch opened at ${eng.HP_CUT} psig. Unit is locked out. Fix the cause before you reset, or it will trip again.`);
-    if (rs.trip === "LPF") add("crit", `Low-pressure switch opened (below ${eng.LP_CUT} psig for 45 s). Unit is locked out.`);
+    if (rs.trip === "HPF" && rp.hpSwitch === "bad") add("crit", `HPF lockout, but the head was only ${f0(rs.tripInfo?.head ?? 0)} psig when it tripped: nowhere near ${eng.HP_CUT}. Pressures are honest; the switch or its push-on connections are not. Check the fittings at the switch and the board before you condemn anything on the refrigerant side.`);
+    else if (rs.trip === "HPF") add("crit", `High-pressure switch opened at ${eng.HP_CUT} psig. Unit is locked out. Fix the cause before you reset, or it will trip again.`);
+    if (rs.trip === "LPF" && rp.lpSwitch === "bad") add("crit", `Immediate LPF with ${f0(rs.tripInfo?.suct ?? 0)} psig on the suction gauge: the charge is fine, the low-pressure switch is lying. Replace the switch.`);
+    if (rs.trip === "FLOW" && rp.flowSwitchBad) add("crit", "FLOW fault with a full loop and the circ pump running: the flow switch itself is stuck open or its paddle is fouled. Replace it; also confirm the board is getting full voltage, a chiller on 120 V will throw odd faults.");
+    if (rp.power && rp.hpSwitch === "wireOff") add("crit", "Display says cooling, blower runs, but the compressor never starts: the high-pressure switch wire is off, so the board thinks the switch is open. Pull the cover and check the push-on fittings at the switch.");
+    if (rs.trip === "LPF" && rp.lpSwitch !== "bad") add("crit", `Low-pressure switch opened (below ${eng.LP_CUT} psig for 45 s). Unit is locked out.`);
     if (rs.trip === "OL") add("warn", "Compressor shut off on its internal overload from running too hot. It resets on its own once the shell cools.");
-    if (rs.trip === "FLOW") add("crit", "Flow switch is open: not enough chilled water moving through the brazed plate, so the control refuses to run the compressor. Check the loop pump, its breaker and relay, then air and closed valves in the loop.");
+    if (rs.trip === "FLOW" && !rp.flowSwitchBad) add("crit", "Flow switch is open: not enough chilled water moving through the brazed plate, so the control refuses to run the compressor. Check the loop pump, its breaker and relay, then air and closed valves in the loop.");
     if (rs.trip === "FRZ") add("crit", "Freeze protection opened: leaving water headed for 32 °F. A frozen brazed plate splits. Low loop flow or a loop that is already too cold is the cause, not the stat.");
     if (rp.hold && rs.running) {
       if (d.headP > eng.HP_CUT) add("crit", `Head is ${f0(d.headP)} psig. A real unit locks out on HPF at ${eng.HP_CUT} psig. The switch is jumpered here so the fault stays visible. Never jumper a safety on a boat.`);
@@ -273,6 +289,8 @@ export function createRefSection(ctx: SectionCtx): RefSection {
       if (!rp.seacock) why.push("the seacock is closed");
       if (rp.airlock) why.push("the pump is air-locked (impeller spins, no water moves; bleed it and make sure the pump sits below the waterline)");
       if (rp.strainer > 0) why.push(`the strainer is ${rp.strainer}% blocked`);
+      if (rp.thruhull > 0) why.push(`the thru-hull or inlet hose is ${rp.thruhull}% restricted (shells, growth, mud)`);
+      if (rp.impeller > 0) why.push(`the impeller is ${rp.impeller}% worn (pump spins, moves little water)`);
       add(m.water < 0.5 ? "crit" : "warn", `Seawater flow is ${f1(m.gpm)} GPM because ${why.join(" and ")}. ${heat ? "In heat mode the seawater coil is the evaporator, so low flow drops suction pressure." : "The condenser can't reject heat, so head pressure climbs toward the HP switch. Always check the overboard stream first."}`);
     }
     if (rp.foul > 10) add("warn", "Scale or growth on the seawater coil insulates it. Water flow looks fine, but the refrigerant has to run hotter to push the same heat through, so head pressure is high. Acid-flush the coil.");
@@ -302,21 +320,26 @@ export function createRefSection(ctx: SectionCtx): RefSection {
   }
 
   /* ---- quiz ---- */
-  function choiceList(correct: string): string[] {
-    const all = faultsFor(REF_FAULTS, kind);
-    const others = shuffle([...new Set(all.map((f) => f.ans))].filter((a) => a !== correct)).slice(0, 5);
-    return shuffle([correct, ...others]);
+  const pool = (): Fault<RefParams>[] => [...faultsFor(REF_FAULTS, kind), ...faultsFor(REF_CASES, kind)];
+
+  function choiceList(f: Fault<RefParams>): string[] {
+    const answers = [...new Set(pool().map((x) => x.ans))].filter((a) => a !== f.ans);
+    // keep one of the accepted alternatives in the mix so "right direction" is a real option
+    const alt = f.accept ? shuffle(f.accept.filter((a) => answers.includes(a))).slice(0, 1) : [];
+    const others = shuffle(answers.filter((a) => !alt.includes(a))).slice(0, 5 - alt.length);
+    return shuffle([f.ans, ...alt, ...others]);
   }
 
   function newQuiz(): void {
-    const pool = faultsFor(REF_FAULTS, kind);
-    const f = pool[Math.floor(Math.random() * pool.length)];
+    const ps = pool().filter((x) => x.id !== lastQuizId);
+    const f = ps[Math.floor(Math.random() * ps.length)];
+    lastQuizId = f.id;
     quiz = { f, answered: false };
-    rp = { ...defaults, refrig: rp.refrig, ...f.set, power: false, hold: false } as RefParams;
+    resetInto(rp, defaults, { refrig: rp.refrig }, f.set, { power: false, hold: false });
     rs = initialRefState(rp, eng);
     $("#refComplaint").textContent = `"${f.c}"`;
     buildControls($("#refQuizCtrls"), [{ name: "", items: groups(unit, w)[0].items.slice(0, 3) }], rp as unknown as Record<string, unknown>, "rq-");
-    $("#refChoices").innerHTML = choiceList(f.ans).map((a) => `<button type="button" class="choice">${a}</button>`).join("");
+    $("#refChoices").innerHTML = choiceList(f).map((a) => `<button type="button" class="choice">${a}</button>`).join("");
     $("#refResult").hidden = true;
     $("#refExplainCard").hidden = true;
     syncCtl();
@@ -326,16 +349,18 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     const b = (e.target as HTMLElement).closest(".choice") as HTMLButtonElement | null;
     if (!b || !quiz || quiz.answered) return;
     quiz.answered = true;
-    const ok = b.textContent === quiz.f.ans;
+    const chosen = b.textContent ?? "";
+    const g = grade(quiz.f, chosen);
+    const ok = g !== "wrong";
     [...$("#refChoices").children].forEach((c) => {
       const cb = c as HTMLButtonElement;
       cb.disabled = true;
       if (cb.textContent === quiz!.f.ans) cb.classList.add("right");
-      else if (cb === b) cb.classList.add("wrong");
+      else if (cb === b) cb.classList.add(g === "direction" ? "right" : "wrong");
     });
     const r = $("#refResult");
     r.hidden = false;
-    r.innerHTML = `<b>${ok ? "Correct" : "Not quite"}</b> · It was: ${quiz.f.ans}.<br>${quiz.f.teach}`;
+    r.innerHTML = resultHtml(quiz.f, chosen);
     $("#refExplainCard").hidden = false;
     ctx.log("Refrigeration", quiz.f.ans, ok, 0);
   });
@@ -350,7 +375,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     $("#refQuizCard").hidden = !quizMode;
     $("#refExplainCard").hidden = quizMode;
     if (quizMode) newQuiz();
-    else { quiz = null; rp = { ...defaults, refrig: rp.refrig }; rs = initialRefState(rp, eng); syncCtl(); }
+    else { quiz = null; resetInto(rp, defaults, { refrig: rp.refrig }); rs = initialRefState(rp, eng); syncCtl(); }
   });
   setSeg($("#refSpeed"), "10");
 

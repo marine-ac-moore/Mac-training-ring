@@ -16,14 +16,21 @@ export interface ElecParams {
   relay: "ok" | "open" | "welded";
   pumpRelay: boolean;
   fanCap: "good" | "weak";
+  /** Compressor lead off at the terminal / burnt off */
+  compWireOff: boolean;
+  /** Mechanically seized compressor: locked rotor with good parts */
+  seized: boolean;
+  /** Display cable / keypad: bad = board has power but no call ever reaches it */
+  displayCable: "ok" | "bad";
 }
 
 export const ELEC_DEFAULTS: ElecParams = {
   hold: true, vPct: 100, call: true, breaker: true, revPol: false, loose: false, undersized: false,
   cap: "good", startOpen: false, runOpen: false, grounded: false, relay: "ok", pumpRelay: false, fanCap: "good",
+  compWireOff: false, seized: false, displayCable: "ok",
 };
 
-export type CompMode = "off" | "run" | "lr" | "ol" | "dead";
+export type CompMode = "off" | "run" | "lr" | "ol" | "dead" | "nowire";
 
 export interface ElecState {
   brkTrip: boolean;
@@ -63,10 +70,13 @@ function solveCurrents(p: ElecParams, s: ElecState, S: ElecSpec): { Vt: number; 
     if (!on) {
       Ic = 0;
       mode = s.relay && s.olOpen ? "ol" : "off";
+    } else if (p.compWireOff) {
+      Ic = 0;
+      mode = "nowire";
     } else if (p.runOpen) {
       Ic = 0;
       mode = "dead";
-    } else if (!S.inverter && (p.startOpen || p.cap === "open" || p.cap === "shorted" || Vt < 0.8 * S.nom || mode === "lr")) {
+    } else if (p.seized || (!S.inverter && (p.startOpen || p.cap === "open" || p.cap === "shorted" || Vt < 0.8 * S.nom || mode === "lr"))) {
       Ic = S.LRA * (Vt / S.nom) * (p.cap === "shorted" ? 1.1 : 1);
       mode = "lr";
     } else {
@@ -74,7 +84,7 @@ function solveCurrents(p: ElecParams, s: ElecState, S: ElecSpec): { Vt: number; 
       mode = "run";
     }
     If = S.FLA * (p.fanCap === "weak" ? 0.8 : 1) * (Vt / S.nom);
-    Ip = p.call && !p.pumpRelay && !s.boardHPF ? S.PA * (Vt / S.nom) : 0;
+    Ip = p.call && p.displayCable === "ok" && !p.pumpRelay && !s.boardHPF ? S.PA * (Vt / S.nom) : 0;
     Vt = s.Vs - (Ic + If + Ip) * s.Rl;
   }
   return { Vt, Ic, If, Ip, mode };
@@ -119,7 +129,8 @@ export function elecStep(s: ElecState, p: ElecParams, S: ElecSpec, dt: number): 
   }
   s.Vs = (S.src * p.vPct) / 100;
   s.power = p.breaker && !s.brkTrip && !s.elci;
-  s.relay = s.power && ((p.call && p.relay !== "open" && !s.boardHPF) || p.relay === "welded");
+  const calling = p.call && p.displayCable === "ok";
+  s.relay = s.power && ((calling && p.relay !== "open" && !s.boardHPF) || p.relay === "welded");
   if (s.relay && p.grounded && !s.olOpen && !p.hold) s.elci = true;
   s.Rl = 0.15 + (p.loose ? 0.9 : 0) + (p.undersized ? 0.5 : 0);
   if (s.power) {
@@ -198,7 +209,7 @@ function liveReadings(key: string, p: ElecParams, s: ElecState, S: ElecSpec, liv
     case "brk_V": return { v: live ? f1(s.Vs - s.It * s.Rl * 0.4 + n()) : f1(Math.abs(n())) };
     case "tb_LG": return { v: live ? f1(hi ? s.Vt / 2 : p.revPol ? 0.3 : s.Vt) : revLive ? f1(s.Vs - 0.6) : f1(Math.abs(n())) };
     case "tb_NG": return { v: hi ? (live ? f1(s.Vt / 2) : "0.0") : live ? f1(p.revPol ? s.Vs : 0.2 + (p.loose ? s.It * 0.5 : 0)) : revLive ? f1(s.Vs - 0.3) : f1(Math.abs(n())) };
-    case "cr_V": return { v: s.relay ? f1(s.Vt + n()) : f1(Math.abs(n())) };
+    case "cr_V": return { v: s.relay && !p.compWireOff ? f1(s.Vt + n()) : f1(Math.abs(n())) };
     case "comp_A": return { v: f2(s.I.comp) };
     case "pump_V": return { v: s.I.pump > 0 ? f1(s.Vt + n()) : f1(Math.abs(n())) };
     case "pump_A": return { v: f2(s.I.pump) };

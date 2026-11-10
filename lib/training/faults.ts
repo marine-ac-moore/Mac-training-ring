@@ -13,6 +13,14 @@ export interface Fault<P> {
   /** What the readings should have told you */
   teach: string;
   kinds: SystemKind[];
+  /** Other answers that count as the right direction (gauges alone can't split them) */
+  accept?: string[];
+  /** Real case file: what the tech found on board, step by step */
+  found?: string[];
+  /** How it was fixed */
+  fix?: string;
+  /** Roughly how many jobs like this are in our 2019–2026 calendar */
+  jobs?: number;
 }
 
 const REF_AIR: SystemKind[] = ["sc", "dx"];
@@ -58,4 +66,25 @@ export const CWAH_FAULTS: readonly Fault<CwahParams>[] = [
 
 export function faultsFor<P>(all: readonly Fault<P>[], kind: SystemKind): Fault<P>[] {
   return all.filter((f) => f.kinds.includes(kind));
+}
+
+/** Did the trainee get it, or at least point the right way? */
+export function grade<P>(f: Fault<P>, chosen: string): "right" | "direction" | "wrong" {
+  if (chosen === f.ans) return "right";
+  if (f.accept?.includes(chosen)) return "direction";
+  return "wrong";
+}
+
+const escapeHtml = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
+
+/** Result card HTML: verdict, the lesson, and the real case file when there is one. */
+export function resultHtml<P>(f: Fault<P>, chosen: string, strikes = 0): string {
+  const g = grade(f, chosen);
+  const head = g === "right" ? "Correct" : g === "direction" ? "Right direction" : "Not quite";
+  const was = g === "direction" ? `On this boat it was: ${escapeHtml(f.ans)}.` : `It was: ${escapeHtml(f.ans)}.`;
+  const casefile = f.found
+    ? `<div class="casefile"><p class="cf-h">From our job history${f.jobs ? ` · about ${f.jobs} calls like this since 2019` : ""}</p><ol>${f.found.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>${f.fix ? `<p class="cf-fix"><b>Fix:</b> ${escapeHtml(f.fix)}</p>` : ""}</div>`
+    : "";
+  const st = strikes ? `<br><span style="color:var(--crit)">Safety strikes on this call: ${strikes}.</span>` : "";
+  return `<b>${head}</b> · ${was}<br>${escapeHtml(f.teach)}${st}${casefile}`;
 }

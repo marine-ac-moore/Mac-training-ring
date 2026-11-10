@@ -10,6 +10,14 @@ export function scopedQuery(root: HTMLElement): Q {
   };
 }
 
+/** Reset a bound params object IN PLACE so controls, presets and the sim keep sharing one object. */
+export function resetInto<T extends object>(target: T, ...sources: Partial<T>[]): T {
+  const t = target as Record<string, unknown>;
+  for (const k of Object.keys(t)) delete t[k];
+  for (const s of sources) Object.assign(t, s);
+  return target;
+}
+
 export const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
 export const f0 = (v: number): string => Math.round(v).toString();
 export const f1 = (v: number): string => (Math.round(v * 10) / 10).toFixed(1);

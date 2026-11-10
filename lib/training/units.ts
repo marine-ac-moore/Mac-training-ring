@@ -93,6 +93,11 @@ function turboUnit(
     verified: true,
     visual: { layout: "sc-turbo", compositePan: true },
     dims: t.dims,
+    photo: brand === "Dometic"
+      ? { src: "/training/dtu.jpg", credit: "Dometic Turbo spec sheet L-4735" }
+      : brand === "Marine Air"
+        ? { src: "/training/vtd.jpg", credit: "Marine Air lit book 2015", small: true }
+        : { src: "/training/stx.jpg", credit: "Cruisair lit book 2015", small: true },
   };
 }
 
@@ -123,6 +128,7 @@ const gvtx = (model: string, btu: number, watts: number, brk115: number, brk230:
   verified: false,
   visual: { layout: "sc-turbo", dcBlower: true, eboxRemote: true, soundCover: true, titanium: true, compositePan: true },
   dims,
+  photo: { src: "/training/gvtx.jpg", credit: "Dometic GVTX spec sheet" },
 });
 
 const ecd = (model: string, btu: number, v: VoltageSpec[], dims: string): UnitModel => ({
@@ -146,6 +152,7 @@ const ecd = (model: string, btu: number, v: VoltageSpec[], dims: string): UnitMo
   verified: true,
   visual: { layout: "sc-turbo" },
   dims,
+  photo: { src: "/training/ecd.jpg", credit: "Dometic ECD spec sheet L-4733" },
 });
 
 export const UNITS: readonly UnitModel[] = [
@@ -181,6 +188,7 @@ export const UNITS: readonly UnitModel[] = [
     verified: true,
     visual: { layout: "sc-compact" },
     dims: "14 H (coil) / 15.5 H (blower) × 21 W × 12 D in",
+    photo: { src: "/training/vcd.jpg", credit: "Marine Air lit book 2015", small: true },
   },
   {
     id: "dometic-dcu27",
@@ -200,6 +208,7 @@ export const UNITS: readonly UnitModel[] = [
     verified: true,
     visual: { layout: "sc-compact" },
     dims: "18 H (coil) × 24.75 W × 15.25 D in",
+    photo: { src: "/training/vcd.jpg", credit: "Marine Air lit book 2015", small: true },
   },
   turboUnit(6, "Marine Air", "Vector Turbo (VTD)", "VTD6", ["Same hardware as today's DTU6; Marine Air badge."], "Marine Air lit book LB02-2015"),
   turboUnit(10, "Marine Air", "Vector Turbo (VTD)", "VTD10", ["Same hardware as today's DTU10."], "Marine Air lit book LB02-2015"),
@@ -227,6 +236,7 @@ export const UNITS: readonly UnitModel[] = [
     source: "Cuddy II manual L-3397",
     verified: false,
     visual: { layout: "sc-dc" },
+    photo: { src: "/training/cuddy.jpg", credit: "Cruisair lit book 2015", small: true },
   },
   {
     id: "mabru-mscacs-12v",
@@ -293,6 +303,7 @@ export const UNITS: readonly UnitModel[] = [
     verified: true,
     visual: { layout: "dx-split" },
     dims: "13 H × 13.3 W × 15.1 D in (condenser)",
+    photo: { src: "/training/emerald.jpg", credit: "Dometic Emerald manual L-2805" },
   },
   {
     id: "dometic-emerald-e16",
@@ -316,6 +327,7 @@ export const UNITS: readonly UnitModel[] = [
     verified: true,
     visual: { layout: "dx-split" },
     dims: "14.1 H × 13.3 W × 15.1 D in (condenser)",
+    photo: { src: "/training/emerald.jpg", credit: "Dometic Emerald manual L-2805" },
   },
   {
     id: "dometic-emerald-e48",
@@ -345,6 +357,7 @@ export const UNITS: readonly UnitModel[] = [
     verified: true,
     visual: { layout: "dx-split" },
     dims: "18.5 H × 16 W × 18.8 D in (condenser)",
+    photo: { src: "/training/emerald-big.jpg", credit: "Marine Air lit book 2015", small: true },
   },
   {
     id: "dometic-durasea-dca036",
@@ -368,6 +381,7 @@ export const UNITS: readonly UnitModel[] = [
     source: "DuraSea condensing unit manual L-3153",
     verified: false,
     visual: { layout: "dx-split" },
+    photo: { src: "/training/durasea.jpg", credit: "Dometic DuraSea manual L-3153" },
   },
   {
     id: "cruisair-r16",
@@ -390,6 +404,7 @@ export const UNITS: readonly UnitModel[] = [
     source: "Cruisair lit book LB01-2015 (R series 5K–16K)",
     verified: false,
     visual: { layout: "dx-split" },
+    photo: { src: "/training/ebe.jpg", credit: "Marine Air lit book 2015 (EBE evaporator shown)", small: true },
   },
 
   /* ---------------- chillers ---------------- */
@@ -417,6 +432,7 @@ export const UNITS: readonly UnitModel[] = [
     verified: true,
     visual: { layout: "chiller", stages: 1 },
     dims: "19.7 H × 13.5 W × 20 D in",
+    photo: { src: "/training/varc.jpg", credit: "Dometic VARC IOM L-3499" },
   },
   {
     id: "marineair-chcg16",
@@ -441,6 +457,7 @@ export const UNITS: readonly UnitModel[] = [
     verified: true,
     visual: { layout: "chiller", stages: 1 },
     dims: "13 H × 21.3 W × 11.5 D in",
+    photo: { src: "/training/chcg.jpg", credit: "Marine Air lit book 2015", small: true },
   },
   {
     id: "marineair-mcg72",
@@ -468,6 +485,7 @@ export const UNITS: readonly UnitModel[] = [
     source: "Marine Air lit book LB02-2015 (MCG 24K–72K) + MCW/DDC manual L-2164",
     verified: false,
     visual: { layout: "chiller", stages: 2 },
+    photo: { src: "/training/mcg.jpg", credit: "Marine Air lit book 2015", small: true },
   },
   {
     id: "cruisair-mtc72",
@@ -495,6 +513,7 @@ export const UNITS: readonly UnitModel[] = [
     verified: true,
     visual: { layout: "chiller", stages: 2 },
     dims: "23.5–25.1 H × 32.1 W × 12.7 D in",
+    photo: { src: "/training/mtc.jpg", credit: "Cruisair lit book 2015", small: true },
   },
   {
     id: "condaria-easy-chiller",
@@ -542,6 +561,7 @@ export const UNITS: readonly UnitModel[] = [
     verified: true,
     visual: { layout: "cwah", electricHeat: true },
     dims: "10.25–11.25 H × 15.25 W × 12.4 D in",
+    photo: { src: "/training/at.jpg", credit: "Marine Air lit book 2015", small: true },
   },
   {
     id: "dometic-at16hv",
@@ -563,6 +583,7 @@ export const UNITS: readonly UnitModel[] = [
     source: "L-2812 AT/ATL/ATV/ABL/AU manual (typical figures)",
     verified: false,
     visual: { layout: "cwah", electricHeat: true },
+    photo: { src: "/training/at.jpg", credit: "Marine Air lit book 2015", small: true },
   },
   {
     id: "dometic-abl24hv",
@@ -585,6 +606,7 @@ export const UNITS: readonly UnitModel[] = [
     verified: true,
     visual: { layout: "cwah", dualBlower: true, electricHeat: true },
     dims: "11.9–12.2 H × 46 W × 15 D in",
+    photo: { src: "/training/abl.jpg", credit: "Marine Air lit book 2015", small: true },
   },
   {
     id: "dometic-au12hv",
@@ -606,6 +628,7 @@ export const UNITS: readonly UnitModel[] = [
     source: "Marine Air lit book LB02-2015 (AU-HV) — typical figures",
     verified: false,
     visual: { layout: "cwah", electricHeat: true },
+    photo: { src: "/training/au.jpg", credit: "Marine Air lit book 2015", small: true },
   },
   {
     id: "condaria-fan-coil",

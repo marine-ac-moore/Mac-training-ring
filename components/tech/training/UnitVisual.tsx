@@ -328,9 +328,25 @@ interface UnitVisualProps {
 
 export function UnitVisual({ unit }: UnitVisualProps): React.ReactElement {
   const d = drawingFor(unit);
+  const photo = unit.photo;
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-      <div className="rounded-xl border border-line-strong bg-surface p-3">{d.svg}</div>
+      <div className="flex flex-col gap-3">
+        {photo && (
+          <figure className="overflow-hidden rounded-xl border border-line-strong bg-white">
+            {/* eslint-disable-next-line @next/next/no-img-element -- factory photo, fixed asset */}
+            <img src={photo.src} alt={`${unit.brand} ${unit.model}`} className={`mx-auto block object-contain ${photo.small ? "h-56" : "max-h-[420px] w-full"}`} />
+            <figcaption className="flex items-center justify-between gap-3 bg-surface-sunk px-3 py-1.5 text-[11px] text-muted">
+              <span>{unit.brand} {unit.model} — factory photo</span>
+              <span>{photo.credit}</span>
+            </figcaption>
+          </figure>
+        )}
+        <div className="rounded-xl border border-line-strong bg-surface p-3">
+          <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted">How it&apos;s laid out</p>
+          {d.svg}
+        </div>
+      </div>
       <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
         {d.callouts.map((c) => (
           <li key={c.n} className="flex gap-3 rounded-lg border border-line bg-surface-sunk px-3 py-2">
