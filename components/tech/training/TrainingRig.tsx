@@ -7,7 +7,7 @@ import { UnitPicker } from "./UnitPicker";
 import { UnitVisual } from "./UnitVisual";
 import { SpecPlate } from "./SpecPlate";
 import { ControlPanel } from "./ControlPanel";
-import { defaultControls, findBoard, findKeypad } from "@/lib/training/controls";
+import { boardsFor, defaultControls, findBoard, findKeypad, keypadsFor } from "@/lib/training/controls";
 import { mountRig, type RigHandle } from "@/lib/training/rig";
 import { DEFAULT_UNIT_ID, UNITS, brandsForKind, findUnit, unitsFor } from "@/lib/training/units";
 import type { SystemKind, UnitModel } from "@/lib/training/types";
@@ -51,8 +51,14 @@ export function TrainingRig(): React.ReactElement {
     return Number.isFinite(vi) && vi >= 0 ? vi : 0;
   });
   const [techName, setTechName] = useState(() => readLocal(KEY_TECH, ""));
-  const [boardId, setBoardId] = useState(() => findBoard(readLocal(KEY_BOARD, ""))?.id ?? defaultControls(unitInit().brand, unitInit().kind).board);
-  const [keypadId, setKeypadId] = useState(() => findKeypad(readLocal(KEY_KEYPAD, ""))?.id ?? defaultControls(unitInit().brand, unitInit().kind).keypad);
+  const [boardId, setBoardId] = useState(() => {
+    const u = unitInit(), saved = findBoard(readLocal(KEY_BOARD, ""));
+    return saved && boardsFor(u.kind).includes(saved) ? saved.id : defaultControls(u.brand, u.kind, u.controls).board;
+  });
+  const [keypadId, setKeypadId] = useState(() => {
+    const u = unitInit(), saved = findKeypad(readLocal(KEY_KEYPAD, ""));
+    return saved && keypadsFor(u.kind).includes(saved) ? saved.id : defaultControls(u.brand, u.kind, u.controls).keypad;
+  });
   const [adapterId, setAdapterId] = useState<string | null>(null);
   const [pumpRelayId, setPumpRelayId] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -81,7 +87,7 @@ export function TrainingRig(): React.ReactElement {
     if (!u) return;
     setUnit(u);
     setVoltageIndex(0);
-    const d = defaultControls(u.brand, u.kind);
+    const d = defaultControls(u.brand, u.kind, u.controls);
     setBoardId(d.board);
     setKeypadId(d.keypad);
     setAdapterId(null);
@@ -108,7 +114,7 @@ export function TrainingRig(): React.ReactElement {
       <SpecPlate unit={unit} voltageIndex={voltageIndex} />
       <section aria-label="Control box">
         <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-aqua">Control box, keypad and pump relay</p>
-        <ControlPanel boardId={boardId} keypadId={keypadId} adapterId={adapterId} pumpRelayId={pumpRelayId} onBoard={onBoard} onKeypad={onKeypad} onAdapter={setAdapterId} onPumpRelay={setPumpRelayId} />
+        <ControlPanel kind={unit.kind} boardId={boardId} keypadId={keypadId} adapterId={adapterId} pumpRelayId={pumpRelayId} onBoard={onBoard} onKeypad={onKeypad} onAdapter={setAdapterId} onPumpRelay={setPumpRelayId} />
       </section>
       <section aria-label="Simulator">
         <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-aqua">Hands on · {unit.brand} {unit.model}</p>

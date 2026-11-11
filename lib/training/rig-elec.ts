@@ -40,7 +40,7 @@ function groups(S: ElecSpec, ep: ElecParams): ControlGroup[] {
       { id: "seized", type: "toggle", label: "Compressor seized (mechanical)" } ] },
     { name: "Board & motors", items: [
       { id: "displayCable", type: "seg", label: "Keypad / display cable", opts: [["ok", "OK"], ["bad", "Corroded / blank"]] },
-      { id: "relay", type: "seg", label: bus.link.compressorSwitch === "triac" ? "Compressor triac (A-548)" : bus.link.compressorSwitch === "relay-board" ? "Compressor relay board (4120050)" : "Compressor relay K1", opts: [["ok", "OK"], ["open", bus.link.compressorSwitch === "triac" ? "Open (no gate)" : "Won't close"], ["welded", bus.link.compressorSwitch === "triac" ? "Shorted" : "Welded"]] },
+      { id: "relay", type: "seg", label: bus.link.switchLabel, opts: [["ok", "OK"], ["open", bus.link.compressorSwitch === "triac" ? "Open (no gate)" : "Won't close"], ["welded", bus.link.compressorSwitch === "triac" ? "Shorted" : "Welded"]] },
       { id: "pumpRelay", type: "toggle", label: "Pump relay K2 failed", disabled: () => S.PA === 0 },
       { id: "fanCap", type: "seg", label: "Blower capacitor", opts: [["good", "Good"], ["weak", "Weak"]] } ] },
   ].map((g) => ({ ...g, items: g.items.filter((it) => !(it.id === "revPol" && !canReversePolarity(S)) || ep.revPol) })) as ControlGroup[];

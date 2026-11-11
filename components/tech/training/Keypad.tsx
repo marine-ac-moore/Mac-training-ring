@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Keypad as KeypadDef } from "@/lib/training/controls";
 import { bus, type ControlState, type Link, type Telemetry } from "@/lib/training/control-bus";
+import { TwlcKeypad } from "./TwlcKeypad";
 
 interface KeypadProps {
   keypad: KeypadDef;
@@ -47,6 +48,11 @@ function Btn({ label, onClick, cls = "" }: { label: string; onClick: () => void;
 }
 
 export function Keypad({ keypad }: KeypadProps): React.ReactElement {
+  if (keypad.style === "twlc") return <TwlcKeypad keypad={keypad} />;
+  return <StandardKeypad keypad={keypad} />;
+}
+
+function StandardKeypad({ keypad }: KeypadProps): React.ReactElement {
   const { state, telemetry, link } = useBus();
   const [showingSet, setShowingSet] = useState(false);
   const timer = useRef<number | null>(null);

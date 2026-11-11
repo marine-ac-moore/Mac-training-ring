@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ADAPTERS, BOARDS, KEYPADS, PUMP_RELAYS, checkConnection, findBoard, findKeypad, findPumpRelay, type Diagram, type Vintage } from "@/lib/training/controls";
+import { ADAPTERS, BOARDS, KEYPADS, PUMP_RELAYS, boardsFor, checkConnection, findBoard, findKeypad, findPumpRelay, keypadsFor, type Diagram, type UnitKind, type Vintage } from "@/lib/training/controls";
 import { bus, type PumpRelayFault } from "@/lib/training/control-bus";
 import { Keypad } from "./Keypad";
 
 interface ControlPanelProps {
+  /** Kind of unit on the bench: decides which boards and keypads are offered */
+  kind: UnitKind;
   boardId: string;
   keypadId: string;
   adapterId: string | null;
@@ -75,9 +77,14 @@ function Gallery({ diagrams, title }: { diagrams: Diagram[]; title: string }): R
   );
 }
 
-export function ControlPanel({ boardId, keypadId, adapterId, pumpRelayId, onBoard, onKeypad, onAdapter, onPumpRelay }: ControlPanelProps): React.ReactElement {
+const switchLabelFor = (b: { switchLabel?: string; compressorSwitch: "triac" | "relay-board" | "onboard-relay" }): string =>
+  b.switchLabel ?? (b.compressorSwitch === "triac" ? "Compressor triac (A-548)" : b.compressorSwitch === "relay-board" ? "Compressor relay board (4120050)" : "Compressor relay K1");
+
+export function ControlPanel({ kind, boardId, keypadId, adapterId, pumpRelayId, onBoard, onKeypad, onAdapter, onPumpRelay }: ControlPanelProps): React.ReactElement {
   const board = findBoard(boardId) ?? BOARDS[0];
   const keypad = findKeypad(keypadId) ?? KEYPADS[0];
+  const boards = boardsFor(kind);
+  const keypads = keypadsFor(kind);
   const relay = findPumpRelay(pumpRelayId);
   const [prFault, setPrFault] = useState<PumpRelayFault>("ok");
   const [showFacts, setShowFacts] = useState(false);
@@ -88,7 +95,7 @@ export function ControlPanel({ boardId, keypadId, adapterId, pumpRelayId, onBoar
 
   useEffect(() => {
     bus.source = source;
-    bus.setLink({ boardId: board.id, keypadId: keypad.id, adapterId, status: conn.status, live, phantomVolts: board.phantomVolts, compressorSwitch: board.compressorSwitch, pumpRelayId: relay?.id ?? null, pumpRelayFault: relay ? prFault : "ok" });
+    bus.setLink({ boardId: board.id, keypadId: keypad.id, adapterId, status: conn.status, live, phantomVolts: board.phantomVolts, compressorSwitch: board.compressorSwitch, switchLabel: switchLabelFor(board), pumpRelayId: relay?.id ?? null, pumpRelayFault: relay ? prFault : "ok" });
   }, [board, keypad, adapterId, conn.status, live, relay, prFault, source]);
 
   const adapterOptions = ADAPTERS.filter((a) => a.from === keypad.connector && board.ports.some((p) => p.type === a.to) && (a.boards.length === 0 || a.boards.includes(board.id)));
@@ -102,7 +109,7 @@ export function ControlPanel({ boardId, keypadId, adapterId, pumpRelayId, onBoar
         <div className="min-w-0">
           <p className="text-[11px] font-bold uppercase tracking-widest text-aqua">Control box · board</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {BOARDS.map((b) => <button key={b.id} type="button" onClick={() => onBoard(b.id)} aria-pressed={b.id === board.id} className={chip(b.id === board.id)} title={b.name}>{b.short}<span className="ml-1 font-normal opacity-70">{b.maker}</span></button>)}
+            {boards.map((b) => <button key={b.id} type="button" onClick={() => onBoard(b.id)} aria-pressed={b.id === board.id} className={chip(b.id === board.id)} title={b.name}>{b.short}<span className="ml-1 font-normal opacity-70">{b.maker}</span></button>)}
           </div>
           <p className="mt-1.5 text-xs text-muted">{board.name} · {board.years}</p>
           <p className="mt-1 text-sm text-ink-soft"><b className="text-ink">Compressor switching:</b> {board.switchNote}</p>
@@ -114,7 +121,7 @@ export function ControlPanel({ boardId, keypadId, adapterId, pumpRelayId, onBoar
             <button type="button" onClick={() => setVintage("old")} className={chip(vintage === "old", "coral")} title="Elite A14/A15, early Passport I/O, Carduff SMXir 2002–2005, Elite sw ≤29 on a U-board">an older one off the boat</button>
           </div>
           <div className="mt-2 flex flex-wrap gap-2">
-            {KEYPADS.map((k) => <button key={k.id} type="button" onClick={() => onKeypad(k.id)} aria-pressed={k.id === keypad.id} className={chip(k.id === keypad.id)} title={k.name}>{k.name.replace(/ (keypad\/display|display|cabin control|electronic control|touchscreen.*)$/i, "")}<span className="ml-1 font-normal opacity-70">{k.connector === "rj11-6" ? "6p" : k.connector === "rj45-8" ? "8p" : "bus"}</span></button>)}
+            {keypads.map((k) => <button key={k.id} type="button" onClick={() => onKeypad(k.id)} aria-pressed={k.id === keypad.id} className={chip(k.id === keypad.id)} title={k.name}>{k.name.replace(/ (keypad\/display|display|cabin control|electronic control|touchscreen.*)$/i, "")}<span className="ml-1 font-normal opacity-70">{k.connector === "rj11-6" ? "6p" : k.connector === "rj45-8" ? "8p" : "bus"}</span></button>)}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface-sunk p-3">
@@ -191,7 +198,7 @@ export function ControlPanel({ boardId, keypadId, adapterId, pumpRelayId, onBoar
             <button type="button" onClick={() => setSource("bench")} className={chip(source === "bench")} title="Jumpered board: the Set-up switches in the simulator run power, mode and the call">bench switches</button>
           </div>
           {source === "keypad" && !live && <p className="mb-2 rounded-md border border-coral/50 bg-coral/10 px-2 py-1 text-xs text-coral">This keypad can&apos;t run the unit as wired, so the unit stays dead. Fix the cable / adapter, or switch to bench switches.</p>}
-          <p className="mb-2 text-xs text-muted">{source === "keypad" ? "Press it like you would on the boat. Set point vs cabin temperature decides the call; the fan buttons set the blower." : "Bench mode: the Set-up card's Unit power, Mode, Blower and Thermostat switches run the unit. The keypad only displays."}</p>
+          <p className="mb-2 text-xs text-muted">{source === "keypad" ? (keypad.style === "twlc" ? "Press it like you would at the panel: any key → Main Menu, UP/DOWN scroll, ENTER selects, BACK backs out. Cool / Heat run the stage; Stage 1 Cool vs Loop Return decides the call. Faults show here; repeated faults shut the stage down (F1) and three shutdowns lock it out." : "Press it like you would on the boat. Set point vs cabin temperature decides the call; the fan buttons set the blower.") : "Bench mode: the Set-up card's Unit power, Mode, Blower and Thermostat switches run the unit. The keypad only displays."}</p>
           <Keypad keypad={keypad} />
         </div>
       </div>

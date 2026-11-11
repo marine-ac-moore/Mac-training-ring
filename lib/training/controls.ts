@@ -20,6 +20,7 @@ export interface DisplayPort {
 }
 
 export type CompressorSwitch = "triac" | "relay-board" | "onboard-relay";
+export type UnitKind = "sc" | "dx" | "chiller" | "cwah";
 
 export interface Board {
   id: string;
@@ -30,8 +31,12 @@ export interface Board {
   parts: string[];
   ports: DisplayPort[];
   compressorSwitch: CompressorSwitch;
+  /** Name of the switching part as it appears on the Set-up card (default by compressorSwitch) */
+  switchLabel?: string;
   /** What actually closes the compressor circuit, in the tech's words */
   switchNote: string;
+  /** Unit kinds this board is sold for; omitted = DX / self-contained family (any unit) */
+  kinds?: UnitKind[];
   pumpOutput: string;
   sensor: string;
   /** Triac or snubber leakage: an open output still shows some volts with no load */
@@ -43,7 +48,7 @@ export interface Board {
   source: string;
 }
 
-export type KeypadStyle = "smx2" | "smxir" | "smxht" | "q3" | "qht" | "passport" | "passport2" | "passportio" | "elite" | "smarttouch" | "captouch" | "vmd" | "idea";
+export type KeypadStyle = "smx2" | "smxir" | "smxht" | "q3" | "qht" | "passport" | "passport2" | "passportio" | "elite" | "smarttouch" | "captouch" | "vmd" | "idea" | "twlc";
 
 export interface FirmwareQuirk {
   /** Board ids this quirk applies to */
@@ -72,6 +77,8 @@ export interface Keypad {
   photo?: string;
   /** Photo of the older revision, shown when "an older one off the boat" is selected */
   photoOld?: string;
+  /** Unit kinds this keypad is sold for; omitted = DX / self-contained family (any unit) */
+  kinds?: UnitKind[];
 }
 
 export interface Adapter {
@@ -265,6 +272,55 @@ export const BOARDS: readonly Board[] = [
     source: "DX controls class 3-25 (DGLC training), notices 2024-12-05 and 2025-06-30",
   },
   {
+    id: "twlc",
+    name: "TWLC (Tempered Water Logic Control) chiller board",
+    short: "TWLC",
+    maker: "Cruisair",
+    years: "2001 – Jan 2023 (supplier closed; PLC retrofit kits since)",
+    parts: ["TWLC chiller board (one per stage, MPE / multi-stage panels)", "TWLC display keypad (CXP cable, FN 308-A11)", "EPROM v40 763300034", "CNP network cables IN/OUT", "0-652 psi transducers (optional)", "PLC retrofit 263120365 / 263200017 / 263200018 + PGD1 display 263150145 + CXP10"],
+    ports: [{ type: "rj11-6", label: "DISPLAY (6-pin, one keypad per board)" }, { type: "rj11-6", label: "NETWORK IN / OUT (6-conductor CNP, ring)" }, { type: "rj11-6", label: "SERIAL PORT (RJ12, PC / modem / Chiller Gateway)" }],
+    compressorSwitch: "triac",
+    switchLabel: "Board output triac → compressor contactor",
+    switchNote: "Six triac outputs (4 A, 600 VAC) on the board pull in coils: compressor contactor, reversing valve, loop pump contactor/trigger, seawater pump contactor/trigger, immersion heater contactor, fault relay. The contactor carries the compressor, the board never does.",
+    pumpOutput: "Loop pump and seawater pump outputs (contactor coil or PRP trigger); Auto or Continuous per pump in Parameter Settings",
+    sensor: "ATP 3004D thermistors, 30 kΩ at 77 °F (same curve as Ranco): loop return, loop out (freeze), common loop supply, seawater in/out, immersion-heater loop. Flow switch, HP and LP switches, optional current and pressure transducers.",
+    phantomVolts: true,
+    oneDisplayOnly: true,
+    kinds: ["chiller"],
+    notes: [
+      "One board per chiller stage, networked IN→OUT in a ring; both network LEDs lit on every board = ring OK. Keypad on board 1. Replace a board or EPROM → Chiller Staging → Initialize until it says Net OK and counts all the stages.",
+      "EPROM versions 35–40 are not backward compatible with 31 and older: upgrade every board in the panel together (FN 288-I09). v35 brought the locked sustained shutdown ('call for service'), the refrigerant selector (R-22/407C/417 vs R-410A pressure limits), pump Auto/Continuous and user-setting save.",
+      "Faults: HP opens or > 426 psi (574 psi on R-410A) → fault at once; LP opens or < 30 psi (60 psi R-410A) for 1 min cool / 5 min heat; flow switch open > 2 s; loop out ≤ 37 °F; seawater out ≤ 38 °F; loop ΔT ≥ 15 °F cool / 18 °F heat; seawater ΔT > 16 °F; low control volts < 170 V on 240. 3 repeated faults (5 for flow) = sustained shutdown F#; 3 sustained shutdowns in 48 h = 'call for service' lock-out.",
+      "Lock-out unlock (MarineAC field note, not in L-2199): Parameter Settings → Stage 6 Cool = 59.8 → Stage 6 Heat = 98.2 → Main Menu → Chiller On/Off → enable the chiller → Parameter Settings → Factory Setting → Enter → start the chiller. Pull Fault History (last 300) and fix the recurring fault first or it locks again.",
+      "Display cable: use shielded CXP, not CNP, for the keypad (FN 308-A11, Jan 2011): EMI on long CNP runs gives garbage characters and phantom key presses. CNP stays for the board-to-board network.",
+      "Save User Setting after changing parameters and leave the keypad alone for 30 s or the values are not stored. VAC Calibrate: set it to the measured control voltage on each board.",
+      "Out of production Jan 2023 (notice 001-2023). Replacement = Dometic PLC: in-panel board on DIN rail 263120365, or a box with contactor 263200017 / VFD 263200018, plus PGD1 display and CXP10. PLC and TWLC stages on the same loop must be staged by return-temperature differential (52/54/56 °F …).",
+    ],
+    diagrams: [
+      D("twlc-board-io", "TWLC chiller board inputs and outputs (L-2199 p25, drawing 'chillerboardio')"),
+      D("twlc-board-layout", "TWLC board layout: terminals, DISPLAY, NETWORK IN/OUT, SERIAL PORT (notice 001-2023)"),
+      D("twlc-panel-boards", "Five TWLC stage boards in a Marine Air MCW360 panel (shop photo, Wreckless)"),
+      D("twlc-board-photo", "One TWLC stage board close-up: EPROM v40, terminal strips, display and network jacks"),
+      D("twlc-network-1", "Single chiller: board, keypad, modem / PC (L-2199 p4)"),
+      D("twlc-network-2-3", "Two and three chiller ring network (L-2199 p5)"),
+      D("twlc-network-6", "Six chiller ring network, keypad per board (L-2199 p7)"),
+      D("twlc-monitoring", "Local and remote monitoring: serial port, RJ12 adapters, modem, Chiller Gateway (L-2199 p9)"),
+      D("twlc-faults-table", "System faults: trip points and auto-resume values (L-2199 p22)"),
+      D("twlc-troubleshoot-1", "Fault message → probable cause → procedure, part 1 (L-2199 p23)"),
+      D("twlc-troubleshoot-2", "Loss of network and EPROM errors (L-2199 p24)"),
+      D("twlc-fn288-software", "FN 288-I09: software versions 35–40, locked sustained shutdown, refrigerant selector"),
+      D("twlc-fn288-software-2", "FN 288-I09 page 2: EPROM upgrade rules, transducer change, Chiller Gateway"),
+      D("twlc-fn308-cables", "FN 308-A11: CXP cable for the display, CNP for the network"),
+      D("twlc-fn308-cxp-table", "FN 308-A11: CXP cable part numbers"),
+      D("twlc-oop-notice", "Notice 001-2023: TWLC out of production, PLC replacement kits"),
+      D("twlc-plc-retrofit", "PLC retrofit drawing 293601649: TWLC wires onto the new PLC terminals"),
+      D("twlc-plc-inpanel", "In-panel PLC replacement 263120365 on the DIN rail"),
+      D("twlc-plc-contactor-box", "PLC contactor box 263200017 wiring (MPLC-XC 338248)"),
+      D("mcw-multistage-box", "Marine Air multi-stage chiller electrical box and staging wiring (lit book L-2133)"),
+    ],
+    source: "Cruisair TWLC manual L-2199 (rev 2010-11-04), FN 288-I09, FN 308-A11, notice 001-2023, ATP 3004D chart, MarineAC field note, shop photos 2026",
+  },
+  {
     id: "idea",
     name: "Condaria IDEA — MBS7-10 master / ABS7-10 slave board",
     short: "IDEA MBS/ABS",
@@ -299,6 +355,7 @@ const FW_SMX = { HPF: "HI PS", LPF: "LO PS", LAC: "LO AC", ASF: "---", FIL: "FIL
 const FW_Q = { HPF: "HI → PS", LPF: "LO → PS", LAC: "LO → AC", ASF: "IS/ --", FIL: "Ar/FL", PLF: "HI → PS" } as const;
 const FW_TOUCH = { HPF: "High pressure fault", LPF: "Low pressure fault", LAC: "Low AC voltage", ASF: "Air sensor fault", FIL: "Filter service", PLF: "Pump / water temp" } as const;
 const FW_IDEA = { HPF: "SE2", LPF: "SE4", LAC: "--", ASF: "PE2", FIL: "--", PLF: "PE4" } as const;
+const FW_TWLC = { HPF: "High Discharge Pres", LPF: "Low Suction Pres", LAC: "Low AC Voltage", ASF: "Loop Return Probe", FIL: "Loop TD Max Limit", PLF: "Flow Switch Open" } as const;
 
 export const KEYPADS: readonly Keypad[] = [
   { id: "smx2", photo: "/training/keypads/smx2.jpg", name: "SMXII keypad/display", maker: "Cruisair", years: "to 2025 (phased out Q4 2025)", connector: "rj11-6", style: "smx2", buttons: ["POWER", "MODE", "UP", "DOWN", "FAN"],
@@ -360,6 +417,11 @@ export const KEYPADS: readonly Keypad[] = [
     faultWords: FW_IDEA, nativeBoards: ["idea"], quirks: [],
     notes: ["Condaria fan-coil touchscreen on its own bus; only the IDEA master board speaks to it. Parameters P02–P24; alarms PE2/PE4/SE2/SE4."],
     diagrams: [D("idea-board", "IDEA board and touchscreen"), D("idea-troubleshoot", "IDEA troubleshooting")], source: "Condaria IDEA manual" },
+  { id: "twlc", photo: "/training/keypads/twlc.jpg", name: "TWLC display keypad", maker: "Cruisair", years: "2001 – 2023 (chiller panels; also Marine Air / Dometic MCW, SCG, MTC, TWC panels)", connector: "rj11-6", style: "twlc", buttons: ["UP", "DOWN", "ENTER", "BACK"], kinds: ["chiller"],
+    faultWords: FW_TWLC, nativeBoards: ["twlc"], quirks: [],
+    notes: ["Four-line LCD, COOL / HEAT / FAULT lights and a buzzer. Default screen: C1 C2 … (compressors on; D# disabled, F# sustained shutdown, H# heater), mode, Loop Supply, Loop Return. Any button → Main Menu.", "Main Menu: Off · Cool · Heat · Aux Heat · RevCyc/Heaters · Chiller On/Off · Chiller Status · Parameter Setting · Chiller Staging · Fault Log · Fault History · Output Status · Input/Output Log · Refrigerant Gas. Enter selects / saves, Back backs out, Enter on a fault clears it.", "One keypad per board; several keypads on a ring each work independently. Plugs into the DISPLAY jack with a CXP (shielded) cable. An SMX keypad fits the jack but will never talk to a TWLC."],
+    diagrams: [D("twlc-keypad", "Display keypad features and lights (L-2199 p3)"), D("twlc-menu-flow", "Display keypad menu flow (L-2199 p10)"), D("twlc-menu-logs", "Chiller Status, Fault Log and Input/Output Log explained (L-2199 p12)"), D("twlc-menu-staging", "Chiller Staging, default screen codes C# D# F# (L-2199 p13)"), D("twlc-menu-params", "Parameter Settings and Chiller On/Off 'call for service' (L-2199 p14)"), D("twlc-unlock-sheet", "Laminated unlock sheet on the panel door (shop photo)"), D("twlc-panel-door", "TWLC keypad on the door of a 5-stage MCW360 panel (shop photo)")],
+    source: "Cruisair TWLC manual L-2199, MarineAC field note, shop photos 2026" },
 ];
 
 export const ADAPTERS: readonly Adapter[] = [
@@ -431,9 +493,14 @@ export const findBoard = (id: string | null | undefined): Board | undefined => B
 export const findKeypad = (id: string | null | undefined): Keypad | undefined => KEYPADS.find((k) => k.id === id);
 export const findPumpRelay = (id: string | null | undefined): PumpRelay | undefined => PUMP_RELAYS.find((p) => p.id === id);
 
-/** A sensible default control box for a catalog unit. */
-export function defaultControls(brand: string, kind: string): { board: string; keypad: string } {
+/** Boards / keypads that belong on this kind of unit. */
+export const boardsFor = (kind: UnitKind): Board[] => BOARDS.filter((b) => (b.kinds ? b.kinds.includes(kind) : true));
+export const keypadsFor = (kind: UnitKind): Keypad[] => KEYPADS.filter((k) => (k.kinds ? k.kinds.includes(kind) : true));
+
+/** A sensible default control box for a catalog unit (`controls` = the unit's listed control systems). */
+export function defaultControls(brand: string, kind: string, controls: readonly string[] = []): { board: string; keypad: string } {
   if (brand === "Condaria / SeaStar") return { board: "idea", keypad: "idea" };
+  if (kind === "chiller" && (controls.some((c) => /TWLC/i.test(c)) || brand === "Cruisair")) return { board: "twlc", keypad: "twlc" };
   if (brand === "Cruisair") return { board: "a288", keypad: "smxir" };
   if (brand === "Marine Air") return { board: "passportio", keypad: "passportio" };
   if (kind === "chiller") return { board: "unity", keypad: "elite" };

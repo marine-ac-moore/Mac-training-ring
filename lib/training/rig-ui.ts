@@ -167,7 +167,9 @@ export function bindPresets(el: HTMLElement, presets: Preset[], obj: Bag, defs: 
       const v = on ? "true" : "false";
       if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v);
     });
-  el.addEventListener("click", (e) => {
+  // One handler per container: setUnit rebinds the chips, and a second addEventListener would fire
+  // the old handler too (toggle on, then straight back off).
+  el.onclick = (e) => {
     const b = (e.target as HTMLElement).closest("button");
     if (!b) return;
     const i = +(b.dataset.i ?? 0);
@@ -177,7 +179,7 @@ export function bindPresets(el: HTMLElement, presets: Preset[], obj: Bag, defs: 
     else Object.assign(obj, set);
     after();
     upd();
-  });
+  };
   upd();
   return upd;
 }

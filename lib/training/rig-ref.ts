@@ -152,11 +152,18 @@ export function createRefSection(ctx: SectionCtx): RefSection {
 
   function pushTelemetry(): void {
     const fault = rs.trip === "HPF" || rs.trip === "FRZ" ? "HPF" : rs.trip === "LPF" || rs.trip === "FLOW" ? "LPF" : null;
-    bus.setTelemetry({ cabin: rp.cabin, running: rs.running, calling: rp.power && rp.demand, fault });
+    const m = rs.m, d = rs.d;
+    const flowOk = !m || (kind === "chiller" ? m.air >= 0.25 : m.water >= 0.4);
+    bus.setTelemetry({ cabin: rp.cabin, running: rs.running, calling: rp.power && rp.demand, fault, trip: rs.trip, supply: d.supply, sw: rp.sw, waterOut: d.waterOut, suctP: d.suctP, headP: d.headP, amps: d.amps, flowOk, runSec: rs.t });
   }
 
   function step(dt: number): void {
     if (rp.refrig !== eng.refKey) rebuildEngine();
+    if (bus.faultAck) {
+      // Keypad cleared the fault (TWLC Enter): the board restarts after its reset time; the cause is still there.
+      bus.faultAck = false;
+      if (rs.trip && rs.trip !== "OL") { resetTrip(rs); pushTelemetry(); }
+    }
     applyKeypad();
     refStep(rs, rp, eng, dt);
   }
@@ -171,6 +178,8 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     if (rs.trip === "FRZ") return ["Lockout · FREEZE", "crit"];
     if (rs.trip === "OL") return ["Thermal overload", "warn"];
     if (rp.hpSwitch === "wireOff") return ["Calling · compressor off", "crit"];
+    if (bus.controls && bus.state.locked) return ["Locked out at the control · call for service", "crit"];
+    if (bus.controls && !bus.state.enabled) return ["Stage disabled at the control", "crit"];
     if (!rp.demand) return ["On · satisfied, compressor off", "ok"];
     return [`Running · ${rp.mode === "cool" ? "Cool" : "Heat"}`, m.flood > 0.05 || d.headP > 400 || d.suctP < 70 ? "warn" : "ok"];
   }
