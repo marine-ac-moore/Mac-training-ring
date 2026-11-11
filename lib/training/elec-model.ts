@@ -22,12 +22,16 @@ export interface ElecParams {
   seized: boolean;
   /** Display cable / keypad: bad = board has power but no call ever reaches it */
   displayCable: "ok" | "bad";
+  /** Shared pump relay condition (set from the control panel) */
+  pumpRelayFault: "ok" | "noPower" | "trigger" | "open" | "stuckOn" | "fuse";
+  /** Board output leaks a little voltage through a triac / snubber when open */
+  phantomVolts: boolean;
 }
 
 export const ELEC_DEFAULTS: ElecParams = {
   hold: true, vPct: 100, call: true, breaker: true, revPol: false, loose: false, undersized: false,
   cap: "good", startOpen: false, runOpen: false, grounded: false, relay: "ok", pumpRelay: false, fanCap: "good",
-  compWireOff: false, seized: false, displayCable: "ok",
+  compWireOff: false, seized: false, displayCable: "ok", pumpRelayFault: "ok", phantomVolts: true,
 };
 
 export type CompMode = "off" | "run" | "lr" | "ol" | "dead" | "nowire";
@@ -84,7 +88,9 @@ function solveCurrents(p: ElecParams, s: ElecState, S: ElecSpec): { Vt: number; 
       mode = "run";
     }
     If = S.FLA * (p.fanCap === "weak" ? 0.8 : 1) * (Vt / S.nom);
-    Ip = p.call && p.displayCable === "ok" && !p.pumpRelay && !s.boardHPF ? S.PA * (Vt / S.nom) : 0;
+    const relayBlocks = p.pumpRelayFault === "noPower" || p.pumpRelayFault === "trigger" || p.pumpRelayFault === "open" || p.pumpRelayFault === "fuse";
+    const wantsPump = p.call && p.displayCable === "ok" && !p.pumpRelay && !s.boardHPF;
+    Ip = p.pumpRelayFault === "stuckOn" ? S.PA * (Vt / S.nom) : wantsPump && !relayBlocks ? S.PA * (Vt / S.nom) : 0;
     Vt = s.Vs - (Ic + If + Ip) * s.Rl;
   }
   return { Vt, Ic, If, Ip, mode };
@@ -173,6 +179,10 @@ export const MEASUREMENTS: readonly Measurement[] = [
   { key: "pump_V", tp: "8", label: "Pump terminals: voltage", unit: "V" },
   { key: "pump_A", tp: "8", label: "Clamp on pump lead: amps", unit: "A" },
   { key: "fan_A", tp: "7", label: "Clamp on blower lead: amps", unit: "A" },
+  { key: "pr_ac", tp: "9", label: "Pump relay: AC L1 to L2", unit: "V" },
+  { key: "pr_trig", tp: "9", label: "Pump relay: trigger A to B (this unit)", unit: "V" },
+  { key: "pr_pmp", tp: "9", label: "Pump relay: PMP L1 to L2 (output)", unit: "V" },
+  { key: "pr_ohm", tp: "9", label: "Pump relay: AC L1 to PMP L1 resistance", unit: "Ω" },
 ];
 
 export function measLabel(m: Measurement, S: ElecSpec): string {
@@ -209,11 +219,14 @@ function liveReadings(key: string, p: ElecParams, s: ElecState, S: ElecSpec, liv
     case "brk_V": return { v: live ? f1(s.Vs - s.It * s.Rl * 0.4 + n()) : f1(Math.abs(n())) };
     case "tb_LG": return { v: live ? f1(hi ? s.Vt / 2 : p.revPol ? 0.3 : s.Vt) : revLive ? f1(s.Vs - 0.6) : f1(Math.abs(n())) };
     case "tb_NG": return { v: hi ? (live ? f1(s.Vt / 2) : "0.0") : live ? f1(p.revPol ? s.Vs : 0.2 + (p.loose ? s.It * 0.5 : 0)) : revLive ? f1(s.Vs - 0.3) : f1(Math.abs(n())) };
-    case "cr_V": return { v: s.relay && !p.compWireOff ? f1(s.Vt + n()) : f1(Math.abs(n())) };
+    case "cr_V": return s.relay && !p.compWireOff ? { v: f1(s.Vt + n()) } : p.phantomVolts && s.power && (p.compWireOff || !s.relay) ? { v: f1(s.Vs * (p.compWireOff && s.relay ? 0.92 : 0.31) + n()), sub: p.compWireOff && s.relay ? "no load on the lead" : "phantom: leakage, no load" } : { v: f1(Math.abs(n())) };
     case "comp_A": return { v: f2(s.I.comp) };
     case "pump_V": return { v: s.I.pump > 0 ? f1(s.Vt + n()) : f1(Math.abs(n())) };
     case "pump_A": return { v: f2(s.I.pump) };
     case "fan_A": return { v: f2(s.I.fan) };
+    case "pr_ac": return { v: p.pumpRelayFault === "noPower" ? f1(Math.abs(n())) : f1(s.Vs + n()), sub: p.pumpRelayFault === "noPower" ? "POWER LED dark" : "POWER LED lit" };
+    case "pr_trig": { const trig = p.call && p.displayCable === "ok" && !p.pumpRelay && !s.boardHPF && p.pumpRelayFault !== "trigger"; return { v: trig ? f1(s.Vt + n()) : f1(Math.abs(n())), sub: trig ? "unit is calling the pump" : p.pumpRelayFault === "trigger" ? "no trigger from this unit" : "no call" }; }
+    case "pr_pmp": return { v: s.I.pump > 0 ? f1(s.Vt + n()) : f1(Math.abs(n())), sub: p.pumpRelayFault === "open" ? "PUMP LED lit, no output" : p.pumpRelayFault === "fuse" ? "fuse open" : s.I.pump > 0 ? "pump running" : "" };
     default: return { v: "---" };
   }
 }
@@ -224,6 +237,7 @@ function deadReadings(key: string, p: ElecParams, s: ElecState, S: ElecSpec): Me
     case "cs_O": return { v: p.startOpen || s.olOpen ? "OL" : f2(S.cs) };
     case "sr_O": return { v: p.runOpen || p.startOpen ? "OL" : f2(S.cr + S.cs) };
     case "cg_O": return { v: p.grounded ? "0.84" : "OL", sub: p.grounded ? "" : "> 40 MΩ" };
+    case "pr_ohm": return p.pumpRelayFault === "stuckOn" ? { v: "0.0", sub: "shorted triac / welded relay" } : { v: "OL", sub: "open, normal" };
     case "cap_F":
       if (S.inverter) return { v: "n/a", sub: "inverter drive" };
       return { v: p.cap === "good" ? f1(S.cap * 1.01) : p.cap === "weak" ? f1(S.cap * 0.78) : p.cap === "open" ? "OL" : "0.0", sub: p.cap === "shorted" ? "shorted" : "" };

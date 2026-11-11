@@ -1,0 +1,437 @@
+/**
+ * Control boxes, keypads, cables, adapters and pump relays — the stuff in the
+ * electric box and on the bulkhead. Facts come from the Dometic "DX Electronic
+ * Controls Overview & Troubleshooting" class deck (3-25), the field notices and
+ * the manuals in the NAS library; see `source` on each entry. Diagrams are
+ * rendered pages of those documents under /training/diagrams.
+ */
+
+export type Connector = "rj11-6" | "rj45-8" | "idea-bus";
+export type Lineage = "Cruisair" | "Marine Air" | "Dometic" | "Condaria";
+
+export interface Diagram {
+  src: string;
+  caption: string;
+}
+
+export interface DisplayPort {
+  type: Connector;
+  label: string;
+}
+
+export type CompressorSwitch = "triac" | "relay-board" | "onboard-relay";
+
+export interface Board {
+  id: string;
+  name: string;
+  short: string;
+  maker: Lineage;
+  years: string;
+  parts: string[];
+  ports: DisplayPort[];
+  compressorSwitch: CompressorSwitch;
+  /** What actually closes the compressor circuit, in the tech's words */
+  switchNote: string;
+  pumpOutput: string;
+  sensor: string;
+  /** Triac or snubber leakage: an open output still shows some volts with no load */
+  phantomVolts: boolean;
+  /** Only one display type may be plugged in at a time (Unity/DGLC) */
+  oneDisplayOnly: boolean;
+  notes: string[];
+  diagrams: Diagram[];
+  source: string;
+}
+
+export type KeypadStyle = "smx2" | "smxir" | "smxht" | "q3" | "qht" | "passport" | "passport2" | "passportio" | "elite" | "smarttouch" | "captouch" | "vmd" | "idea";
+
+export interface FirmwareQuirk {
+  /** Board ids this quirk applies to */
+  boards: string[];
+  effect: "nocomms" | "cycling";
+  text: string;
+}
+
+export interface Keypad {
+  id: string;
+  name: string;
+  maker: Lineage;
+  years: string;
+  connector: Connector;
+  style: KeypadStyle;
+  buttons: string[];
+  /** Fault display vocabulary on this keypad */
+  faultWords: Record<"HPF" | "LPF" | "LAC" | "ASF" | "FIL" | "PLF", string>;
+  notes: string[];
+  /** Which board ids this keypad is meant for (empty = any board with the right jack) */
+  nativeBoards: string[];
+  quirks: FirmwareQuirk[];
+  diagrams: Diagram[];
+  source: string;
+}
+
+export interface Adapter {
+  id: string;
+  name: string;
+  /** keypad side */
+  from: Connector;
+  /** board side */
+  to: Connector;
+  /** board ids it is sold for; empty = any */
+  boards: string[];
+  note: string;
+}
+
+export interface PumpRelay {
+  id: string;
+  name: string;
+  maker: Lineage | "Micro Air";
+  switching: "triac" | "relay" | "solid-state";
+  stations: string;
+  maxAmps: string;
+  notes: string[];
+  diagrams: Diagram[];
+  source: string;
+}
+
+const D = (name: string, caption: string): Diagram => ({ src: `/training/diagrams/${name}.jpg`, caption });
+
+export const BOARDS: readonly Board[] = [
+  {
+    id: "a288",
+    name: "A-288 SMXII Power/Logic board",
+    short: "A-288 (SMXII)",
+    maker: "Cruisair",
+    years: "A-288C to Aug 2009 · A-288D 2009–Oct 2021",
+    parts: ["A-288D", "retro to U-board 298002254"],
+    ports: [{ type: "rj11-6", label: "Keypad CXP (6-pin)" }],
+    compressorSwitch: "triac",
+    switchNote: "Off-board A-548 triac closes the compressor circuit on DX. On a chilled-water air handler (PLTX-HVSTAT) the same triac output feeds HEAT L1 instead: the board runs the valve from the REV terminal and the triac runs the heater.",
+    pumpOutput: "Pump L1 from the board to the pump or pump relay trigger",
+    sensor: "Cruisair 3K 4-pin TSEP in the return air",
+    phantomVolts: true,
+    oneDisplayOnly: false,
+    notes: [
+      "The 'A288 box': SMXII, SMXir and SMXht keypads on the 6-pin CXP cable. Our calendar has the board at about $407.",
+      "A-288D changed the high-pressure switch wiring: the old A-284 retrofit wiring (HP switch in the compressor common) damages the D board. FN 299-C10.",
+      "On air handlers: open circuit at the L/P terminals = valve opens for cooling; jumper L/P = valve opens for heating. If the valve never energizes the board is bad; if it does, check the change-over stat.",
+      "Obsolete October 2021. Replacement is the U-board retro kit 298002254 (DX or TW boxes).",
+      "Triac tip: with the compressor lead off, a triac output still reads some volts to L2. Load it before you condemn anything.",
+    ],
+    diagrams: [
+      D("a288-board", "A-288 board in an air-handler box: REV terminal, L/P terminals, display jacks (2016 A-288D troubleshooting)"),
+      D("a288-wiring-ah", "AT air handler with PLTX-HVSTAT SMXII box: CXP keypad, TSEP sensor, A-548 triac on HEAT (drawing 082712)"),
+      D("a288-cw-board", "A-288D chilled-water box, terminal layout"),
+      D("a288-jumpers", "A-288D jumpers and settings"),
+      D("a288-retrofit-wiring", "FN 299-C10: HP switch wiring change for A-288D boards in A-284 retrofit kits"),
+      D("a288-retro", "A-288D obsoleted 2021: U-board retro kit 298002254 with plate"),
+      D("smx-family", "Cruisair SMX family: SMX, SMX Network, SMXII, SMXIR, SMXHT"),
+    ],
+    source: "2016 A-288D Troubleshooting AH deck, FN 299-C10, DX controls class 3-25",
+  },
+  {
+    id: "qlogic",
+    name: "Q-Logic Power/Logic board",
+    short: "Q-Logic",
+    maker: "Cruisair",
+    years: "Oct 2007 – Dec 2019",
+    parts: ["4240800 DX", "701800004 DX", "701800005 TW / modulating", "relay board 4120050", "triac A-548", "retro to U-board 298001896"],
+    ports: [{ type: "rj11-6", label: "Q3 / Qht display (RJ12 6-pin CXP)" }, { type: "rj11-6", label: "Inside / outside temp (RJ12)" }],
+    compressorSwitch: "relay-board",
+    switchNote: "Originally the off-board A-548 triac. From Nov 2009 a separate little relay board (4120050) sits on the same two studs and does the compressor switching; it's more tolerant of surges than the triac. Aux heat still uses an off-board triac (35 A).",
+    pumpOutput: "Pump output from the board, 7-lug terminal strip",
+    sensor: "Cruisair 3K 4-pin, plus optional outside, seawater and humidity sensors",
+    phantomVolts: true,
+    oneDisplayOnly: false,
+    notes: [
+      "Only the Q3 and Qht displays talk to it (they carry a 'Compatible with Q-Logic only' sticker). SMX keypads plug in but do not communicate.",
+      "Fan output 6 A, valve 1/2 A, heater (off-board triac) 35 A. Display and sensor cables 75 ft maximum.",
+      "STQ/SQF/SLQ self-contained and RQ/FQ condensing units. The relay board and the A-548 triac are interchangeable in an emergency.",
+      "Obsolete Dec 2019. Retro kit 298001896 to a U-board (will NOT work with SQUF units or TW boxes).",
+    ],
+    diagrams: [
+      D("qlogic-board", "Q-Logic power/logic board features and part numbers"),
+      D("qlogic-relay-box", "STQ electric box with the 4120050 compressor relay board in the triac position (FN 292-I09)"),
+      D("qlogic-relay-fn", "FN 292-I09: relay board replaces the A-548 triac"),
+      D("qlogic-wiring", "Q-Logic tempered-water wiring diagram (L-2962)"),
+      D("qlogic-triac", "Q-Logic off-board triac for aux heat"),
+      D("qlogic-specs", "Q-Logic specifications: outputs, cable lengths, sensors"),
+      D("qlogic-faults", "Q3 / Qht fault and error codes"),
+    ],
+    source: "FN 292-I09, Q-Logic TW manual L-2962, DX controls class 3-25",
+  },
+  {
+    id: "passportio",
+    name: "Passport I/O board",
+    short: "Passport I/O",
+    maker: "Marine Air",
+    years: "2003 – ~2015 (out of production)",
+    parts: ["335424 older", "4220020 newer", "4220023 network + DC blower", "4220030 network"],
+    ports: [{ type: "rj45-8", label: "Display (8-pin, reversed cable)" }, { type: "rj45-8", label: "Service sensor" }],
+    compressorSwitch: "onboard-relay",
+    switchNote: "Compressor, pump and valve relays are on the board; the fan runs through a triac limited to 6 A (two shaded-pole or three split-capacitor blowers).",
+    pumpOutput: "Pump relay on the board (Pump L1)",
+    sensor: "Marine Air 10K 6-pin in the display, optional alt air / outside / service sensors",
+    phantomVolts: true,
+    oneDisplayOnly: false,
+    notes: [
+      "115/230 V dual-mode power supply behind a 275 V MOV; a burnt MOV means voltage spikes. Check the MOV and that the fan triac is tight.",
+      "All relay outputs have snubber capacitors, so there is some voltage leakage across open contacts: a meter can show volts on an 'off' output with no load.",
+      "Electric heater relay depopulated since 12/05 (rev F+): use the valve output for an optional heater.",
+      "Display cable 75 ft max, RJ-45 with reversed connections. Conformal coating resists moisture but the board is not waterproof.",
+      "Passport I/O compact display: no penguin. Old style: big penguin facing left.",
+    ],
+    diagrams: [
+      D("passportio-board", "Passport I/O board labeled: relays, fan triac, MOV, line filter, sensors, display cable"),
+      D("io-vs-unity", "Passport I/O vs U-board terminal strip: L1/L2 land in different places"),
+      D("passportio-display", "Passport I/O display legend (compact and legacy)"),
+      D("passportio-program", "Passport I/O program chart (P-16 SC default on new displays)"),
+      D("passportio-faults", "Passport I/O fault codes: ASF, FIL, HPF, LAC, LPF, PLF"),
+      D("passportio-comms", "'---' or '888': board not recognizing the display"),
+      D("captouch-dx-wiring", "Generic DX wiring diagram for an 8-pin cabin control (CapTouch manual)"),
+    ],
+    source: "DX controls class 3-25, CapTouch manual L5119",
+  },
+  {
+    id: "unity",
+    name: "Unity (U-Control) board",
+    short: "Unity",
+    maker: "Dometic",
+    years: "Jun 2015 – present (Micro Air / ICM)",
+    parts: ["223100502 DX", "263400602 CW", "223100500 retro from I/O", "223100503 network (CAN)"],
+    ports: [{ type: "rj45-8", label: "MA display (8-pin)" }, { type: "rj11-6", label: "CA display (6-pin)" }, { type: "rj45-8", label: "Alt air sensor" }],
+    compressorSwitch: "onboard-relay",
+    switchNote: "Uses the relay on the board for the compressor, pump and valve; fan through a triac. Rev L put the compressor snubber back — important when the board drives a contactor on a 48K.",
+    pumpOutput: "Pump L1 / Pump L2 relay on the board",
+    sensor: "Either: JP5 'RES SEL' jumper picks Marine Air 10K 6-pin or Cruisair 3K 4-pin (Rev E+). Cut JP5 for MA sensors.",
+    phantomVolts: true,
+    oneDisplayOnly: true,
+    notes: [
+      "Separate jacks for each family: an 8-pin Marine Air display OR a 6-pin Cruisair keypad. Only one display type at a time; the other socket must be empty.",
+      "Supports Passport I/O, Elite, Easy Touch, Qht and SMXII. Older Passport displays won't work with newer Unity boards and vice versa ('---' / '888').",
+      "Elite displays with software A14 and older, and A15, will not work with the Unity board. FN 330-I16: Elite + U-board rapid compressor cycling, DX units shipped Jun 2015–Sep 2016.",
+      "SMXir keypads: Carduff 2002–2005 may not work on the U-board without the CXP cable mod (solder blue to drain). Etratech and Micro Air keypads work.",
+      "Revisions: C/D two jumpers (JP1 CW, JP2 LP switch) and a DC adapter for DC blowers; E screw-on DC connector + JP5; F 'RES SEL'; G/H through-hole jacks, snubber jumpers; K/L current, snubber back on compressor.",
+      "Reset: breaker off, unplug display, breaker on, off, reconnect display, on. Makes its own 10 V DC for DC blowers.",
+    ],
+    diagrams: [
+      D("unity-connectors", "U-board connectors and terminals labeled (MA display, CA display, H2O in/out, DC, L1/L2, Comp, Pump, Fan, Valve)"),
+      D("unity-revs", "U-board revisions C–D, E, F, G–L"),
+      D("unity-revl", "U-board Rev K–L current version, snubber circuit back on compressor"),
+      D("io-vs-unity", "Passport I/O vs U-board: new connector locations, DC output added"),
+      D("unity-icm", "ICM U-board with DC blower terminals (GND / SIG / 10V)"),
+      D("unity-comp-continuous", "Compressor runs continuously: ohm COMP L1 to Power L1 with power off, zero = shorted relay, replace board"),
+      D("unity-bypass", "Bypassing the compressor on a U-board for testing"),
+      D("elite-unity-fn", "FN 330-I16: Elite displays with U-board, rapid cycling"),
+      D("uboard-ftk", "FTK May 2016: U-Control board replaces SMXII 1st gen and Online Net boards"),
+      D("smxir-vendors", "SMXir keypads by three vendors: which ones work on a U-board"),
+      D("sensors-3k-10k", "4-pin RJ11 3K (Cruisair) vs 6-pin RJ12 10K (Marine Air) sensors; JP5 Bimini jumper"),
+    ],
+    source: "DX controls class 3-25, FN 330-I16, FTK 2016-05-27, SMXIR keypad note 2016",
+  },
+  {
+    id: "dglc",
+    name: "DGLC (Dometic Global Logic Control) board",
+    short: "DGLC",
+    maker: "Dometic",
+    years: "2023 – present ('DOC' board, full launch Jan 2025)",
+    parts: ["223100511 board", "223110203 network daughter board", "290342611 N2K adapter", "222000265 legacy-to-VMD cable kit"],
+    ports: [{ type: "rj45-8", label: "MA display (Passport I/O, Elite, Smart Touch, CapTouch)" }, { type: "rj45-8", label: "Temperature probe" }, { type: "rj45-8", label: "VMD2.5 (new cable)" }],
+    compressorSwitch: "onboard-relay",
+    switchNote: "Relays on the board; expansion slot for the NMEA 2000 / Scheiber / AirNet network card.",
+    pumpOutput: "Pump relay on the board",
+    sensor: "Marine Air 10K probe jack; VMD2.5 kits include an 8-pin-with-sensor cable",
+    phantomVolts: true,
+    oneDisplayOnly: true,
+    notes: [
+      "6-pin boards are NOT supported: no QHT, Q3, SMXII, SMXIR or SMXHT directly. Legacy 8-pin displays work on the standard cable; VMD2.5 needs the new cable (298100100).",
+      "To keep a Cruisair 6-pin keypad on a DGLC you need the Micro Air EasyCruise adapter: it plugs into the Marine Air port, and the RJ11 6-pin Cruisair display cable plugs into it. Otherwise Dometic's 222000265 kit converts 6-pin or 8-pin cables to a VMD2.5.",
+      "Elite C39 (Aug 2019), Smart Touch A28, Passport I/O B30, CapTouch 47 (Oct 2021), VMD2.5 v1 (Mar 2023). VMD2.5 is required for network and Zoning over N2K.",
+      "Expansion card: both jumpers on for 12 V DC to Scheiber / legacy AirNet, off for NMEA 2000 (it brings its own 12 V); termination jumper at the end of the bus; dip switches set the protocol.",
+      "CapTouch and SMXII phased out Q4 2025. Elite and Smart Touch stay cable-compatible; moving to VMD2.5 means a cable change.",
+    ],
+    diagrams: [
+      D("dglc-layout", "DGLC quick reference: jacks, jumpers, terminals"),
+      D("dglc-connectors", "DGLC display connectors: MA display · temperature probe · VMD2.5"),
+      D("dglc-displays", "DGLC compatible displays and minimum firmware; 6-pin not supported"),
+      D("dglc-adapters", "Adapter kit 222000265: 6-pin to VMD, 8-pin to VMD, 8-pin with sensor"),
+      D("dglc-expansion", "Network expansion card: jumpers, termination, Scheiber and N2K plugs"),
+      D("dglc-notice", "Dec 2024 notice: DGLC boards, VMD2.5 and Zoning over N2K"),
+    ],
+    source: "DX controls class 3-25 (DGLC training), notices 2024-12-05 and 2025-06-30",
+  },
+  {
+    id: "idea",
+    name: "Condaria IDEA — MBS7-10 master / ABS7-10 slave board",
+    short: "IDEA MBS/ABS",
+    maker: "Condaria",
+    years: "MBS6 2011 · MBS7/TBS7 2018 · MBS8/TBS8 (Dometic Italy)",
+    parts: ["MBS7-10 master board (~$965–1,065 in our history)", "ABS7-10 slave board", "TBS7 / IDEA touchscreen"],
+    ports: [{ type: "idea-bus", label: "IDEA display bus" }],
+    compressorSwitch: "onboard-relay",
+    switchNote: "Fan-coil controller: the master board (MBS) switches fan speeds, the water valve and the electric heater; a slave board (ABS) carries a second fan coil / heater with its own thermal safety sensors.",
+    pumpOutput: "n/a — fan coil on a chilled-water loop",
+    sensor: "Water sensor on the master board, air sensor in the display, heater safety sensors on master and slave",
+    phantomVolts: false,
+    oneDisplayOnly: true,
+    notes: [
+      "Alarm codes: PE2 water sensor on the master board; PE4 heater safety sensor on the slave; SE2 / SE4 heater or slave board over temperature (65 °C internal). Reset alarms through P24.",
+      "Parameters P02–P24 set hot-water heating, auto change-over by water temperature (P05/P07/P08), fan min/max calibration, sensor offsets.",
+      "'The main board does not switch over': use the display to change speed with the box open; no click = board.",
+      "Replacement boards come from Dometic Italy; lead time is the issue (quote notes in our calendar).",
+    ],
+    diagrams: [
+      D("idea-board", "IDEA board and touchscreen (manual MBS8/TBS8)"),
+      D("idea-wiring-1", "IDEA wiring diagram, sheet 1"),
+      D("idea-wiring-2", "IDEA wiring diagram, sheet 2"),
+      D("idea-troubleshoot", "IDEA troubleshooting table (MBS7/TBS7 manual p43)"),
+    ],
+    source: "Condaria IDEA use and maintenance manual (MBS8/TBS8, MBS7/TBS7 sections)",
+  },
+];
+
+const FW_PASSPORT = { HPF: "HPF", LPF: "LPF", LAC: "LAC", ASF: "ASF", FIL: "FIL", PLF: "PLF" } as const;
+const FW_SMX = { HPF: "HI PS", LPF: "LO PS", LAC: "LO AC", ASF: "---", FIL: "FIL", PLF: "HI PS" } as const;
+const FW_Q = { HPF: "HI → PS", LPF: "LO → PS", LAC: "LO → AC", ASF: "IS/ --", FIL: "Ar/FL", PLF: "HI → PS" } as const;
+const FW_TOUCH = { HPF: "High pressure fault", LPF: "Low pressure fault", LAC: "Low AC voltage", ASF: "Air sensor fault", FIL: "Filter service", PLF: "Pump / water temp" } as const;
+const FW_IDEA = { HPF: "SE2", LPF: "SE4", LAC: "--", ASF: "PE2", FIL: "--", PLF: "PE4" } as const;
+
+export const KEYPADS: readonly Keypad[] = [
+  { id: "smx2", name: "SMXII keypad/display", maker: "Cruisair", years: "to 2025 (phased out Q4 2025)", connector: "rj11-6", style: "smx2", buttons: ["POWER", "MODE", "UP", "DOWN", "FAN"],
+    faultWords: FW_SMX, nativeBoards: ["a288", "unity"], quirks: [],
+    notes: ["Six-pin connection, the last 6-pin display Dometic sold. New controls do not support it; adapter plates and harnesses move you to VMD2.5.", "Programmer's guide: factory memory reset, fan speeds, set point, auxiliary heat."],
+    diagrams: [D("smx-family", "Cruisair SMX family"), D("smxht-guide", "SMX programmer's guide and fault codes")], source: "Phase-out notice 2025-06-30, DX controls class 3-25" },
+  { id: "smxir", name: "SMXir keypad/display", maker: "Cruisair", years: "1999 – present (3 vendors)", connector: "rj11-6", style: "smxir", buttons: ["POWER", "MODE", "UP", "DOWN", "FAN"],
+    faultWords: FW_SMX, nativeBoards: ["a288", "unity"],
+    quirks: [{ boards: ["unity"], effect: "nocomms", text: "Carduff-built SMXir (2002–2005, PTC number beside the phone jack) may not communicate with a U-board until the CXP cable is modified (blue wire soldered to the drain). Etratech (2004–2012) and Micro Air (2012+) keypads work." }],
+    notes: ["Three vendors: Carduff (1999–2005, PTC # by the jack), Etratech (2004–2012, white sticker under the jack), Micro Air (2012+, PCB # on top). Our history: about $145 each.", "Infra-red remote capable. 'Buttons not responding' is a common call."],
+    diagrams: [D("smxir-vendors", "SMXir keypads by vendor"), D("smxir-cxp-mod", "CXP cable modification for Carduff keypads on a U-board")], source: "SMXIR Keypads note 2016-02-18" },
+  { id: "smxht", name: "SMXht keypad/display", maker: "Cruisair", years: "obsolete", connector: "rj11-6", style: "smxht", buttons: ["POWER", "MODE", "TEMP ▲", "TEMP ▼", "FAN"],
+    faultWords: FW_SMX, nativeBoards: ["a288", "unity"], quirks: [],
+    notes: ["LCD keypad for DX: fault codes LO/AC (low voltage), HI/PS (head above 405 psi), LO/PS (below 30 psi), LO/PS* (low pressure over 30 seconds).", "Programming: hold POWER and FAN together; factory memory reset in the programmer's guide. About $344 in our history."],
+    diagrams: [D("smxht-guide", "SMXht programmer's guide: fault code table"), D("smx-family", "Cruisair SMX family")], source: "DX controls class 3-25 (SMXht programmer's guide)" },
+  { id: "q3", name: "Q3 electronic control", maker: "Cruisair", years: "2007 – 2019", connector: "rj11-6", style: "q3", buttons: ["MODE", "−", "+", "FAN"],
+    faultWords: FW_Q, nativeBoards: ["qlogic", "unity"], quirks: [],
+    notes: ["Surface mount, 1 in hole for the RJ12 connector, CXP 6-pin cable. Only works with the Q-Logic board and the U-board.", "Green LED dual seven-segment display defaults to inside temperature; top-left dot lit = compressor running."],
+    diagrams: [D("q3-display", "Q-3 display features"), D("qlogic-faults", "Q3 / Qht fault and error codes")], source: "DX controls class 3-25" },
+  { id: "qht", name: "SMXqht (Qht) keypad/display", maker: "Cruisair", years: "2007 – 2019", connector: "rj11-6", style: "qht", buttons: ["POWER", "MODE", "TEMP ▲", "TEMP ▼", "FAN"],
+    faultWords: FW_Q, nativeBoards: ["qlogic", "unity"], quirks: [],
+    notes: ["Flush mount, Vimar or Gewiss bezels. Sticker 'Compatible with Q-Logic only' because it looks exactly like an SMXht and only talks Q-Logic / U-board.", "Fault codes flash on the display: HI then PS (head pressure), LO then PS (suction), LO then AC (voltage); IS/-- is a bad inside sensor, Ar/FL filter reminder, LC lock."],
+    diagrams: [D("qht-displays", "Qht and Qht Eikon displays"), D("qlogic-faults", "Q3 / Qht fault and error codes")], source: "DX controls class 3-25" },
+  { id: "qht-eikon", name: "SMXqht Eikon (Vimar Eikon bezel)", maker: "Cruisair", years: "2007 – 2019", connector: "rj11-6", style: "qht", buttons: ["POWER", "MODE", "TEMP ▲", "TEMP ▼", "FAN"],
+    faultWords: FW_Q, nativeBoards: ["qlogic", "unity"], quirks: [],
+    notes: ["Same electronics as the Qht in the Vimar Eikon frame; the Eikon version does not carry the sticker or data plate on the back. Stainless bezel ~$99, control ~$350 in our history."],
+    diagrams: [D("qht-displays", "Qht Eikon display")], source: "DX controls class 3-25, calendar" },
+  { id: "passport", name: "Passport (original) display", maker: "Marine Air", years: "1990 – 1996 (obsolete)", connector: "rj45-8", style: "passport", buttons: ["POWER", "FAN", "DOWN", "UP"],
+    faultWords: FW_PASSPORT, nativeBoards: [], quirks: [{ boards: ["a288", "qlogic", "passportio", "unity", "dglc", "idea"], effect: "nocomms", text: "The original Passport only talks to its own Passport board (push-on spade terminals). It will not run a modern board." }],
+    notes: ["'Marine Air Systems' on the bottom with a small penguin; four soft-touch buttons with universal logos. Board: push-on spade terminals. Also called ECU Passport / Cabin Mate control / Passport 1."],
+    diagrams: [D("passport2-retrofit", "FN 179-J2: Passport II retrofit kits (MCP, ECU Passport, ECU)")], source: "DX controls class 3-25, FN 179-J2" },
+  { id: "passport2", name: "Passport II display", maker: "Marine Air", years: "1996 – 2010 (obsolete)", connector: "rj45-8", style: "passport2", buttons: ["POWER", "FAN", "DOWN", "UP"],
+    faultWords: FW_PASSPORT, nativeBoards: [], quirks: [{ boards: ["a288", "qlogic", "passportio", "unity", "dglc", "idea"], effect: "nocomms", text: "Passport II runs on the Passport II board (screw-on connections) only. Replacement today is a Passport I/O or Elite retrofit." }],
+    notes: ["Identical to Passport except there is no penguin. Program chart U-1…U-15 (fan speed limits, time delay, sensor calibration, de-icing).", "CMP / CSP / VRP / VHP 24K / VCP / CMCP / AH Passport units."],
+    diagrams: [D("passport2-retrofit", "Passport II retrofit kits")], source: "DX controls class 3-25" },
+  { id: "passportio", name: "Passport I/O display", maker: "Marine Air", years: "2003 – present (compact 2008+)", connector: "rj45-8", style: "passportio", buttons: ["POWER", "FAN", "DOWN", "UP"],
+    faultWords: FW_PASSPORT, nativeBoards: ["passportio", "unity", "dglc"],
+    quirks: [{ boards: ["unity", "dglc"], effect: "nocomms", text: "Older Passport I/O displays will not function with newer Unity / DGLC boards (and vice versa): '---' or '888'. DGLC needs display firmware B30." }],
+    notes: ["Displays are 5 V AC. Legacy = big penguin facing left; compact = no penguin.", "Program mode: from Off, hold Power until 'P'. P-1 mode (stuck in heat = P-1 at 2), P-16 SC/SP blower, P-3 to 40 if one fan speed.", "Factory reset: breaker off, hold all 4 buttons, breaker on, release at 888.", "Temperature way off: cut the Bimini jumper JP5, try another cable, add a remote sensor."],
+    diagrams: [D("passportio-display", "Passport I/O display legend"), D("passportio-program", "Program chart"), D("passportio-faults", "Fault codes and special button functions"), D("passportio-comms", "'---' / '888' troubleshooting"), D("ma-cable-pinout", "Marine Air 8-pin display and communication cable pinouts")], source: "DX controls class 3-25" },
+  { id: "elite", name: "Elite display", maker: "Dometic", years: "A 2003–08 · B 2008–18 · C 2018–present", connector: "rj45-8", style: "elite", buttons: ["POWER", "UP", "DOWN", "FAN", "MODE"],
+    faultWords: FW_PASSPORT, nativeBoards: ["passportio", "unity", "dglc"],
+    quirks: [{ boards: ["unity", "dglc"], effect: "nocomms", text: "Elite software A14 and older, and A15, will not work with a Unity board. DGLC wants C39 (Aug 2019) or newer." }, { boards: ["unity"], effect: "cycling", text: "FN 330-I16: Elite on a U-board (sw 29 or earlier, DX units shipped Jun 2015–Sep 2016) can cycle the compressor rapidly and trip breakers; Dometic replaced the displays." }],
+    notes: ["Five buttons, no penguin. Lock = press UP, DOWN and FAN together (LC / UL). Factory reset: breaker off, hold the two outside buttons, breaker on.", "Fan won't shut off: P-14 to SP; hold FAN 5 s to toggle CYC/con. P25 auto fan differential, P26 supply-air high limit (electric heat).", "C31 software bug: in auto it won't switch cool to heat without power-cycling the display. Fault codes ASF, FIL, HPF, LAC, LPF, PLF."],
+    diagrams: [D("elite-display", "Elite display legend"), D("elite-program", "Elite program chart"), D("elite-faults", "Elite fault codes and tips"), D("elite-connect", "Elite display connection (manual L-2230)"), D("elite-dx-wiring-1", "Elite DX wiring diagram (manual L-2230)"), D("elite-cw-wiring", "Elite chilled-water air handler wiring (L-2229)"), D("elite-unity-fn", "FN 330-I16 Elite with U-board")], source: "DX controls class 3-25, Elite manuals L-2229 / L-2230, FN 330-I16" },
+  { id: "smarttouch", name: "Smart Touch cabin control", maker: "Dometic", years: "2017 – present", connector: "rj45-8", style: "smarttouch", buttons: ["touch"],
+    faultWords: FW_TOUCH, nativeBoards: ["passportio", "unity", "dglc"], quirks: [{ boards: ["dglc"], effect: "nocomms", text: "DGLC needs Smart Touch A28 (Aug 2019) or newer." }],
+    notes: ["Touch-activated thermostat for Marine Air and Cruisair products; retrofits any Passport I/O board. Clear-text faults, fault history, system status screen, QR code to the manual, CAN bus networking.", "Black display with logo only since 2017 (FTK 2017-04-28). Idle screen can show the boat name or a logo."],
+    diagrams: [D("controls-overview", "Digital cabin controls overview: Passport I/O, Elite, CapTouch, Smart Touch")], source: "DX controls class 3-25, FTK 2017-04-28" },
+  { id: "captouch", name: "CapTouch display", maker: "Dometic", years: "~2018 – Q4 2025 (phased out)", connector: "rj45-8", style: "captouch", buttons: ["touch"],
+    faultWords: FW_TOUCH, nativeBoards: ["passportio", "unity", "dglc"], quirks: [{ boards: ["dglc"], effect: "nocomms", text: "DGLC needs CapTouch version 47 (Oct 2021) or newer." }],
+    notes: ["Capacitive-touch display on the 8-pin cable. Discontinued 2025; move to VMD2.5 (cable change) or Elite / Smart Touch (same cable).", "Oct 2025 software bug notice on file (CapTouch Software Bug)."],
+    diagrams: [D("captouch-connect", "CapTouch connection (manual L5119)"), D("captouch-dx-wiring", "CapTouch DX wiring diagram"), D("captouch-cw-wiring", "CapTouch chilled-water wiring diagram")], source: "CapTouch manual L5119, phase-out notice 2025-06-30" },
+  { id: "vmd", name: "VMD2.5 display", maker: "Dometic", years: "Mar 2023 – present", connector: "rj45-8", style: "vmd", buttons: ["touch"],
+    faultWords: FW_TOUCH, nativeBoards: ["dglc"], quirks: [{ boards: ["passportio", "unity"], effect: "nocomms", text: "VMD2.5 is built for the DGLC board and its own cable (298100100). It is not a drop-in on a Passport I/O or U-board." }],
+    notes: ["Touch screen, ECO mode, scheduling, detailed status screens. Required for network / Zoning over N2K.", "Part 222000267. Converting from a legacy control uses the 222000265 cable kit (6-pin to VMD, 8-pin to VMD, 8-pin with sensor)."],
+    diagrams: [D("vmd-connect", "VMD2.5 connection"), D("vmd-wiring", "VMD2.5 wiring"), D("dglc-adapters", "Legacy to VMD cable kit 222000265")], source: "VMD 2.5 manual, DGLC notice 2024-12-05" },
+  { id: "idea", name: "IDEA touchscreen (TBS7/TBS8)", maker: "Condaria", years: "2018 – present", connector: "idea-bus", style: "idea", buttons: ["touch"],
+    faultWords: FW_IDEA, nativeBoards: ["idea"], quirks: [],
+    notes: ["Condaria fan-coil touchscreen on its own bus; only the IDEA master board speaks to it. Parameters P02–P24; alarms PE2/PE4/SE2/SE4."],
+    diagrams: [D("idea-board", "IDEA board and touchscreen"), D("idea-troubleshoot", "IDEA troubleshooting")], source: "Condaria IDEA manual" },
+];
+
+export const ADAPTERS: readonly Adapter[] = [
+  { id: "easycruise", name: "Micro Air EasyCruise adapter", from: "rj11-6", to: "rj45-8", boards: ["dglc"], note: "Plugs into the Marine Air 8-pin port on a DGLC; the Cruisair RJ11 6-pin display cable plugs into it, and the keypad runs the unit. About $325 in our history." },
+  { id: "vmdkit", name: "Dometic 222000265 legacy-to-VMD cable kit", from: "rj11-6", to: "rj45-8", boards: ["dglc"], note: "Keeps the existing 6-pin or 8-pin cable in the wall and ends it at a VMD2.5 display (not at the old keypad)." },
+  { id: "cxpmod", name: "CXP cable modification (Carduff SMXir)", from: "rj11-6", to: "rj11-6", boards: ["unity"], note: "Strip the CXP cable, solder the blue wire to the bare drain wire, tape it. Makes a 2002–2005 Carduff SMXir talk to a U-board." },
+];
+
+export const PUMP_RELAYS: readonly PumpRelay[] = [
+  { id: "prp", name: "Marine Air 2PRP / 2-6PRP pump relay panel", maker: "Marine Air", switching: "triac", stations: "2 or 6 trigger pairs (A/B)", maxAmps: "20 A pump circuit",
+    notes: ["115/230 VAC dual voltage behind a 275 V MOV. Trigger inputs paired into three opto-isolators; the pump runs when any A-B pair sees unit pump voltage.", "Older style: large triac on the back of the board, bolted to the box. Updated version: a relay replaces the triac. POWER and PUMP LEDs on the board.", "Pump runs continuously: power off, ohm AC L1 to PMP L1; zero ohms = shorted triac. Pump won't run: POWER LED? then jumper AC L1/L2 to an unused A-B pair; PUMP LED on but no output = board.", "Installing a new relay board in an old box: the triac mount MUST come out or it shorts the new board.", "Parts: 2–6PRP 224110050, replacement board 224110091, sticker/diagram 332236."],
+    diagrams: [D("prp-wiring-diagram", "2PRP & 2-6PRP wiring diagram and sticker 332236"), D("prp-old-triac", "Older PRP with the large triac"), D("prp-new-relay", "Updated pump relay board, relay replaces the triac"), D("prp-wiring", "Wiring connections: units 1A-1B, AC L1-L2, PMP L1-L2"), D("prp-failure", "In case of failure: what to measure"), D("prp-6-troubleshoot", "Pump won't run / won't stop checklist"), D("prp-bypass", "Bypassing the PRP with a pair of jumpers"), D("prp-triac-mount", "Remove the old triac mount before fitting a new board")],
+    source: "DX controls class 3-25 (PRP section), drawing 332236 rev L" },
+  { id: "microair", name: "Micro Air 2 / 6 station pump relay", maker: "Micro Air", switching: "relay", stations: "2 or 6 isolated trigger inputs", maxAmps: "18 A continuous, 35 A peak",
+    notes: ["Electrically isolated inputs, 90–240 VAC line and trigger. POWER and PUMP LEDs. ASY-110-X01 two-station / ASY-111-X01 six-station with enclosure; SUB-111 board only.", "Pumps beyond 18 A or three-phase: use an external contactor and cut JMP1.", "Mount only on the four corner holes; extra standoffs in an old enclosure short the board and void the warranty."],
+    diagrams: [D("microair-pump-relay", "Micro Air two and six station pump relay spec sheet and typical wiring")],
+    source: "Micro Air pump relay spec sheet rev 1.02" },
+  { id: "pr3x", name: "Cruisair PR3X-2 / PR3X-3 pump relay", maker: "Cruisair", switching: "solid-state", stations: "2 or 3 pre-installed triggers (115 or 230 V control)", maxAmps: "25 A breaker",
+    notes: ["Ordered with two or three triggers matched to the control voltage; PR3X-2 can be upgraded to three in the field. Controls 115 or 230 V pumps. Ignition protected.", "One trigger per condensing unit; the trigger is driven by that unit's pump output."],
+    diagrams: [], source: "Cruisair lit book LB01-2015 L-0373" },
+  { id: "pr8x", name: "Cruisair PR8X pump relay", maker: "Cruisair", switching: "solid-state", stations: "up to 8 triggers, ordered separately (115 and 230 V triggers can mix)", maxAmps: "25 A breaker, 15 A fuse on the pump circuit",
+    notes: ["Solid-state relay for up to eight systems; trigger circuits matched to each unit's control voltage are added at installation. Ignition protected.", "The 15 A pump fuse is the first thing to check when nothing runs the pump. Part 724200019."],
+    diagrams: [], source: "Cruisair lit book LB01-2015 L-0373, Dometic parts guide" },
+  { id: "pr4d", name: "Cruisair PR4D pump relay (3-phase pumps)", maker: "Cruisair", switching: "relay", stations: "up to 4 triggers", maxAmps: "230 V 3-phase pump contactor",
+    notes: ["Used to control 230 V three-phase pumps; four trigger circuits ordered separately."],
+    diagrams: [], source: "Cruisair lit book LB01-2015 L-0373" },
+];
+
+export interface ConnectionResult {
+  status: "ok" | "nofit" | "adapter" | "nocomms" | "cycling";
+  headline: string;
+  detail: string;
+  /** Adapter ids that would make it work */
+  fixes: string[];
+}
+
+export type Vintage = "current" | "old";
+
+/**
+ * @param vintage "old" = the keypad is an early-firmware / early-vendor unit (Elite A14/A15, early Passport I/O, Carduff SMXir…)
+ */
+export function checkConnection(board: Board, keypad: Keypad, adapterId: string | null, vintage: Vintage = "current"): ConnectionResult {
+  const adapter = ADAPTERS.find((a) => a.id === adapterId) ?? null;
+  const portTypes = board.ports.map((p) => p.type);
+  const direct = portTypes.includes(keypad.connector);
+  const viaAdapter = adapter && adapter.from === keypad.connector && portTypes.includes(adapter.to) && (adapter.boards.length === 0 || adapter.boards.includes(board.id));
+  if (!direct && !viaAdapter) {
+    const fixes = ADAPTERS.filter((a) => a.from === keypad.connector && portTypes.includes(a.to) && (a.boards.length === 0 || a.boards.includes(board.id))).map((a) => a.id);
+    const plug = keypad.connector === "rj11-6" ? "6-pin RJ11" : keypad.connector === "rj45-8" ? "8-pin RJ45" : "IDEA bus";
+    const jack = portTypes.includes("rj45-8") ? "8-pin RJ45" : portTypes.includes("rj11-6") ? "6-pin RJ11" : "IDEA bus";
+    return { status: "nofit", headline: `${plug} plug, ${jack} jack: it doesn't go in`, detail: fixes.length ? `A ${plug} cable will not seat in the ${board.short}'s ${jack} port. ${ADAPTERS.find((a) => a.id === fixes[0])?.note ?? ""}` : `A ${plug} cable will not seat in the ${board.short}'s ${jack} port, and there is no adapter for this pair. Change the keypad or the board.`, fixes };
+  }
+  if (keypad.nativeBoards.length && !keypad.nativeBoards.includes(board.id) && !viaAdapter) {
+    return { status: "nocomms", headline: "Plugs in, no communication", detail: `${keypad.name} seats in the ${board.short} jack but the two don't speak the same protocol: display blank or '---'. It is built for ${keypad.nativeBoards.map((b) => BOARDS.find((x) => x.id === b)?.short ?? b).join(", ")}.`, fixes: [] };
+  }
+  const quirk = keypad.quirks.find((q) => q.boards.includes(board.id));
+  const hardQuirk = quirk && (vintage === "old" || keypad.nativeBoards.length === 0 || keypad.id === "vmd");
+  if (quirk && hardQuirk && !(viaAdapter && adapter?.id === "cxpmod")) {
+    return quirk.effect === "cycling"
+      ? { status: "cycling", headline: "Runs, but watch the compressor", detail: quirk.text, fixes: [] }
+      : { status: "nocomms", headline: "Plugs in, may not communicate", detail: quirk.text, fixes: ADAPTERS.filter((a) => a.boards.includes(board.id) && a.from === keypad.connector && a.to === keypad.connector).map((a) => a.id) };
+  }
+  if (viaAdapter) return { status: "adapter", headline: `Works through the ${adapter!.name}`, detail: adapter!.note, fixes: [] };
+  const heads = quirk ? ` Watch for: ${quirk.text}` : "";
+  return { status: "ok", headline: "Plugs in and communicates", detail: `${keypad.name} on the ${board.short} ${board.ports.find((p) => p.type === keypad.connector)?.label ?? "display"} jack.${heads}`, fixes: [] };
+}
+
+export const findBoard = (id: string | null | undefined): Board | undefined => BOARDS.find((b) => b.id === id);
+export const findKeypad = (id: string | null | undefined): Keypad | undefined => KEYPADS.find((k) => k.id === id);
+export const findPumpRelay = (id: string | null | undefined): PumpRelay | undefined => PUMP_RELAYS.find((p) => p.id === id);
+
+/** A sensible default control box for a catalog unit. */
+export function defaultControls(brand: string, kind: string): { board: string; keypad: string } {
+  if (brand === "Condaria / SeaStar") return { board: "idea", keypad: "idea" };
+  if (brand === "Cruisair") return { board: "a288", keypad: "smxir" };
+  if (brand === "Marine Air") return { board: "passportio", keypad: "passportio" };
+  if (kind === "chiller") return { board: "unity", keypad: "elite" };
+  return { board: "dglc", keypad: "elite" };
+}

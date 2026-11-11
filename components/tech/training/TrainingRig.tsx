@@ -6,6 +6,8 @@ import { RIG_MARKUP } from "./rig-markup";
 import { UnitPicker } from "./UnitPicker";
 import { UnitVisual } from "./UnitVisual";
 import { SpecPlate } from "./SpecPlate";
+import { ControlPanel } from "./ControlPanel";
+import { defaultControls, findBoard, findKeypad } from "@/lib/training/controls";
 import { mountRig, type RigHandle } from "@/lib/training/rig";
 import { DEFAULT_UNIT_ID, UNITS, brandsForKind, findUnit, unitsFor } from "@/lib/training/units";
 import type { SystemKind, UnitModel } from "@/lib/training/types";
@@ -13,6 +15,12 @@ import type { SystemKind, UnitModel } from "@/lib/training/types";
 const KEY_UNIT = "macm_training_unit";
 const KEY_VOLT = "macm_training_volt";
 const KEY_TECH = "macm_tech_name";
+const KEY_BOARD = "macm_training_board";
+const KEY_KEYPAD = "macm_training_keypad";
+
+function unitInit(): UnitModel {
+  return findUnit(readLocal(KEY_UNIT, DEFAULT_UNIT_ID)) ?? UNITS[0];
+}
 
 function readLocal(key: string, fallback: string): string {
   try {
@@ -43,6 +51,10 @@ export function TrainingRig(): React.ReactElement {
     return Number.isFinite(vi) && vi >= 0 ? vi : 0;
   });
   const [techName, setTechName] = useState(() => readLocal(KEY_TECH, ""));
+  const [boardId, setBoardId] = useState(() => findBoard(readLocal(KEY_BOARD, ""))?.id ?? defaultControls(unitInit().brand, unitInit().kind).board);
+  const [keypadId, setKeypadId] = useState(() => findKeypad(readLocal(KEY_KEYPAD, ""))?.id ?? defaultControls(unitInit().brand, unitInit().kind).keypad);
+  const [adapterId, setAdapterId] = useState<string | null>(null);
+  const [pumpRelayId, setPumpRelayId] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const rigRef = useRef<RigHandle | null>(null);
   const techRef = useRef("");
@@ -69,7 +81,13 @@ export function TrainingRig(): React.ReactElement {
     if (!u) return;
     setUnit(u);
     setVoltageIndex(0);
+    const d = defaultControls(u.brand, u.kind);
+    setBoardId(d.board);
+    setKeypadId(d.keypad);
+    setAdapterId(null);
   }, []);
+  const onBoard = useCallback((id: string) => { setBoardId(id); setAdapterId(null); writeLocal(KEY_BOARD, id); }, []);
+  const onKeypad = useCallback((id: string) => { setKeypadId(id); setAdapterId(null); writeLocal(KEY_KEYPAD, id); }, []);
 
   const onKind = useCallback((kind: SystemKind) => {
     const brand = brandsForKind(kind)[0];
@@ -88,6 +106,10 @@ export function TrainingRig(): React.ReactElement {
         <UnitVisual unit={unit} />
       </section>
       <SpecPlate unit={unit} voltageIndex={voltageIndex} />
+      <section aria-label="Control box">
+        <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-aqua">Control box, keypad and pump relay</p>
+        <ControlPanel boardId={boardId} keypadId={keypadId} adapterId={adapterId} pumpRelayId={pumpRelayId} onBoard={onBoard} onKeypad={onKeypad} onAdapter={setAdapterId} onPumpRelay={setPumpRelayId} />
+      </section>
       <section aria-label="Simulator">
         <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-aqua">Hands on · {unit.brand} {unit.model}</p>
         <RigMount rootRef={rootRef} />

@@ -36,12 +36,14 @@ export interface RefParams {
   hpSwitch: "ok" | "bad" | "wireOff";
   /** Chiller flow switch stuck open */
   flowSwitchBad: boolean;
+  /** Thermostat demand (false = satisfied, compressor off, blower per fan setting) */
+  demand: boolean;
 }
 
 export const REF_DEFAULTS: RefParams = {
   refrig: "410A", hold: true, power: true, mode: "cool", cabin: 78, blower: 100, filter: 0,
   seacock: true, airlock: false, strainer: 0, foul: 0, sw: 82, charge: 100, restr: 0, ncg: 0, rvStuck: false,
-  impeller: 0, thruhull: 0, lpSwitch: "ok", hpSwitch: "ok", flowSwitchBad: false,
+  impeller: 0, thruhull: 0, lpSwitch: "ok", hpSwitch: "ok", flowSwitchBad: false, demand: true,
 };
 
 export const CHILLER_DEFAULTS: RefParams = { ...REF_DEFAULTS, cabin: 54 };
@@ -79,7 +81,7 @@ export interface RefDyn {
 
 export type RefTrip = "HPF" | "LPF" | "OL" | "FLOW" | "FRZ" | null;
 
-export const isCalling = (p: RefParams): boolean => p.power && p.hpSwitch !== "wireOff";
+export const isCalling = (p: RefParams): boolean => p.power && p.demand && p.hpSwitch !== "wireOff";
 
 export interface RefState {
   t: number;

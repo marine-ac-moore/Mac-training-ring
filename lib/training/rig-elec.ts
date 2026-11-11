@@ -7,6 +7,7 @@ import { elecSvg } from "./svg";
 import { StyleCache, bindPresets, buildControls, f0, f1, f2, listHtml, mountSvg, readingsRows, segBind, setRow, setSeg, shuffle, resetInto, type ControlGroup, type Preset, type SvgMount } from "./rig-ui";
 import type { SectionCtx } from "./rig-progress";
 import type { UnitModel, VoltageSpec } from "./types";
+import { bus } from "./control-bus";
 
 export interface ElecSection {
   speed: number;
@@ -24,7 +25,7 @@ function groups(S: ElecSpec, ep: ElecParams): ControlGroup[] {
     { name: "Operation", items: [
       { id: "vPct", type: "range", label: "Dock voltage", min: 75, max: 110, step: 1, unit: "% of nominal" },
       { id: "breaker", type: "toggle", label: "A/C breaker ON" },
-      { id: "call", type: "toggle", label: "Thermostat calling for cooling" },
+      { id: "call", type: "toggle", label: "Thermostat calling (follows the keypad)", disabled: () => bus.controls && !bus.quiz },
       { id: "hold", type: "toggle", label: "Bypass breaker, ELCI & overload trips (training only)" } ] },
     { name: "Supply faults", items: [
       { id: "revPol", type: "toggle", label: "Reverse polarity (115 V only)", disabled: () => !canReversePolarity(S) },
@@ -39,7 +40,7 @@ function groups(S: ElecSpec, ep: ElecParams): ControlGroup[] {
       { id: "seized", type: "toggle", label: "Compressor seized (mechanical)" } ] },
     { name: "Board & motors", items: [
       { id: "displayCable", type: "seg", label: "Keypad / display cable", opts: [["ok", "OK"], ["bad", "Corroded / blank"]] },
-      { id: "relay", type: "seg", label: "Compressor relay K1", opts: [["ok", "OK"], ["open", "Won't close"], ["welded", "Welded"]] },
+      { id: "relay", type: "seg", label: bus.link.compressorSwitch === "triac" ? "Compressor triac (A-548)" : bus.link.compressorSwitch === "relay-board" ? "Compressor relay board (4120050)" : "Compressor relay K1", opts: [["ok", "OK"], ["open", bus.link.compressorSwitch === "triac" ? "Open (no gate)" : "Won't close"], ["welded", bus.link.compressorSwitch === "triac" ? "Shorted" : "Welded"]] },
       { id: "pumpRelay", type: "toggle", label: "Pump relay K2 failed", disabled: () => S.PA === 0 },
       { id: "fanCap", type: "seg", label: "Blower capacitor", opts: [["good", "Good"], ["weak", "Weak"]] } ] },
   ].map((g) => ({ ...g, items: g.items.filter((it) => !(it.id === "revPol" && !canReversePolarity(S)) || ep.revPol) })) as ControlGroup[];
@@ -90,7 +91,16 @@ export function createElecSection(ctx: SectionCtx): ElecSection {
     if (quizMode) newQuiz();
   }
 
-  function step(dt: number): void { elecStep(es, ep, S, dt); }
+  function applyPanel(): void {
+    ep.pumpRelayFault = bus.link.pumpRelayId ? bus.link.pumpRelayFault : "ok";
+    ep.phantomVolts = bus.link.phantomVolts;
+    if (quizMode) return;
+    if (!bus.controls) { ep.call = false; return; }
+    const d = bus.demand(bus.telemetry.cabin);
+    ep.call = bus.state.power && d.call;
+  }
+
+  function step(dt: number): void { applyPanel(); elecStep(es, ep, S, dt); }
 
   function logStrike(): void {
     es.strikes++;
@@ -174,7 +184,7 @@ export function createElecSection(ctx: SectionCtx): ElecSection {
     $("#plate").textContent = `DATA PLATE  ${unit.model} · ${S.nom} V ${S.phase}Ø · RLA ${f1(S.RLA)} A · LRA ${f1(S.LRA)} A · ${S.inverter ? "inverter drive" : `Run cap ${S.cap} µF ±6% (typical)`} · Breaker ${S.BRK} A${unit.verified ? "" : " · amps typical, verify on plate"}`;
     meterShow();
     explainT -= dtReal;
-    if (explainT <= 0) { explainT = 0.35; explain(); }
+    if (explainT <= 0) { explainT = 0.35; explain(); syncCtl(); }
   }
 
   function explain(): void {
@@ -214,6 +224,8 @@ export function createElecSection(ctx: SectionCtx): ElecSection {
     if (p.call && p.pumpRelay && S.PA > 0) add("warn", "Pump has no voltage while the compressor runs. With no seawater, head pressure climbs and the board locks out on HPF.");
     if (s.boardHPF) add("crit", "Board locked out on HPF. Cycle the thermostat call to reset. Here the cause is electrical, not refrigerant.");
     if (p.fanCap === "weak") add("warn", "Blower cap is weak, so the blower runs slow. Low airflow can freeze the coil in cool mode.");
+    if (bus.link.pumpRelayId && p.pumpRelayFault !== "ok") add("crit", { noPower: "Pump relay has no power: POWER LED dark, nothing at AC L1-L2. Its own breaker or the feed to the box.", trigger: "This unit's trigger never reaches the relay: the unit calls, PUMP LED stays dark. Pump output on the board, the wire run, or the opto input pair.", open: "PUMP LED lights but PMP L1-L2 stays dead: the triac / relay on the pump board is open. Replace the board (remove the old triac mount first).", stuckOn: "Pump runs with no call: AC L1 to PMP L1 reads zero ohms with power off. Shorted triac or welded relay on the pump board.", fuse: "Pump fuse on the relay is open: lights on, no pump. Find out why it blew before you replace it (pump amps, shorted pump).", ok: "" }[p.pumpRelayFault]);
+    if (p.phantomVolts && (p.compWireOff || p.relay === "open") && s.power) add("info", bus.link.compressorSwitch === "triac" ? "Triac output: with no load on it the meter can read line-ish volts even when it is not gated on. Put a load on it (or check amps) before you call it 'on'." : "Snubber leakage: an open relay output still shows some volts with no load. A real call is volts WITH current.");
     if (S.inverter && s.mode === "run") add("info", "Inverter drive: no run capacitor and no locked-rotor surge. Start-up amps ramp instead of spiking, so a 'hums and trips' complaint on this unit points at the drive or its DC bus, not a cap.");
   }
 
@@ -268,6 +280,7 @@ export function createElecSection(ctx: SectionCtx): ElecSection {
   segBind($("#elecSpeed"), (v) => { section.speed = +v; });
   segBind($("#elecModeSeg"), (m) => {
     quizMode = m === "quiz";
+    bus.quiz = quizMode;
     $("#elecCtrlCard").hidden = quizMode;
     $("#elecQuizCard").hidden = !quizMode;
     $("#elecExplainCard").hidden = quizMode;

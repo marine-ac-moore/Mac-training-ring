@@ -9,6 +9,7 @@ import { StyleCache, bindPresets, buildControls, clamp, drawFins, f0, f1, listHt
 import type { SectionCtx } from "./rig-progress";
 import type { RefKey, SystemKind, UnitModel, VoltageSpec } from "./types";
 import type { ControlDef } from "./rig-ui";
+import { bus } from "./control-bus";
 
 export interface RefSection {
   speed: number;
@@ -43,7 +44,7 @@ function refrigerantOptions(unit: UnitModel): [string, string][] {
 
 function groups(unit: UnitModel, w: Words): ControlGroup[] {
   const op: ControlGroup = { name: "Operation", items: [
-    { id: "power", type: "toggle", label: "Unit power" },
+    { id: "power", type: "toggle", label: "Unit power (follows the keypad)", disabled: () => bus.controls && !bus.quiz },
     { id: "mode", type: "seg", label: "Mode", opts: [["cool", "Cool"], ["heat", "Heat"]] },
     { id: "refrig", type: "seg", label: "Refrigerant", opts: refrigerantOptions(unit) },
     { id: "cabin", type: "range", label: w.returnLbl, min: w.min, max: w.max, step: 1, unit: "°F" },
@@ -135,8 +136,24 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     if (quizMode) newQuiz();
   }
 
+  function applyKeypad(): void {
+    if (quizMode) return;
+    if (!bus.controls) { rp.power = false; rp.demand = true; return; }
+    const d = bus.demand(rp.cabin);
+    rp.power = bus.state.power;
+    rp.demand = d.call;
+    if (bus.state.power && bus.state.mode !== "fan") rp.mode = d.mode;
+    rp.blower = bus.fanPercent();
+  }
+
+  function pushTelemetry(): void {
+    const fault = rs.trip === "HPF" || rs.trip === "FRZ" ? "HPF" : rs.trip === "LPF" || rs.trip === "FLOW" ? "LPF" : null;
+    bus.setTelemetry({ cabin: rp.cabin, running: rs.running, calling: rp.power && rp.demand, fault });
+  }
+
   function step(dt: number): void {
     if (rp.refrig !== eng.refKey) rebuildEngine();
+    applyKeypad();
     refStep(rs, rp, eng, dt);
   }
 
@@ -150,6 +167,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     if (rs.trip === "FRZ") return ["Lockout · FREEZE", "crit"];
     if (rs.trip === "OL") return ["Thermal overload", "warn"];
     if (rp.hpSwitch === "wireOff") return ["Calling · compressor off", "crit"];
+    if (!rp.demand) return ["On · satisfied, compressor off", "ok"];
     return [`Running · ${rp.mode === "cool" ? "Cool" : "Heat"}`, m.flood > 0.05 || d.headP > 400 || d.suctP < 70 ? "warn" : "ok"];
   }
 
@@ -250,13 +268,15 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     renderReadings(m, run, SH, SC);
     renderStatus(m);
     renderSvg(m, run);
+    pushTelemetry();
     explainT -= dtReal;
-    if (explainT <= 0) { explainT = 0.35; explain(m, SH, SC); }
+    if (explainT <= 0) { explainT = 0.35; explain(m, SH, SC); syncCtl(); }
   }
 
   function explainTrips(add: (l: string, t: string) => void): void {
     const d = rs.d;
     if (rs.failed) add("crit", "Compressor is destroyed. Liquid slugging and/or overheating broke the valves or washed out the bearings. On the boat: confirm with a locked-rotor / megger test, replace compressor and filter-drier, evacuate to 500 microns, weigh in the charge, and fix the original cause.");
+    if (rp.power && !rp.demand && !rs.trip) add("info", `Set point ${bus.state.setpoint} °F reached: the keypad is satisfied, compressor off, blower per the fan setting. Pressures drift toward equalized. Raise the cabin temperature or lower the set point to get a call.`);
     if (rp.power && rp.hpSwitch === "wireOff" && !rs.failed) add("info", "Compressor is not being called, so pressures sit at the equalized value for the ambient. Compare with the display: it says COOL.");
     if (!rp.power) add("info", "Unit is off. Pressures equalize toward the saturation pressure of the surrounding temperature. A reading like this on a running unit means the compressor isn't pumping.");
     if (rs.trip === "HPF" && rp.hpSwitch === "bad") add("crit", `HPF lockout, but the head was only ${f0(rs.tripInfo?.head ?? 0)} psig when it tripped: nowhere near ${eng.HP_CUT}. Pressures are honest; the switch or its push-on connections are not. Check the fittings at the switch and the board before you condemn anything on the refrigerant side.`);
@@ -371,6 +391,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
   segBind($("#refSpeed"), (v) => { section.speed = +v; });
   segBind($("#refModeSeg"), (m) => {
     quizMode = m === "quiz";
+    bus.quiz = quizMode;
     $("#refCtrlCard").hidden = quizMode;
     $("#refQuizCard").hidden = !quizMode;
     $("#refExplainCard").hidden = quizMode;
