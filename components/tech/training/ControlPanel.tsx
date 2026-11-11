@@ -176,6 +176,13 @@ export function ControlPanel({ boardId, keypadId, adapterId, pumpRelayId, onBoar
 
         <div>
           <p className="text-[11px] font-bold uppercase tracking-widest text-aqua">Cabin keypad · live</p>
+          {(keypad.photo || keypad.photoOld) && (
+            <figure className="mb-3 overflow-hidden rounded-xl border border-line-strong bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element -- factory photo */}
+              <img src={vintage === "old" && keypad.photoOld ? keypad.photoOld : keypad.photo ?? keypad.photoOld} alt={keypad.name} className="mx-auto block max-h-56 object-contain" />
+              <figcaption className="bg-surface-sunk px-3 py-1 text-[11px] text-muted">{keypad.name}{vintage === "old" && keypad.photoOld ? " — older revision" : ""} · factory photo</figcaption>
+            </figure>
+          )}
           <p className="mb-2 text-xs text-muted">Press it like you would on the boat. Set point vs cabin temperature decides the call.</p>
           <Keypad keypad={keypad} />
         </div>
