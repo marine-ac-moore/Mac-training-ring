@@ -32,7 +32,7 @@ function act(a: Action, showSet: () => void): void {
 function readout(k: KeypadDef, state: ControlState, t: Telemetry, link: Link, showingSet: boolean): { text: string; dim: boolean; blink: boolean } {
   if (link.status === "nofit") return { text: "", dim: true, blink: false };
   if (link.status === "nocomms") return { text: k.style === "passportio" || k.style === "elite" ? "---" : k.style.startsWith("smx") || k.style === "qht" || k.style === "q3" ? "--" : "no comm", dim: false, blink: true };
-  if (!state.power) return { text: k.style === "smx2" || k.style === "smxir" ? "OFF" : "", dim: true, blink: false };
+  if (!state.power && bus.source !== "bench") return { text: k.style === "smx2" || k.style === "smxir" ? "OFF" : "", dim: true, blink: false };
   if (t.fault) return { text: k.faultWords[t.fault], dim: false, blink: true };
   if (showingSet) return { text: String(state.setpoint), dim: false, blink: false };
   return { text: String(Math.round(t.cabin)), dim: false, blink: false };
@@ -58,7 +58,7 @@ export function Keypad({ keypad }: KeypadProps): React.ReactElement {
   useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current); }, []);
   const live = link.status === "ok" || link.status === "adapter" || link.status === "cycling";
   const r = readout(keypad, state, telemetry, link, showingSet);
-  const on = live && state.power;
+  const on = live && (state.power || bus.source === "bench");
   const fan = state.fanAuto ? "A" : String(state.fanSpeed);
   const st = keypad.style;
   const family = st.startsWith("smx") || st === "qht" || st === "q3" ? "cruisair" : st === "passport" || st === "passport2" || st === "passportio" ? "passport" : st === "elite" ? "elite" : st === "idea" ? "idea" : "touch";

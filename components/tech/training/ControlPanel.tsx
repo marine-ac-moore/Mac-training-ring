@@ -82,12 +82,14 @@ export function ControlPanel({ boardId, keypadId, adapterId, pumpRelayId, onBoar
   const [prFault, setPrFault] = useState<PumpRelayFault>("ok");
   const [showFacts, setShowFacts] = useState(false);
   const [vintage, setVintage] = useState<Vintage>("current");
+  const [source, setSource] = useState<"keypad" | "bench">("keypad");
   const conn = useMemo(() => checkConnection(board, keypad, adapterId, vintage), [board, keypad, adapterId, vintage]);
   const live = conn.status === "ok" || conn.status === "adapter" || conn.status === "cycling";
 
   useEffect(() => {
+    bus.source = source;
     bus.setLink({ boardId: board.id, keypadId: keypad.id, adapterId, status: conn.status, live, phantomVolts: board.phantomVolts, compressorSwitch: board.compressorSwitch, pumpRelayId: relay?.id ?? null, pumpRelayFault: relay ? prFault : "ok" });
-  }, [board, keypad, adapterId, conn.status, live, relay, prFault]);
+  }, [board, keypad, adapterId, conn.status, live, relay, prFault, source]);
 
   const adapterOptions = ADAPTERS.filter((a) => a.from === keypad.connector && board.ports.some((p) => p.type === a.to) && (a.boards.length === 0 || a.boards.includes(board.id)));
   const keypadPins = keypad.connector === "rj11-6" ? 6 : keypad.connector === "rj45-8" ? 8 : 4;
@@ -183,7 +185,13 @@ export function ControlPanel({ boardId, keypadId, adapterId, pumpRelayId, onBoar
               <figcaption className="bg-surface-sunk px-3 py-1 text-[11px] text-muted">{keypad.name}{vintage === "old" && keypad.photoOld ? " — older revision" : ""} · factory photo</figcaption>
             </figure>
           )}
-          <p className="mb-2 text-xs text-muted">Press it like you would on the boat. Set point vs cabin temperature decides the call.</p>
+          <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-muted">Unit is run by:</span>
+            <button type="button" onClick={() => setSource("keypad")} className={chip(source === "keypad")}>this keypad</button>
+            <button type="button" onClick={() => setSource("bench")} className={chip(source === "bench")} title="Jumpered board: the Set-up switches in the simulator run power, mode and the call">bench switches</button>
+          </div>
+          {source === "keypad" && !live && <p className="mb-2 rounded-md border border-coral/50 bg-coral/10 px-2 py-1 text-xs text-coral">This keypad can&apos;t run the unit as wired, so the unit stays dead. Fix the cable / adapter, or switch to bench switches.</p>}
+          <p className="mb-2 text-xs text-muted">{source === "keypad" ? "Press it like you would on the boat. Set point vs cabin temperature decides the call; the fan buttons set the blower." : "Bench mode: the Set-up card's Unit power, Mode, Blower and Thermostat switches run the unit. The keypad only displays."}</p>
           <Keypad keypad={keypad} />
         </div>
       </div>

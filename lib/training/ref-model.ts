@@ -38,12 +38,14 @@ export interface RefParams {
   flowSwitchBad: boolean;
   /** Thermostat demand (false = satisfied, compressor off, blower per fan setting) */
   demand: boolean;
+  /** Fan speed asked for by the keypad, % (bench = 100) */
+  fan: number;
 }
 
 export const REF_DEFAULTS: RefParams = {
   refrig: "410A", hold: true, power: true, mode: "cool", cabin: 78, blower: 100, filter: 0,
   seacock: true, airlock: false, strainer: 0, foul: 0, sw: 82, charge: 100, restr: 0, ncg: 0, rvStuck: false,
-  impeller: 0, thruhull: 0, lpSwitch: "ok", hpSwitch: "ok", flowSwitchBad: false, demand: true,
+  impeller: 0, thruhull: 0, lpSwitch: "ok", hpSwitch: "ok", flowSwitchBad: false, demand: true, fan: 100,
 };
 
 export const CHILLER_DEFAULTS: RefParams = { ...REF_DEFAULTS, cabin: 54 };
@@ -148,7 +150,7 @@ export function refModel(p: RefParams, ice: number, e: RefEngine): RefModelOut {
   const spec = e.spec;
   const chiller = spec.kind === "chiller";
   const eff = p.mode === "heat" && !p.rvStuck ? "heat" : "cool";
-  const air = (p.blower / 100) * (1 - p.filter / 100);
+  const air = (p.blower / 100) * (p.fan / 100) * (1 - p.filter / 100);
   const airEff = Math.max(0, air * (1 - 0.88 * ice));
   const water = (p.seacock ? 1 : 0) * (p.airlock ? 0 : 1) * (1 - p.strainer / 100) * (1 - (0.9 * p.impeller) / 100) * (1 - p.thruhull / 100);
   const waterEff = water * (1 - (0.8 * p.foul) / 100);

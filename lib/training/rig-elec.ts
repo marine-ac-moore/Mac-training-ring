@@ -25,7 +25,7 @@ function groups(S: ElecSpec, ep: ElecParams): ControlGroup[] {
     { name: "Operation", items: [
       { id: "vPct", type: "range", label: "Dock voltage", min: 75, max: 110, step: 1, unit: "% of nominal" },
       { id: "breaker", type: "toggle", label: "A/C breaker ON" },
-      { id: "call", type: "toggle", label: "Thermostat calling (follows the keypad)", disabled: () => bus.controls && !bus.quiz },
+      { id: "call", type: "toggle", label: "Thermostat calling for cooling", disabled: () => bus.controls },
       { id: "hold", type: "toggle", label: "Bypass breaker, ELCI & overload trips (training only)" } ] },
     { name: "Supply faults", items: [
       { id: "revPol", type: "toggle", label: "Reverse polarity (115 V only)", disabled: () => !canReversePolarity(S) },
@@ -94,8 +94,10 @@ export function createElecSection(ctx: SectionCtx): ElecSection {
   function applyPanel(): void {
     ep.pumpRelayFault = bus.link.pumpRelayId ? bus.link.pumpRelayFault : "ok";
     ep.phantomVolts = bus.link.phantomVolts;
-    if (quizMode) return;
-    if (!bus.controls) { ep.call = false; return; }
+    if (!bus.controls) {
+      if (bus.source === "keypad" && !bus.quiz && !bus.link.live) ep.call = false;
+      return;
+    }
     const d = bus.demand(bus.telemetry.cabin);
     ep.call = bus.state.power && d.call;
   }

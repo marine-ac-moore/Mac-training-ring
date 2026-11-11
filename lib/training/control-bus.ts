@@ -46,6 +46,8 @@ class ControlBus {
   link: Link = { boardId: "dglc", keypadId: "elite", adapterId: null, status: "ok", live: true, phantomVolts: true, compressorSwitch: "onboard-relay", pumpRelayId: null, pumpRelayFault: "ok" };
   /** A mystery-fault quiz is running: bench toggles take over from the keypad */
   quiz = false;
+  /** Who runs the unit: the cabin keypad, or the bench switches (jumpered board) */
+  source: "keypad" | "bench" = "keypad";
   private listeners = new Set<Listener>();
 
   subscribe(fn: Listener): () => void {
@@ -74,9 +76,9 @@ class ControlBus {
     this.emit();
   }
 
-  /** Does the keypad, as wired, currently have a say over the unit? */
+  /** Does the keypad, as wired and as selected, currently run the unit? */
   get controls(): boolean {
-    return this.link.live;
+    return this.link.live && this.source === "keypad" && !this.quiz;
   }
 
   /** Cooling / heating demand from set point vs cabin, the way a thermostat decides. */

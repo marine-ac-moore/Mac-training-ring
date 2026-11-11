@@ -44,7 +44,7 @@ function refrigerantOptions(unit: UnitModel): [string, string][] {
 
 function groups(unit: UnitModel, w: Words): ControlGroup[] {
   const op: ControlGroup = { name: "Operation", items: [
-    { id: "power", type: "toggle", label: "Unit power (follows the keypad)", disabled: () => bus.controls && !bus.quiz },
+    { id: "power", type: "toggle", label: "Unit power", disabled: () => bus.controls },
     { id: "mode", type: "seg", label: "Mode", opts: [["cool", "Cool"], ["heat", "Heat"]] },
     { id: "refrig", type: "seg", label: "Refrigerant", opts: refrigerantOptions(unit) },
     { id: "cabin", type: "range", label: w.returnLbl, min: w.min, max: w.max, step: 1, unit: "°F" },
@@ -132,18 +132,22 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     svgMount?.dispose();
     svgMount = mountSvg($("#refHost"), tpl.wide, tpl.tall, mounted);
     syncCtl = buildControls($("#refControls"), groups(u, w), rp as unknown as Record<string, unknown>, "r-", () => updChips());
-    updChips = bindPresets($("#refPresets"), presets(kind), rp as unknown as Record<string, unknown>, defaults as unknown as Record<string, unknown>, ["power", "hold", "refrig"], () => { resetTrip(rs); syncCtl(); });
+    updChips = bindPresets($("#refPresets"), presets(kind), rp as unknown as Record<string, unknown>, defaults as unknown as Record<string, unknown>, ["power", "hold", "refrig", "demand", "fan"], () => { resetTrip(rs); if (bus.controls) bus.setState({ mode: rp.mode }); syncCtl(); });
     if (quizMode) newQuiz();
   }
 
   function applyKeypad(): void {
-    if (quizMode) return;
-    if (!bus.controls) { rp.power = false; rp.demand = true; return; }
+    if (!bus.controls) {
+      rp.demand = true;
+      rp.fan = 100;
+      if (bus.source === "keypad" && !bus.quiz && !bus.link.live) rp.power = false;
+      return;
+    }
     const d = bus.demand(rp.cabin);
     rp.power = bus.state.power;
     rp.demand = d.call;
     if (bus.state.power && bus.state.mode !== "fan") rp.mode = d.mode;
-    rp.blower = bus.fanPercent();
+    rp.fan = bus.fanPercent();
   }
 
   function pushTelemetry(): void {
@@ -242,9 +246,9 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     sc.set(af, "animationPlayState", aOn ? "running" : "paused");
     const noAir = m.airEff < 0.03 && rp.power;
     $("#supplyTxt").textContent = noAir ? `${w.supplyLbl}: none` : `${w.supplyLbl} ${f0(d.supply)}°F`;
-    const bl = $("#blades"), bOn = rp.power && rp.blower > 0;
+    const bl = $("#blades"), bOn = rp.power && rp.blower > 0 && rp.fan > 0;
     sc.set(bl, "animationPlayState", bOn ? "running" : "paused");
-    sc.set(bl, "animationDuration", `${(0.5 / Math.max(rp.blower / 100, 0.05)).toFixed(2)}s`);
+    sc.set(bl, "animationDuration", `${(0.5 / Math.max((rp.blower / 100) * (rp.fan / 100), 0.05)).toFixed(2)}s`);
     const pi = $("#pumpImp");
     sc.set(pi, "animationPlayState", run ? "running" : "paused");
     sc.set(pi, "animationDuration", rp.airlock ? ".25s" : rp.impeller > 40 ? "1.4s" : ".6s");
