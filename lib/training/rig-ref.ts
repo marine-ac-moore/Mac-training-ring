@@ -312,6 +312,12 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     $("#tSuc").textContent = run ? `Suction ${f0(d.slT)}°F` : "";
     $("#tLiq").textContent = run ? `Liquid ${f0(d.llT)}°F` : "";
     $("#tEvap").textContent = run ? `Evap sat ${f0(eng.satT(d.suctP))}°F` : "";
+    // seawater: same GPM everywhere in a series circuit; what changes along the way is the temperature
+    const gpm = !run ? "" : wOn ? `${f1(m.gpm)} GPM` : "0 GPM";
+    $("#tSwIn").textContent = run ? `Sea ${f0(rp.sw)}°F · ${gpm}` : "";
+    $("#tStr").textContent = run ? gpm : "";
+    $("#tPump").textContent = run ? `${f0(rp.sw)}°F · ${gpm}` : "";
+    $("#tSwOut").textContent = run ? (wOn ? `Out ${f0(d.waterOut)}°F · ${gpm}` : "no flow") : "";
     $("#compG").classList.toggle("shake", run);
     $("#compBody").style.stroke = rs.failed ? "var(--crit)" : d.dischT > 225 ? "var(--warn)" : "var(--ink)";
     $("#compState").textContent = rs.failed ? "Failed: broken valves / bearings" : !rp.power ? "Off" : rs.trip ? (rs.trip === "OL" ? "Off on internal overload" : rs.locked ? `Off: ${rs.trip} lockout` : `Off: ${rs.trip}, restart pending`) : rp.hpSwitch === "wireOff" ? "Off: no call (HP switch circuit open)" : !rp.demand ? (bus.controls && !bus.state.enabled ? "Off: stage disabled at the control" : "Off: thermostat satisfied") : !run ? "Off" : flood ? "Running, slugging liquid" : "Running";
