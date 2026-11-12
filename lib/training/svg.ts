@@ -44,7 +44,7 @@ const REF_WIDE = `<svg id="refSvg" viewBox="0 0 760 440" role="img" aria-label="
 <text class="tag" id="tSwIn" x="22" y="374"></text>
 <text class="tag" id="tStr" x="146" y="434"></text>
 <text class="tag" id="tPump" x="206" y="352"></text>
-<text class="tag" id="tSwOut" x="330" y="40"></text>
+<text class="tag" id="tSwOut" x="338" y="26"></text>
 <rect class="box" x="350" y="240" width="60" height="22" rx="4"/>
 <text class="lbl-s" x="368" y="256">RV</text>
 <g id="compG"><rect id="compBody" x="330" y="300" width="100" height="92" rx="30" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/>
