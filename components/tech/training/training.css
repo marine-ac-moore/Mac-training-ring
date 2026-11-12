@@ -129,7 +129,7 @@
 .trig .minilcd.blink { animation: trig-blink 1s steps(2) infinite; }
 @keyframes trig-blink { 50% { opacity: .2; } }
 .trig .btn { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 7px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
-.trig .btn.ghost { background: transparent; color: var(--ink); }
+.trig .btn.ghost { background: transparent; color: var(--aqua); border-color: color-mix(in srgb, var(--aqua) 50%, var(--line)); }
 .trig .btn.warnb { background: var(--brass); border-color: var(--brass); color: var(--onaccent); }
 .trig .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .trig .explain ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
