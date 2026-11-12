@@ -1,9 +1,10 @@
 /** Water-side tab controller for chilled-water air handlers. */
 import { CWAH_DEFAULTS, cwahModel, cwahStep, initialCwahState, type CwahOut, type CwahParams, type CwahSpec, type CwahState } from "./cwah-model";
 import { CWAH_FAULTS, faultsFor, grade, resultHtml, type Fault } from "./faults";
+import { choiceBox } from "./quiz-ui";
 import { CWAH_CASES } from "./cases";
 import { cwahSvg } from "./svg";
-import { StyleCache, bindPresets, buildControls, drawFins, f0, f1, listHtml, readingsRows, resetInto, segBind, setRow, setSeg, shuffle, type ControlGroup, type Preset } from "./rig-ui";
+import { StyleCache, bindPresets, buildControls, drawFins, f0, f1, listHtml, readingsRows, resetInto, segBind, setRow, setSeg, type ControlGroup, type Preset } from "./rig-ui";
 import type { SectionCtx } from "./rig-progress";
 import type { UnitModel } from "./types";
 
@@ -150,33 +151,21 @@ export function createCwahSection(ctx: SectionCtx): CwahSection {
     cs = initialCwahState(cp);
     $("#cwComplaint").textContent = `"${f.c}"`;
     buildControls($("#cwQuizCtrls"), [{ name: "", items: GROUPS[0].items.slice(0, 2) }], cp as unknown as Record<string, unknown>, "cwq-");
-    const answers = [...new Set(pool.map((x) => x.ans))].filter((a) => a !== f.ans);
-    const alt = f.accept ? shuffle(f.accept.filter((a) => answers.includes(a))).slice(0, 1) : [];
-    const others = shuffle(answers.filter((a) => !alt.includes(a))).slice(0, 5 - alt.length);
-    $("#cwChoices").innerHTML = shuffle([f.ans, ...alt, ...others]).map((a) => `<button type="button" class="choice">${a}</button>`).join("");
+    choices.show(f, pool);
     $("#cwResult").hidden = true;
     $("#cwExplainCard").hidden = true;
     syncCtl();
   }
 
-  $("#cwChoices").addEventListener("click", (e) => {
-    const b = (e.target as HTMLElement).closest(".choice") as HTMLButtonElement | null;
-    if (!b || !quiz || quiz.answered) return;
+  const choices = choiceBox<CwahParams>($("#cwChoices"), (f, picks) => {
+    if (!quiz || quiz.answered) return;
     quiz.answered = true;
-    const chosen = b.textContent ?? "";
-    const g = grade(quiz.f, chosen);
-    const ok = g !== "wrong";
-    [...$("#cwChoices").children].forEach((c) => {
-      const cb = c as HTMLButtonElement;
-      cb.disabled = true;
-      if (cb.textContent === quiz!.f.ans) cb.classList.add("right");
-      else if (cb === b) cb.classList.add(g === "direction" ? "right" : "wrong");
-    });
+    const ok = grade(f, picks) !== "wrong";
     const r = $("#cwResult");
     r.hidden = false;
-    r.innerHTML = resultHtml(quiz.f, chosen);
+    r.innerHTML = resultHtml(f, picks);
     $("#cwExplainCard").hidden = false;
-    ctx.log("Water side", quiz.f.ans, ok, 0);
+    ctx.log("Water side", f.ans, ok, 0);
   });
   $("#cwNewQ").addEventListener("click", newQuiz);
   segBind($("#cwSpeed"), (v) => { section.speed = +v; });

@@ -9,7 +9,7 @@ interface SpecPlateProps {
   voltageIndex: number;
 }
 
-const METERING: Record<UnitModel["metering"], string> = { captube: "Capillary tube", txv: "Thermal expansion valve", eev: "Electronic expansion valve" };
+const METERING: Record<UnitModel["metering"], string> = { captube: "Capillary tube", txv: "Thermal expansion valve", eev: "Electronic expansion valve", cpv: "Constant-pressure (automatic expansion) valve" };
 const COMP: Record<UnitModel["compressor"], string> = { rotary: "Rotary", scroll: "Scroll", reciprocating: "Reciprocating", variable: "Variable-speed (inverter)", dc: "DC" };
 
 function Cell({ label, value }: { label: string; value: string }): React.ReactElement {

@@ -71,7 +71,7 @@ class ControlBus {
   state: ControlState = { power: false, mode: "auto", setpoint: 72, fanAuto: true, fanSpeed: 4, enabled: true, locked: false };
   telemetry: Telemetry = { ...EMPTY_TELEMETRY };
   link: Link = { boardId: "dglc", keypadId: "elite", adapterId: null, status: "ok", live: true, phantomVolts: true, compressorSwitch: "onboard-relay", switchLabel: "Compressor relay K1", pumpRelayId: null, pumpRelayFault: "ok" };
-  /** A mystery-fault quiz is running: bench toggles take over from the keypad */
+  /** A mystery-fault quiz is running: the keypad gives power / mode / fan, the call is always on */
   quiz = false;
   /** Who runs the unit: the cabin keypad, or the bench switches (jumpered board) */
   source: "keypad" | "bench" = "keypad";
@@ -110,9 +110,9 @@ class ControlBus {
     this.faultAck = true;
   }
 
-  /** Does the keypad, as wired and as selected, currently run the unit? */
+  /** Does the keypad, as wired and as selected, currently run the unit? (also in a mystery-fault call) */
   get controls(): boolean {
-    return this.link.live && this.source === "keypad" && !this.quiz;
+    return this.link.live && this.source === "keypad";
   }
 
   /** Cooling / heating demand from set point vs cabin, the way a thermostat decides. */

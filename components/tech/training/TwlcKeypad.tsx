@@ -125,6 +125,16 @@ export function TwlcKeypad({ keypad }: TwlcKeypadProps): React.ReactElement {
   /* Board → keypad: re-render on every bus change; count faults, sustained shutdowns and the lock-out as they arrive */
   useEffect(() => bus.subscribe(() => {
     tick((n) => n + 1);
+    // a bench switch (or a new service call) changed power / mode on the bus: follow it on the display
+    const st = bus.state;
+    setMode((m) => {
+      const heat = m === "Heat" || m === "RevCyc/Heaters", on = m !== "Off" && m !== "Aux Heat";
+      if (!st.power) return on ? "Off" : m;
+      if (!on) return st.mode === "heat" ? "Heat" : "Cool";
+      if (st.mode === "heat" && !heat) return "Heat";
+      if (st.mode === "cool" && heat) return "Cool";
+      return m;
+    });
     const t = bus.telemetry, trip = t.trip;
     if (trip === prevTrip.current) return;
     prevTrip.current = trip;

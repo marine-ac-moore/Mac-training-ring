@@ -130,7 +130,7 @@ function selfContained(v: VisualFlags, unit: UnitModel): Drawing {
         <Label x={compact ? 404 : 436} y={compact ? 126 : 134}>{v.eboxRemote ? "e-box (remote)" : "electric box"}</Label>
         <path d={`M${compact ? 436 : 452} 198 V200`} stroke={INK} />
         <path d={`M${compact ? 400 : 396} 104 c0 -14 -10 -14 -10 0 s-10 14 -10 0`} fill="none" stroke={INK} strokeWidth="1.5" />
-        <Label x={compact ? 364 : 356} y={120}>{unit.metering === "captube" ? "cap tube" : unit.metering === "txv" ? "TXV" : "EEV"}</Label>
+        <Label x={compact ? 364 : 356} y={120}>{unit.metering === "captube" ? "cap tube" : unit.metering === "txv" ? "TXV" : unit.metering === "eev" ? "EEV" : "CPV"}</Label>
         {dc && <path d="M110 210 h-30 l-8 10" stroke={HOT} strokeWidth="3" fill="none" />}
         {dc && <Label x={40} y={236}>12 V DC lugs</Label>}
         <Num n={1} x={88} y={110} />

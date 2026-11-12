@@ -4,7 +4,7 @@ export type SystemKind = "sc" | "dx" | "chiller" | "cwah";
 
 export type RefKey = "22" | "410A" | "454B" | "32" | "134a" | "407C";
 
-export type Metering = "captube" | "txv" | "eev";
+export type Metering = "captube" | "txv" | "eev" | "cpv";
 
 export type CompressorType = "rotary" | "scroll" | "reciprocating" | "variable" | "dc";
 

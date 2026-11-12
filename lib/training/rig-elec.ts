@@ -1,10 +1,11 @@
 /** Electrical tab controller: wiring animation, the virtual meter with safety strikes, explanations and quiz. */
 import { ELEC_DEFAULTS, MEASUREMENTS, canReversePolarity, elecStep, initialElecState, measLabel, measure, type ElecParams, type ElecState } from "./elec-model";
 import { ELEC_FAULTS, faultsFor, grade, resultHtml, type Fault } from "./faults";
+import { choiceBox } from "./quiz-ui";
 import { ELEC_CASES } from "./cases";
 import { elecSpec, type ElecSpec } from "./sim-spec";
 import { elecSvg } from "./svg";
-import { StyleCache, bindPresets, buildControls, f0, f1, f2, listHtml, mountSvg, readingsRows, segBind, setRow, setSeg, shuffle, resetInto, type ControlGroup, type Preset, type SvgMount } from "./rig-ui";
+import { StyleCache, bindPresets, buildControls, f0, f1, f2, listHtml, mountSvg, readingsRows, segBind, setRow, setSeg, resetInto, type ControlGroup, type Preset, type SvgMount } from "./rig-ui";
 import type { SectionCtx } from "./rig-progress";
 import type { UnitModel, VoltageSpec } from "./types";
 import { bus } from "./control-bus";
@@ -246,34 +247,22 @@ export function createElecSection(ctx: SectionCtx): ElecSection {
     fillSel();
     $("#elecComplaint").textContent = `"${f.c}"`;
     buildControls($("#elecQuizCtrls"), [{ name: "", items: groups(S, ep)[0].items.slice(1, 3) }], ep as unknown as Record<string, unknown>, "eq-", (id) => { if (id === "breaker" && ep.breaker) es.capDis = false; });
-    const answers = [...new Set(ps.map((x) => x.ans))].filter((a) => a !== f.ans);
-    const alt = f.accept ? shuffle(f.accept.filter((a) => answers.includes(a))).slice(0, 1) : [];
-    const others = shuffle(answers.filter((a) => !alt.includes(a))).slice(0, 5 - alt.length);
-    $("#elecChoices").innerHTML = shuffle([f.ans, ...alt, ...others]).map((a) => `<button type="button" class="choice">${a}</button>`).join("");
+    choices.show(f, ps);
     $("#elecResult").hidden = true;
     $("#elecExplainCard").hidden = true;
     syncCtl();
   }
 
-  $("#elecChoices").addEventListener("click", (e) => {
-    const b = (e.target as HTMLElement).closest(".choice") as HTMLButtonElement | null;
-    if (!b || !quiz || quiz.answered) return;
+  const choices = choiceBox<ElecParams>($("#elecChoices"), (f, picks) => {
+    if (!quiz || quiz.answered) return;
     quiz.answered = true;
-    const chosen = b.textContent ?? "";
-    const g = grade(quiz.f, chosen);
-    const ok = g !== "wrong";
-    [...$("#elecChoices").children].forEach((c) => {
-      const cb = c as HTMLButtonElement;
-      cb.disabled = true;
-      if (cb.textContent === quiz!.f.ans) cb.classList.add("right");
-      else if (cb === b) cb.classList.add(g === "direction" ? "right" : "wrong");
-    });
+    const ok = grade(f, picks) !== "wrong";
     const st = quiz.strikes;
     const r = $("#elecResult");
     r.hidden = false;
-    r.innerHTML = resultHtml(quiz.f, chosen, st);
+    r.innerHTML = resultHtml(f, picks, st);
     $("#elecExplainCard").hidden = false;
-    ctx.log("Electrical", quiz.f.ans, ok, st);
+    ctx.log("Electrical", f.ans, ok, st);
   });
   $("#elecNewQ").addEventListener("click", newQuiz);
   const resetBrk = (): void => { es.brkTrip = false; es.elci = false; es.brkT = 0; };

@@ -68,20 +68,28 @@ export function faultsFor<P>(all: readonly Fault<P>[], kind: SystemKind): Fault<
   return all.filter((f) => f.kinds.includes(kind));
 }
 
-/** Did the trainee get it, or at least point the right way? */
-export function grade<P>(f: Fault<P>, chosen: string): "right" | "direction" | "wrong" {
-  if (chosen === f.ans) return "right";
-  if (f.accept?.includes(chosen)) return "direction";
-  return "wrong";
+export type Grade = "right" | "direction" | "wrong";
+
+/** Answers that count on this call: the one it was, plus the ones the readings alone can't rule out. */
+export const acceptedAnswers = <P,>(f: Fault<P>): string[] => [f.ans, ...(f.accept ?? [])];
+
+/** Did the trainee get it, or at least point the right way? Several picks are allowed when the call has several answers. */
+export function grade<P>(f: Fault<P>, chosen: string | string[]): Grade {
+  const picks = Array.isArray(chosen) ? chosen : [chosen];
+  if (!picks.length) return "wrong";
+  const ok = new Set(acceptedAnswers(f));
+  if (picks.some((c) => !ok.has(c))) return "wrong";
+  return picks.includes(f.ans) ? "right" : "direction";
 }
 
 const escapeHtml = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
 
 /** Result card HTML: verdict, the lesson, and the real case file when there is one. */
-export function resultHtml<P>(f: Fault<P>, chosen: string, strikes = 0): string {
+export function resultHtml<P>(f: Fault<P>, chosen: string | string[], strikes = 0): string {
   const g = grade(f, chosen);
   const head = g === "right" ? "Correct" : g === "direction" ? "Right direction" : "Not quite";
-  const was = g === "direction" ? `On this boat it was: ${escapeHtml(f.ans)}.` : `It was: ${escapeHtml(f.ans)}.`;
+  const alsoOk = f.accept?.length ? ` The gauges alone can't rule out: ${f.accept.map(escapeHtml).join(", ")}.` : "";
+  const was = (g === "direction" ? `On this boat it was: ${escapeHtml(f.ans)}.` : `It was: ${escapeHtml(f.ans)}.`) + alsoOk;
   const casefile = f.found
     ? `<div class="casefile"><p class="cf-h">From our job history${f.jobs ? ` · about ${f.jobs} calls like this since 2019` : ""}</p><ol>${f.found.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>${f.fix ? `<p class="cf-fix"><b>Fix:</b> ${escapeHtml(f.fix)}</p>` : ""}</div>`
     : "";

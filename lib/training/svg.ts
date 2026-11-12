@@ -12,13 +12,13 @@ const REF_WIDE = `<svg id="refSvg" viewBox="0 0 760 440" role="img" aria-label="
 <text class="lbl" x="530" y="168" id="inTitle">Evaporator</text>
 <text class="lbl-s" x="530" y="183" id="inRole">Indoor coil</text>
 <rect x="698" y="50" width="14" height="140" rx="3" fill="var(--panel2)" stroke="var(--muted)"/>
-<rect id="filterFill" x="698" y="50" width="14" height="140" rx="3" fill="var(--muck)" opacity="0"/>
+<rect id="filterFill" data-b="190" data-h="140" x="698" y="190" width="14" height="0" rx="3" fill="var(--muck)" opacity=".9"/>
 <text class="lbl-s" x="694" y="206">%FILTER%</text>
 <text class="lbl" x="614" y="30" id="supplyTxt">Supply 59°F</text>
 <rect x="506" y="40" width="246" height="268" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="6 5"/><text class="lbl-s" x="512" y="326">%INDOOR%</text><rect x="532" y="194" width="146" height="8" rx="2" fill="var(--panel2)" stroke="var(--muted)"/><text class="lbl-s" x="532" y="216">%PAN%</text><path class="airp" d="M748 120 H714 M605 224 V196 M605 50 V20"/><path class="aird" id="airFlow" d="M748 120 H714 M605 224 V196 M605 50 V20"/><text class="lbl-s" x="716" y="142">%RETURN%</text>
 <circle cx="605" cy="260" r="36" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
 <g id="blades" class="spin"><path d="M605 260 L605 230 M605 260 L631 275 M605 260 L579 275" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="605" cy="260" r="6" fill="var(--ink)"/></g>
-<text class="lbl-s" x="648" y="264">%BLOWER%</text>
+<text class="lbl-s" x="648" y="264" id="blowerTxt">%BLOWER%</text>
 <path id="pA" class="pipe" d="M350 251 H260 V160 H230"/>
 <path id="pB1" class="pipe" d="M230 70 H350"/>
 <path id="pB2" class="pipe" d="M410 70 H520"/>
@@ -31,10 +31,16 @@ const REF_WIDE = `<svg id="refSvg" viewBox="0 0 760 440" role="img" aria-label="
 <path class="flow" id="fC" d="M520 160 H495 V251 H410"/>
 <path class="flow" id="fDis" d="M365 300 V262"/>
 <path class="flow" id="fSuc" d="M395 262 V300"/>
-<path d="M350 70 c5 -16 15 -16 20 0 s15 16 20 0 s15 -16 20 0" fill="none" stroke="var(--ink)" stroke-width="2"/>
-<text class="lbl-s" x="352" y="100">%METER%</text>
+<path id="meterDev" d="M350 70 c5 -16 15 -16 20 0 s15 16 20 0 s15 -16 20 0" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text class="lbl-s" x="352" y="100" id="meterTxt">%METER%</text>
 <rect x="278" y="62" width="30" height="16" rx="8" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect id="drierFill" x="278" y="62" width="30" height="16" rx="8" fill="var(--warn)" opacity="0"/>
 <text class="lbl-s" x="276" y="100">Drier</text>
+<text class="tag" id="restrTxt" x="262" y="116"></text>
+<text class="tag" id="tLiq" x="236" y="58"></text>
+<text class="tag" id="tEvap" x="418" y="58"></text>
+<text class="tag" id="tDis" x="246" y="322"></text>
+<text class="tag" id="tSuc" x="438" y="322"></text>
 <rect class="box" x="350" y="240" width="60" height="22" rx="4"/>
 <text class="lbl-s" x="368" y="256">RV</text>
 <g id="compG"><rect id="compBody" x="330" y="300" width="100" height="92" rx="30" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/>
@@ -42,7 +48,8 @@ const REF_WIDE = `<svg id="refSvg" viewBox="0 0 760 440" role="img" aria-label="
 <text class="lbl-s" x="380" y="414" text-anchor="middle" id="compState">Running</text>
 <g id="drops" opacity="0"><circle cx="388" cy="276" r="3.5" fill="var(--liq)"/><circle cx="402" cy="288" r="3" fill="var(--liq)"/><circle cx="392" cy="294" r="2.5" fill="var(--liq)"/><text x="410" y="285" font-size="12" font-weight="700" fill="var(--crit)">Liquid!</text></g>
 <path class="wflow" d="M24 400 H176 M200 376 V300 H70 V190 M210 50 V22 H330"/>
-<path class="wdash" id="wdash" d="M24 400 H176 M200 376 V300 H70 V190 M210 50 V22 H330"/>
+<path class="wdash" id="wdash1" d="M24 400 H176"/><path class="wdash" id="wdash2" d="M200 376 V300 H70 V190"/><path class="wdash" id="wdash3" d="M210 50 V22 H330"/>
+<rect id="thruFill" x="16" y="393" width="12" height="14" rx="2" fill="var(--muck)" opacity="0"/>
 <line x1="14" y1="360" x2="14" y2="436" stroke="var(--muted)" stroke-width="3"/>
 <text class="lbl-s" x="18" y="352">Hull</text>
 <g transform="translate(46 400)"><path d="M-12 -9 L0 0 L-12 9Z M12 -9 L0 0 L12 9Z" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/><g id="seacockH"><line x1="0" y1="0" x2="0" y2="-18" stroke="var(--brass)" stroke-width="4" stroke-linecap="round"/></g></g>
@@ -65,7 +72,7 @@ const REF_TALL = `<svg id="refSvg" viewBox="0 0 400 735" role="img" aria-label="
 <text class="lbl-s" x="8" y="26">%INDOOR%</text>
 <text class="lbl" x="250" y="26" id="supplyTxt">Supply 59°F</text>
 <rect x="22" y="60" width="12" height="120" rx="3" fill="var(--panel2)" stroke="var(--muted)"/>
-<rect id="filterFill" x="22" y="60" width="12" height="120" rx="3" fill="var(--muck)" opacity="0"/>
+<rect id="filterFill" data-b="180" data-h="120" x="22" y="180" width="12" height="0" rx="3" fill="var(--muck)" opacity=".9"/>
 <text class="lbl-s" x="8" y="200">%FILTER%</text>
 <rect class="box" x="40" y="60" width="160" height="120" rx="6"/>
 <g id="fins" data-b="48,194,66,140"></g>
@@ -75,7 +82,7 @@ const REF_TALL = `<svg id="refSvg" viewBox="0 0 400 735" role="img" aria-label="
 <rect x="84" y="184" width="76" height="8" rx="2" fill="var(--panel2)" stroke="var(--muted)"/><text class="lbl-s" x="100" y="206">%PAN%</text>
 <circle cx="300" cy="120" r="38" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
 <g id="blades" class="spin"><path d="M300 120 L300 90 M300 120 L326 135 M300 120 L274 135" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="300" cy="120" r="6" fill="var(--ink)"/></g>
-<text class="lbl" x="300" y="176" text-anchor="middle">%BLOWER%</text>
+<text class="lbl" x="300" y="176" text-anchor="middle" id="blowerTxt">%BLOWER%</text>
 <path class="airp" d="M2 120 H20 M202 120 H260 M300 80 V36"/><path class="aird" id="airFlow" d="M2 120 H20 M202 120 H260 M300 80 V36"/>
 <path id="pA" class="pipe" d="M230 331 H270 V560 H220"/>
 <path id="pB1" class="pipe" d="M220 600 H360 V380"/>
@@ -89,10 +96,16 @@ const REF_TALL = `<svg id="refSvg" viewBox="0 0 400 735" role="img" aria-label="
 <path class="flow" id="fC" d="M70 180 V331 H170"/>
 <path class="flow" id="fDis" d="M185 385 V342"/>
 <path class="flow" id="fSuc" d="M215 342 V385"/>
-<path d="M360 380 c-16 -5 -16 -15 0 -20 s16 -15 0 -20 s-16 -15 0 -20" fill="none" stroke="var(--ink)" stroke-width="2"/>
-<text class="lbl-s" x="290" y="355">%METER%</text>
+<path id="meterDev" d="M360 380 c-16 -5 -16 -15 0 -20 s16 -15 0 -20 s-16 -15 0 -20" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text class="lbl-s" x="290" y="355" id="meterTxt">%METER%</text>
 <rect x="352" y="440" width="16" height="32" rx="8" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect id="drierFill" x="352" y="440" width="16" height="32" rx="8" fill="var(--warn)" opacity="0"/>
 <text class="lbl-s" x="304" y="460">Drier</text>
+<text class="tag" id="restrTxt" x="280" y="478"></text>
+<text class="tag" id="tLiq" x="236" y="592"></text>
+<text class="tag" id="tEvap" x="200" y="232"></text>
+<text class="tag" id="tDis" x="52" y="378"></text>
+<text class="tag" id="tSuc" x="282" y="402"></text>
 <rect class="box" x="170" y="320" width="60" height="22" rx="4"/>
 <text class="lbl-s" x="192" y="336">RV</text>
 <g id="compG"><rect id="compBody" x="150" y="385" width="100" height="85" rx="30" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/>
@@ -104,7 +117,8 @@ const REF_TALL = `<svg id="refSvg" viewBox="0 0 400 735" role="img" aria-label="
 <text class="lbl" x="52" y="606" id="swTitle">Condenser</text>
 <text class="lbl-s" x="52" y="621" id="swRole">Seawater coil</text>
 <path class="wflow" d="M28 690 H178 M200 668 V630 M60 530 V505 H20"/>
-<path class="wdash" id="wdash" d="M28 690 H178 M200 668 V630 M60 530 V505 H20"/>
+<path class="wdash" id="wdash1" d="M28 690 H178"/><path class="wdash" id="wdash2" d="M200 668 V630"/><path class="wdash" id="wdash3" d="M60 530 V505 H20"/>
+<rect id="thruFill" x="14" y="683" width="12" height="14" rx="2" fill="var(--muck)" opacity="0"/>
 <text class="lbl-s" x="20" y="498">Overboard</text>
 <text class="lbl-s" x="80" y="520" id="overTxt"></text>
 <line x1="12" y1="650" x2="12" y2="730" stroke="var(--muted)" stroke-width="3"/>
@@ -269,10 +283,12 @@ const CWAH_SVG = `<svg id="cwSvg" viewBox="0 0 760 360" role="img" aria-label="C
 <text class="lbl-s" x="600" y="276" id="cwGpmTxt">4.0 GPM</text>
 </svg>`;
 
+export const meterLabel = (m: Metering): string => (m === "captube" ? "Cap tube" : m === "txv" ? "TXV" : m === "eev" ? "EEV" : "CPV (constant-pressure valve)");
+
 interface Words { INDOOR: string; FILTER: string; PAN: string; RETURN: string; BLOWER: string; METER: string }
 
 function words(kind: SystemKind, metering: Metering): Words {
-  const meter = metering === "captube" ? "Cap tube" : metering === "txv" ? "TXV" : "EEV";
+  const meter = meterLabel(metering);
   if (kind === "chiller") {
     return { INDOOR: "CHILLED-WATER SIDE · brazed-plate evaporator", FILTER: "Valves", PAN: "Flow switch", RETURN: "Loop return", BLOWER: "Circ pump", METER: meter };
   }

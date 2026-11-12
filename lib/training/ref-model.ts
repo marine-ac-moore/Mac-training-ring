@@ -3,7 +3,7 @@
  * not a rating program: the shape of the response is what matters.
  */
 import { REFRIGERANTS, makeSatP, makeSatT } from "./refrigerants";
-import type { RefKey } from "./types";
+import type { Metering, RefKey } from "./types";
 import type { RefSpec } from "./sim-spec";
 
 export interface RefParams {
@@ -40,12 +40,14 @@ export interface RefParams {
   demand: boolean;
   /** Fan speed asked for by the keypad, % (bench = 100) */
   fan: number;
+  /** Metering device on the bench (starts as the unit's, can be swapped in practice mode) */
+  metering: Metering;
 }
 
 export const REF_DEFAULTS: RefParams = {
   refrig: "410A", hold: true, power: true, mode: "cool", cabin: 78, blower: 100, filter: 0,
   seacock: true, airlock: false, strainer: 0, foul: 0, sw: 82, charge: 100, restr: 0, ncg: 0, rvStuck: false,
-  impeller: 0, thruhull: 0, lpSwitch: "ok", hpSwitch: "ok", flowSwitchBad: false, demand: true, fan: 100,
+  impeller: 0, thruhull: 0, lpSwitch: "ok", hpSwitch: "ok", flowSwitchBad: false, demand: true, fan: 100, metering: "captube",
 };
 
 export const CHILLER_DEFAULTS: RefParams = { ...REF_DEFAULTS, cabin: 54 };
@@ -94,6 +96,15 @@ export interface RefState {
   hpT: number;
   lpT: number;
   olT: number;
+  /** Consecutive safety faults counted by the board (reset after 10 min of clean running) */
+  faults: number;
+  /** Board lock-out: it stopped restarting after `lockoutAfter` consecutive faults */
+  locked: boolean;
+  lockoutAfter: number;
+  /** Anti-short-cycle timer before the board restarts after a switch closes again (sim s) */
+  restartT: number;
+  /** Clean running time since the last fault (sim s) */
+  okT: number;
   failed: boolean;
   d: RefDyn;
   m: RefModelOut | null;
@@ -105,9 +116,19 @@ export interface RefEngine {
   refKey: RefKey;
   satP: (t: number) => number;
   satT: (p: number) => number;
+  /** HP switch opens / closes again (psig) */
   HP_CUT: number;
+  HP_IN: number;
+  /** LP switch opens / closes again (psig); the board waits LP_DELAY s before it calls LPF */
   LP_CUT: number;
+  LP_IN: number;
+  LP_DELAY: number;
 }
+
+/** Anti-short-cycle delay before a board restarts the compressor after a fault clears (s) */
+export const RESTART_DELAY = 120;
+/** Clean running that clears the board's consecutive-fault counter (s) */
+const FAULT_FORGET = 600;
 
 const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
 
@@ -120,8 +141,11 @@ export function makeRefEngine(spec: RefSpec, refKey: RefKey): RefEngine {
     refKey,
     satP,
     satT,
-    HP_CUT: Math.round(satP(127) / 5) * 5,
-    LP_CUT: Math.round(satP(6) / 5) * 5,
+    HP_CUT: ref.sw.hpOpen,
+    HP_IN: ref.sw.hpClose,
+    LP_CUT: ref.sw.lpOpen,
+    LP_IN: ref.sw.lpClose,
+    LP_DELAY: 60,
   };
 }
 
@@ -129,17 +153,23 @@ export function initialRefState(p: RefParams, e: RefEngine, keep?: RefState): Re
   const amb = (p.cabin + p.sw) / 2;
   const eq = e.satP(amb);
   return {
-    t: 0, ice: 0, health: keep ? keep.health : 100, trip: null, hpT: 0, lpT: 0, olT: 0, failed: false,
+    t: 0, ice: 0, health: keep ? keep.health : 100, trip: null, hpT: 0, lpT: 0, olT: 0, faults: 0, locked: false, lockoutAfter: keep?.lockoutAfter ?? 4, restartT: 0, okT: 0, failed: false,
     d: { suctP: eq, headP: eq, slT: amb, llT: amb, amps: 0, dischT: amb, supply: p.cabin, waterOut: p.sw },
     m: null, running: false,
   };
 }
 
-function superheat(spec: RefSpec, eff: "cool" | "heat", under: number, over: number, r: number, airEff: number, waterEff: number, cabin: number): number {
-  if (spec.metering === "captube") {
+function superheat(metering: Metering, eff: "cool" | "heat", under: number, over: number, r: number, airEff: number, waterEff: number, cabin: number): number {
+  if (metering === "captube") {
     return eff === "cool"
       ? 11 + under * 70 + r * 38 - over * 60 - (1 - airEff) * 22 + Math.max(0, cabin - 78) * 0.5
       : 10 + under * 70 + r * 38 - over * 60 - (1 - waterEff) * 14;
+  }
+  if (metering === "cpv") {
+    // Constant-pressure (automatic expansion) valve: holds suction pressure, so superheat follows the load
+    // instead of the charge: light load floods, heavy load starves.
+    const load = eff === "cool" ? airEff : waterEff;
+    return 12 - (1 - load) * 26 + under * 70 + r * 38 - over * 25 + Math.max(0, cabin - 78) * 1.0;
   }
   // TXV / EEV: valve holds ~12 °F until it is starved, blocked or the coil loses its load
   const loadLoss = eff === "cool" ? Math.max(0, 0.3 - airEff) : Math.max(0, 0.3 - waterEff);
@@ -159,6 +189,8 @@ export function refModel(p: RefParams, ice: number, e: RefEngine): RefModelOut {
   let SST: number, SDT: number;
   if (eff === "cool") {
     SST = p.cabin - approach - (1 - airEff) * (chiller ? 30 : 38) - under * 40 + over * 12 - r * 38 + (p.sw - 82) * 0.08;
+    // A CPV holds the evaporator pressure at its setting as long as it has liquid to feed
+    if (p.metering === "cpv") SST = (chiller ? 36 : 45) - under * 40 - r * 38 + over * 2;
     SDT = p.sw + 17 / Math.max(waterEff, 0.05) + over * 55 - under * 10 - r * 6 + (airEff - 1) * 4;
   } else {
     SDT = p.cabin + (chiller ? 22 : 30) / Math.pow(Math.max(airEff, 0.06), 0.85) + over * 50 - under * 10 - r * 6;
@@ -166,7 +198,7 @@ export function refModel(p: RefParams, ice: number, e: RefEngine): RefModelOut {
   }
   SDT = Math.min(SDT, 160);
   SST = clamp(SST, -35, SDT - 15);
-  const SHraw = superheat(spec, eff, under, over, r, airEff, waterEff, p.cabin);
+  const SHraw = superheat(p.metering, eff, under, over, r, airEff, waterEff, p.cabin);
   const SC = clamp(10 + over * 45 - under * 40 + r * 20, 0, 40);
   const SH = Math.max(0, SHraw);
   const flood = clamp((3 - SHraw) / 14, 0, 1);
@@ -189,6 +221,24 @@ function trip(rs: RefState, c: RefTrip): void {
   if (rs.trip) return;
   rs.trip = c;
   rs.tripInfo = { c, head: rs.d.headP, suct: rs.d.suctP, t: rs.t };
+  rs.okT = 0;
+  if (c !== "OL") {
+    rs.faults += 1;
+    rs.restartT = RESTART_DELAY;
+    if (rs.faults >= rs.lockoutAfter) rs.locked = true;
+  }
+}
+
+/** The switch that opened has closed again (pressure / flow / temperature back inside the reset point). */
+function switchClosed(rs: RefState, p: RefParams, m: RefModelOut, e: RefEngine): boolean {
+  const d = rs.d;
+  switch (rs.trip) {
+    case "HPF": return p.hpSwitch !== "bad" && d.headP < e.HP_IN;
+    case "LPF": return p.lpSwitch !== "bad" && d.suctP > e.LP_IN;
+    case "FLOW": return !p.flowSwitchBad && m.air >= 0.3;
+    case "FRZ": return d.supply > 40;
+    default: return false;
+  }
 }
 
 function applySafeties(rs: RefState, p: RefParams, m: RefModelOut, e: RefEngine, dt: number): void {
@@ -208,7 +258,7 @@ function applySafeties(rs: RefState, p: RefParams, m: RefModelOut, e: RefEngine,
   } else rs.hpT = 0;
   if (d.suctP < e.LP_CUT) {
     rs.lpT += dt;
-    if (rs.lpT > 45) trip(rs, "LPF");
+    if (rs.lpT > e.LP_DELAY) trip(rs, "LPF");
   } else rs.lpT = Math.max(0, rs.lpT - dt);
   if (d.dischT > 265) trip(rs, "OL");
   if (chiller) {
@@ -221,6 +271,14 @@ function applySafeties(rs: RefState, p: RefParams, m: RefModelOut, e: RefEngine,
 export function refStep(rs: RefState, p: RefParams, e: RefEngine, dt: number): void {
   const m = refModel(p, rs.ice, e);
   rs.m = m;
+  // Board behaviour after a safety fault: the switch resets itself, the board waits out the
+  // anti-short-cycle delay and tries again, until it has counted too many faults in a row.
+  if (rs.trip && rs.trip !== "OL" && !rs.locked && !p.hold) {
+    if (switchClosed(rs, p, m, e)) {
+      rs.restartT = Math.max(0, rs.restartT - dt);
+      if (rs.restartT <= 0) { rs.trip = null; rs.tripInfo = undefined; rs.hpT = 0; rs.lpT = 0; }
+    } else rs.restartT = RESTART_DELAY;
+  }
   const running = isCalling(p) && !rs.trip && !rs.failed;
   rs.running = running;
   const d = rs.d, amb = (p.cabin + p.sw) / 2, eq = e.satP(amb);
@@ -238,6 +296,8 @@ export function refStep(rs: RefState, p: RefParams, e: RefEngine, dt: number): v
   d.waterOut += (tgt.waterOut - d.waterOut) * k(15);
   if (running) {
     rs.t += dt;
+    rs.okT += dt;
+    if (rs.okT > FAULT_FORGET) rs.faults = 0;
     applySafeties(rs, p, m, e, dt);
     const dmg = 0.12 * Math.pow(m.flood, 1.5) + (d.dischT > 235 ? (d.dischT - 235) * 0.01 : 0);
     rs.health = Math.max(0, rs.health - dmg * dt);
@@ -257,6 +317,10 @@ export function refStep(rs: RefState, p: RefParams, e: RefEngine, dt: number): v
 
 export function resetTrip(rs: RefState): void {
   rs.trip = null;
+  rs.tripInfo = undefined;
+  rs.locked = false;
+  rs.faults = 0;
+  rs.restartT = 0;
   rs.hpT = 0;
   rs.lpT = 0;
   rs.olT = 0;

@@ -4,7 +4,7 @@
   --panel: var(--surface);
   --panel2: var(--surface-sunk);
   --ink: var(--ink);
-  --muted: var(--text-muted);
+  --muted: color-mix(in srgb, var(--aqua) 45%, var(--text-muted));
   --line: var(--line-strong);
   --hot: var(--coral);
   --low: var(--ocean-bright);
@@ -39,14 +39,14 @@
 .trig button:focus-visible, .trig input:focus-visible, .trig select:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .trig .tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 14px; }
 .trig .tabs button { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; padding: 7px 12px; border-radius: 999px; color: var(--muted); border: 1px solid var(--line); background: transparent; }
-.trig .tabs button[aria-current="page"] { background: var(--brass); color: var(--onaccent); border-color: var(--brass); }
+.trig .tabs button[aria-current="page"] { background: color-mix(in srgb, var(--aqua) 24%, var(--panel)); color: var(--aqua); border-color: var(--aqua); font-weight: 700; }
 .trig .viewhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; }
 .trig .viewhead h2 { font-size: 24px; font-weight: 700; }
 .trig .sub { margin: 2px 0 0; color: var(--muted); max-width: 68ch; font-size: 14px; }
 .trig .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
 .trig .seg button { border: 0; background: transparent; padding: 7px 12px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
 .trig .seg button + button { border-left: 1px solid var(--line); }
-.trig .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.trig .seg button[aria-pressed="true"] { background: color-mix(in srgb, var(--aqua) 24%, var(--panel)); color: var(--aqua); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--aqua); }
 .trig .grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-areas: "schem read" "ctrl explain"; align-items: start; }
 .trig .a-schem { grid-area: schem; } .trig .a-read { grid-area: read; } .trig .a-ctrl { grid-area: ctrl; } .trig .a-explain { grid-area: explain; }
 @media (max-width: 920px) { .trig .grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "schem" "read" "ctrl" "explain"; } }
@@ -124,7 +124,7 @@
 .trig .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
 .trig .chip { border: 1px solid var(--line); background: var(--panel2); border-radius: 999px; padding: 5px 11px; font-size: 13px; }
 .trig .chip:hover { border-color: var(--brass); }
-.trig .chip[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: var(--onaccent); font-weight: 600; }
+.trig .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--aqua) 24%, var(--panel)); border-color: var(--aqua); color: var(--aqua); font-weight: 700; }
 .trig .minilcd { font-family: var(--f-mono); background: var(--lcd); color: var(--lcd-ink); border: 2px solid var(--ink); border-radius: 5px; padding: 2px 10px; font-weight: 600; min-width: 58px; text-align: center; font-variant-numeric: tabular-nums; }
 .trig .minilcd.blink { animation: trig-blink 1s steps(2) infinite; }
 @keyframes trig-blink { 50% { opacity: .2; } }
@@ -143,6 +143,10 @@
 .trig .choice:hover:not([disabled]) { border-color: var(--brass); }
 .trig .choice.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--panel)); }
 .trig .choice.wrong { border-color: var(--crit); background: color-mix(in srgb, var(--crit) 12%, var(--panel)); }
+.trig .choice[aria-pressed="true"]:not(.right):not(.wrong) { border-color: var(--aqua); background: color-mix(in srgb, var(--aqua) 16%, var(--panel)); color: var(--aqua); }
+.trig .qhint { width: 100%; margin: 4px 0 2px; font-size: 13px; color: var(--aqua); }
+.trig .qcheck { align-self: flex-start; }
+.trig .tag { font-size: 11px; font-weight: 700; fill: var(--aqua); font-family: var(--f-mono); }
 .trig .result { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--panel2); font-size: 14px; }
 .trig .result b { font-size: 16px; letter-spacing: .02em; }
 .trig .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }

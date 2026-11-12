@@ -1,11 +1,12 @@
 /** Refrigeration tab controller: controls, gauges, schematic animation, explanations and the mystery-fault quiz. */
 import { REFRIGERANTS } from "./refrigerants";
-import { CHILLER_DEFAULTS, REF_DEFAULTS, initialRefState, makeRefEngine, refModel, refStep, resetTrip, type RefEngine, type RefModelOut, type RefParams, type RefState } from "./ref-model";
+import { CHILLER_DEFAULTS, REF_DEFAULTS, RESTART_DELAY, initialRefState, makeRefEngine, refModel, refStep, resetTrip, type RefEngine, type RefModelOut, type RefParams, type RefState } from "./ref-model";
 import { REF_FAULTS, faultsFor, grade, resultHtml, type Fault } from "./faults";
 import { REF_CASES } from "./cases";
 import { refSpec } from "./sim-spec";
-import { refSvg } from "./svg";
-import { StyleCache, bindPresets, buildControls, clamp, drawFins, f0, f1, listHtml, makeGauge, mountSvg, readingsRows, resetInto, segBind, setRow, setSeg, shuffle, type ControlGroup, type Preset, type SvgMount } from "./rig-ui";
+import { meterLabel, refSvg } from "./svg";
+import { choiceBox } from "./quiz-ui";
+import { StyleCache, bindPresets, buildControls, clamp, drawFins, f0, f1, listHtml, makeGauge, mountSvg, readingsRows, resetInto, segBind, setRow, setSeg, type ControlGroup, type Preset, type SvgMount } from "./rig-ui";
 import type { SectionCtx } from "./rig-progress";
 import type { RefKey, SystemKind, UnitModel, VoltageSpec } from "./types";
 import type { ControlDef } from "./rig-ui";
@@ -44,7 +45,7 @@ function refrigerantOptions(unit: UnitModel): [string, string][] {
 
 function groups(unit: UnitModel, w: Words): ControlGroup[] {
   const op: ControlGroup = { name: "Operation", items: [
-    { id: "power", type: "toggle", label: "Unit power", disabled: () => bus.controls },
+    { id: "power", type: "toggle", label: "Unit power" },
     { id: "mode", type: "seg", label: "Mode", opts: [["cool", "Cool"], ["heat", "Heat"]] },
     { id: "refrig", type: "seg", label: "Refrigerant", opts: refrigerantOptions(unit) },
     { id: "cabin", type: "range", label: w.returnLbl, min: w.min, max: w.max, step: 1, unit: "°F" },
@@ -69,6 +70,7 @@ function groups(unit: UnitModel, w: Words): ControlGroup[] {
       { id: "charge", type: "range", label: "Charge (of nameplate)", min: 50, max: 150, step: 5, unit: "%" },
       { id: "restr", type: "range", label: "Restriction (drier / metering)", min: 0, max: 90, step: 5, unit: "%" },
       { id: "ncg", type: "range", label: "Air in system", min: 0, max: 100, step: 5, unit: "%" },
+      { id: "metering", type: "seg", label: "Metering device", opts: [["captube", "Cap tube"], ["txv", "TXV"], ["eev", "EEV"], ["cpv", "CPV"]] },
       { id: "rvStuck", type: "toggle", label: "Reversing valve stuck in cool" } ] }];
 }
 
@@ -78,7 +80,8 @@ function presets(kind: SystemKind): Preset[] {
   return [...common, ["Blower off", { blower: 0 }], ["Dirty filter", { filter: 70 }], ["Heat + dirty filter", { mode: "heat", filter: 70, sw: 68, cabin: 64 }], ["Heat + cold water", { mode: "heat", sw: 48, cabin: 62 }], ["Stuck reversing valve", { mode: "heat", rvStuck: true, sw: 68, cabin: 64 }]];
 }
 
-const ROWS: [string, string][] = [["sh", "Superheat"], ["sc", "Subcooling"], ["dt", "Discharge line"], ["amps", "Compressor amps"], ["air", "Supply air"], ["water", "Seawater"], ["ice", "Indoor coil ice"]];
+const ROWS: [string, string][] = [["sst", "Evaporator sat. temp (LOW gauge)"], ["slt", "Suction line temp"], ["sh", "Superheat = SLT − SST"], ["sct", "Condensing sat. temp (HIGH gauge)"], ["llt", "Liquid line temp"], ["sc", "Subcooling = SCT − LLT"], ["dt", "Discharge line temp"], ["amps", "Compressor amps"], ["air", "Supply air"], ["water", "Seawater"], ["ice", "Indoor coil ice"]];
+const ROW_AIR = 8, ROW_ICE = 10;
 
 export function createRefSection(ctx: SectionCtx): RefSection {
   const { $ } = ctx;
@@ -121,31 +124,41 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     unit = u; currentV = v; kind = u.kind;
     w = words(kind);
     defaults = kind === "chiller" ? CHILLER_DEFAULTS : REF_DEFAULTS;
-    resetInto(rp, defaults, { refrig: u.refrigerant });
+    resetInto(rp, defaults, { refrig: u.refrigerant, metering: u.metering });
     rebuildEngine();
     rs = initialRefState(rp, eng);
     $("#refSub").textContent = w.sub;
     $("#refAirLegend").textContent = w.airLegend;
-    (ROWS[4] = ["air", w.supplyLbl]); (ROWS[6] = ["ice", w.iceLbl]);
+    (ROWS[ROW_AIR] = ["air", w.supplyLbl]); (ROWS[ROW_ICE] = ["ice", w.iceLbl]);
     readingsRows($("#rReadings"), ROWS, "rr-");
     const tpl = refSvg(kind, u.metering);
     svgMount?.dispose();
     svgMount = mountSvg($("#refHost"), tpl.wide, tpl.tall, mounted);
-    syncCtl = buildControls($("#refControls"), groups(u, w), rp as unknown as Record<string, unknown>, "r-", () => updChips());
-    updChips = bindPresets($("#refPresets"), presets(kind), rp as unknown as Record<string, unknown>, defaults as unknown as Record<string, unknown>, ["power", "hold", "refrig", "demand", "fan"], () => { resetTrip(rs); if (bus.controls) bus.setState({ mode: rp.mode }); syncCtl(); });
+    syncCtl = buildControls($("#refControls"), groups(u, w), rp as unknown as Record<string, unknown>, "r-", onBench);
+    updChips = bindPresets($("#refPresets"), presets(kind), rp as unknown as Record<string, unknown>, defaults as unknown as Record<string, unknown>, ["power", "hold", "refrig", "demand", "fan", "metering"], () => { resetTrip(rs); if (bus.controls) bus.setState({ mode: rp.mode }); syncCtl(); });
     if (quizMode) newQuiz();
+  }
+
+  /** A bench switch was flipped: when the keypad runs the unit, the switch acts like pressing the keypad. */
+  function onBench(id: string): void {
+    if (bus.controls) {
+      if (id === "power") bus.setState({ power: rp.power });
+      if (id === "mode") bus.setState({ mode: rp.mode });
+    }
+    updChips();
   }
 
   function applyKeypad(): void {
     if (!bus.controls) {
       rp.demand = true;
       rp.fan = 100;
-      if (bus.source === "keypad" && !bus.quiz && !bus.link.live) rp.power = false;
+      if (bus.source === "keypad" && !bus.link.live) rp.power = false;
       return;
     }
     const d = bus.demand(rp.cabin);
     rp.power = bus.state.power;
-    rp.demand = d.call;
+    // On a service call the set point is not the puzzle: the unit calls whenever it is on
+    rp.demand = bus.quiz ? bus.state.power && bus.state.mode !== "fan" && bus.state.enabled && !bus.state.locked : d.call;
     if (bus.state.power && bus.state.mode !== "fan") rp.mode = d.mode;
     rp.fan = bus.fanPercent();
   }
@@ -159,6 +172,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
 
   function step(dt: number): void {
     if (rp.refrig !== eng.refKey) rebuildEngine();
+    rs.lockoutAfter = bus.link.boardId === "twlc" ? 3 : 4;
     if (bus.faultAck) {
       // Keypad cleared the fault (TWLC Enter): the board restarts after its reset time; the cause is still there.
       bus.faultAck = false;
@@ -172,10 +186,12 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     const d = rs.d;
     if (rs.failed) return ["Compressor failed", "crit"];
     if (!rp.power) return ["Off", "off"];
-    if (rs.trip === "HPF") return ["Lockout · HPF", "crit"];
-    if (rs.trip === "LPF") return ["Lockout · LPF", "crit"];
-    if (rs.trip === "FLOW") return ["Lockout · FLOW", "crit"];
-    if (rs.trip === "FRZ") return ["Lockout · FREEZE", "crit"];
+    if (rs.trip && rs.trip !== "OL") {
+      const name = rs.trip === "FRZ" ? "FREEZE" : rs.trip;
+      if (rs.locked) return [`Lockout · ${name} · ${rs.faults} faults in a row`, "crit"];
+      const closed = rs.restartT < RESTART_DELAY;
+      return [`${name} fault ${rs.faults} of ${rs.lockoutAfter} · ${closed ? `switch closed, restart in ${f0(rs.restartT)} s` : "waiting for the switch to close"}`, "crit"];
+    }
     if (rs.trip === "OL") return ["Thermal overload", "warn"];
     if (rp.hpSwitch === "wireOff") return ["Calling · compressor off", "crit"];
     if (bus.controls && bus.state.locked) return ["Locked out at the control · call for service", "crit"];
@@ -186,8 +202,13 @@ export function createRefSection(ctx: SectionCtx): RefSection {
 
   function renderReadings(m: RefModelOut, run: boolean, SH: number, SC: number): void {
     const d = rs.d, RLA = eng.spec.RLA;
-    setRow($, "rr-sh", run ? `${f0(SH)} °F` : "—", `Suction line ${f0(d.slT)} °F`, !run ? "" : SH < 4 ? "crit" : SH > 25 ? "warn" : SH < 7 ? "warn" : "good");
-    setRow($, "rr-sc", run ? `${f0(SC)} °F` : "—", `Liquid line ${f0(d.llT)} °F`, !run ? "" : SC < 3 || SC > 22 ? "warn" : "good");
+    const SST = eng.satT(d.suctP), SCT = eng.satT(d.headP), glide = rp.refrig === "407C";
+    setRow($, "rr-sst", `${f0(SST)} °F`, `${f0(d.suctP)} psig on the PT chart${glide ? " (dew point)" : ""}`, run ? (SST < 32 ? "warn" : "good") : "");
+    setRow($, "rr-slt", `${f0(d.slT)} °F`, "Clamp probe on the suction line at the compressor", run ? "good" : "");
+    setRow($, "rr-sh", run ? `${f0(SH)} °F` : "—", `${f0(d.slT)} − ${f0(SST)}`, !run ? "" : SH < 4 ? "crit" : SH > 25 ? "warn" : SH < 7 ? "warn" : "good");
+    setRow($, "rr-sct", `${f0(SCT)} °F`, `${f0(d.headP)} psig on the PT chart${glide ? " (bubble point)" : ""}`, run ? (SCT > 130 ? "warn" : "good") : "");
+    setRow($, "rr-llt", `${f0(d.llT)} °F`, "Clamp probe on the liquid line leaving the condenser", run ? "good" : "");
+    setRow($, "rr-sc", run ? `${f0(SC)} °F` : "—", `${f0(SCT)} − ${f0(d.llT)}`, !run ? "" : SC < 3 || SC > 22 ? "warn" : "good");
     setRow($, "rr-dt", `${f0(d.dischT)} °F`, "Oil starts to break down above ~225 °F", d.dischT > 250 ? "crit" : d.dischT > 225 ? "warn" : run ? "good" : "");
     setRow($, "rr-amps", `${f1(d.amps)} A`, `RLA ${f1(RLA)} A${eng.spec.variable ? " at full speed" : ""}`, !run ? "" : d.amps > RLA * 1.25 ? "crit" : d.amps > RLA * 1.08 ? "warn" : d.amps < RLA * 0.75 ? "warn" : "good");
     const dT = d.supply - rp.cabin, noAir = m.airEff < 0.03 && rp.power;
@@ -210,7 +231,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     if (rs.trip && rs.tripInfo && rs.trip !== "OL") {
       const ti = rs.tripInfo, tt = Math.floor(ti.t);
       const psi = ti.c === "HPF" ? ti.head : ti.suct;
-      txt += ti.c === "FLOW" || ti.c === "FRZ" ? ` · after ${Math.floor(tt / 60)}:${String(tt % 60).padStart(2, "0")}` : ` · tripped at ${f0(psi)} psig after ${Math.floor(tt / 60)}:${String(tt % 60).padStart(2, "0")}`;
+      txt += ti.c === "FLOW" || ti.c === "FRZ" ? ` · at ${Math.floor(tt / 60)}:${String(tt % 60).padStart(2, "0")} run time` : ` · opened at ${f0(psi)} psig, ${Math.floor(tt / 60)}:${String(tt % 60).padStart(2, "0")} run time`;
     }
     const st = $("#rStatus");
     st.textContent = txt;
@@ -239,7 +260,10 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     pipes[heat ? "C" : "A"].classList.remove("frost");
     $("#drops").setAttribute("opacity", flood ? String(clamp(m.flood * 1.5, 0.4, 1)) : "0");
     $("#evapIce").setAttribute("opacity", String(rs.ice * 0.85));
-    $("#filterFill").setAttribute("opacity", String(rp.filter / 100));
+    const ffe = $("#filterFill"), fh = (rp.filter / 100) * +(ffe.dataset.h ?? 0);
+    ffe.setAttribute("y", String(+(ffe.dataset.b ?? 0) - fh));
+    ffe.setAttribute("height", String(fh));
+    $("#thruFill").setAttribute("opacity", String(rp.thruhull / 100));
     const sfe = $("#strainerFill"), sh = (rp.strainer / 100) * +(sfe.dataset.h ?? 0);
     sfe.setAttribute("y", String(+(sfe.dataset.b ?? 0) - sh));
     sfe.setAttribute("height", String(sh));
@@ -255,22 +279,42 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     sc.set(af, "animationPlayState", aOn ? "running" : "paused");
     const noAir = m.airEff < 0.03 && rp.power;
     $("#supplyTxt").textContent = noAir ? `${w.supplyLbl}: none` : `${w.supplyLbl} ${f0(d.supply)}°F`;
-    const bl = $("#blades"), bOn = rp.power && rp.blower > 0 && rp.fan > 0;
+    const bl = $("#blades"), speed = (rp.blower / 100) * (rp.fan / 100), bOn = rp.power && speed > 0;
     sc.set(bl, "animationPlayState", bOn ? "running" : "paused");
-    sc.set(bl, "animationDuration", `${(0.5 / Math.max((rp.blower / 100) * (rp.fan / 100), 0.05)).toFixed(2)}s`);
-    const pi = $("#pumpImp");
+    sc.set(bl, "animationDuration", `${(0.5 / Math.max(speed, 0.05)).toFixed(2)}s`);
+    $("#blowerTxt").textContent = !rp.power || speed <= 0 ? `${w.flowLbl === "Blower speed" ? "Blower" : w.flowLbl.replace(/ speed| flow/i, "")} off` : `${kind === "chiller" ? "Circ pump" : "Blower"} ${f0(speed * 100)}%${rp.fan < 100 ? ` (fan ${f0(rp.fan)}%)` : speed >= 0.99 ? " full" : ""}`;
+    // seawater: the whole circuit moves the same GPM, but the restriction is where it chokes:
+    // water before a clogged strainer still arrives at full speed, a choked thru-hull slows everything.
+    const pi = $("#pumpImp"), wUp = (rp.seacock ? 1 : 0) * (rp.airlock ? 0 : 1) * (1 - rp.thruhull / 100);
     sc.set(pi, "animationPlayState", run ? "running" : "paused");
-    sc.set(pi, "animationDuration", rp.airlock ? ".25s" : rp.impeller > 40 ? "1.4s" : ".6s");
+    sc.set(pi, "animationDuration", rp.airlock ? ".25s" : ".6s");
+    sc.set(pi, "strokeDasharray", rp.impeller > 40 ? "3 3" : "none");
+    sc.set(pi, "opacity", rp.impeller > 40 ? ".55" : "1");
     $("#bubbles").setAttribute("opacity", rp.airlock && run ? "1" : "0");
-    const wd = $("#wdash"), wOn = run && m.water > 0.02;
-    sc.set(wd, "animationPlayState", wOn ? "running" : "paused");
-    sc.set(wd, "opacity", wOn ? ".8" : "0");
-    sc.set(wd, "animationDuration", `${(1 / Math.max(m.water, 0.1)).toFixed(2)}s`);
-    $("#pumpTxt").textContent = run ? `${f1(m.gpm)} GPM` : "Off";
+    const wOn = run && m.water > 0.02;
+    ([["wdash1", wUp], ["wdash2", m.water], ["wdash3", m.water]] as [string, number][]).forEach(([id, frac]) => {
+      const wd = $(`#${id}`), on = run && frac > 0.02 && m.water > 0.02;
+      sc.set(wd, "animationPlayState", on ? "running" : "paused");
+      sc.set(wd, "opacity", on ? ".8" : "0");
+      sc.set(wd, "animationDuration", `${(1 / Math.max(frac, 0.1)).toFixed(2)}s`);
+    });
+    $("#pumpTxt").textContent = !run ? "Off" : `${f1(m.gpm)} of ${f1(eng.spec.pumpGpm)} GPM${rp.impeller > 20 ? ` · impeller ${f0(rp.impeller)}% worn` : ""}`;
     $("#overTxt").textContent = run ? (wOn ? (m.water < 0.5 ? "weak stream" : "good stream") : "NO STREAM") : "";
+    // metering device and restriction
+    $("#meterTxt").textContent = meterLabel(rp.metering);
+    const r = rp.restr / 100, md = $("#meterDev");
+    sc.set(md, "stroke", r > 0.2 ? "var(--warn)" : "var(--ink)");
+    sc.set(md, "strokeDasharray", r > 0.5 ? "4 3" : "none");
+    $("#drierFill").setAttribute("opacity", String(r * 0.9));
+    $("#restrTxt").textContent = run && r > 0.1 ? `ΔT across drier ${f0(r * 40)} °F` : "";
+    // line temperatures where you would clamp a probe
+    $("#tDis").textContent = run ? `Discharge ${f0(d.dischT)}°F` : "";
+    $("#tSuc").textContent = run ? `Suction ${f0(d.slT)}°F` : "";
+    $("#tLiq").textContent = run ? `Liquid ${f0(d.llT)}°F` : "";
+    $("#tEvap").textContent = run ? `Evap sat ${f0(eng.satT(d.suctP))}°F` : "";
     $("#compG").classList.toggle("shake", run);
     $("#compBody").style.stroke = rs.failed ? "var(--crit)" : d.dischT > 225 ? "var(--warn)" : "var(--ink)";
-    $("#compState").textContent = rs.failed ? "Failed: broken valves / bearings" : !rp.power ? "Off" : rs.trip ? (rs.trip === "OL" ? "Off on internal overload" : `Off: ${rs.trip} lockout`) : rp.hpSwitch === "wireOff" ? "Off: no call (HP switch circuit open)" : flood ? "Running, slugging liquid" : "Running";
+    $("#compState").textContent = rs.failed ? "Failed: broken valves / bearings" : !rp.power ? "Off" : rs.trip ? (rs.trip === "OL" ? "Off on internal overload" : rs.locked ? `Off: ${rs.trip} lockout` : `Off: ${rs.trip}, restart pending`) : rp.hpSwitch === "wireOff" ? "Off: no call (HP switch circuit open)" : !rp.demand ? (bus.controls && !bus.state.enabled ? "Off: stage disabled at the control" : "Off: thermostat satisfied") : !run ? "Off" : flood ? "Running, slugging liquid" : "Running";
   }
 
   function render(dtReal: number): void {
@@ -293,11 +337,11 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     if (rp.power && rp.hpSwitch === "wireOff" && !rs.failed) add("info", "Compressor is not being called, so pressures sit at the equalized value for the ambient. Compare with the display: it says COOL.");
     if (!rp.power) add("info", "Unit is off. Pressures equalize toward the saturation pressure of the surrounding temperature. A reading like this on a running unit means the compressor isn't pumping.");
     if (rs.trip === "HPF" && rp.hpSwitch === "bad") add("crit", `HPF lockout, but the head was only ${f0(rs.tripInfo?.head ?? 0)} psig when it tripped: nowhere near ${eng.HP_CUT}. Pressures are honest; the switch or its push-on connections are not. Check the fittings at the switch and the board before you condemn anything on the refrigerant side.`);
-    else if (rs.trip === "HPF") add("crit", `High-pressure switch opened at ${eng.HP_CUT} psig. Unit is locked out. Fix the cause before you reset, or it will trip again.`);
+    else if (rs.trip === "HPF") add("crit", rs.locked ? `High-pressure switch opened at ${eng.HP_CUT} psig ${rs.faults} times in a row: the board has locked out. It closes again below ${eng.HP_IN} psig, but the board won't restart until you reset it. Fix the cause first.` : `High-pressure switch opened at ${eng.HP_CUT} psig (${REFRIGERANTS[rp.refrig].name}). It resets itself below ${eng.HP_IN} psig; the board then waits ${RESTART_DELAY} s and tries again. Fault ${rs.faults} of ${rs.lockoutAfter} before lock-out.`);
     if (rs.trip === "LPF" && rp.lpSwitch === "bad") add("crit", `Immediate LPF with ${f0(rs.tripInfo?.suct ?? 0)} psig on the suction gauge: the charge is fine, the low-pressure switch is lying. Replace the switch.`);
     if (rs.trip === "FLOW" && rp.flowSwitchBad) add("crit", "FLOW fault with a full loop and the circ pump running: the flow switch itself is stuck open or its paddle is fouled. Replace it; also confirm the board is getting full voltage, a chiller on 120 V will throw odd faults.");
     if (rp.power && rp.hpSwitch === "wireOff") add("crit", "Display says cooling, blower runs, but the compressor never starts: the high-pressure switch wire is off, so the board thinks the switch is open. Pull the cover and check the push-on fittings at the switch.");
-    if (rs.trip === "LPF" && rp.lpSwitch !== "bad") add("crit", `Low-pressure switch opened (below ${eng.LP_CUT} psig for 45 s). Unit is locked out.`);
+    if (rs.trip === "LPF" && rp.lpSwitch !== "bad") add("crit", rs.locked ? `Low-pressure switch open below ${eng.LP_CUT} psig for ${eng.LP_DELAY} s, ${rs.faults} times in a row: locked out. Find the leak, the restriction or the airflow problem before you reset.` : `Low-pressure switch opened below ${eng.LP_CUT} psig and stayed open ${eng.LP_DELAY} s. It closes again above ${eng.LP_IN} psig and the board retries after ${RESTART_DELAY} s. Fault ${rs.faults} of ${rs.lockoutAfter}.`);
     if (rs.trip === "OL") add("warn", "Compressor shut off on its internal overload from running too hot. It resets on its own once the shell cools.");
     if (rs.trip === "FLOW" && !rp.flowSwitchBad) add("crit", "Flow switch is open: not enough chilled water moving through the brazed plate, so the control refuses to run the compressor. Check the loop pump, its breaker and relay, then air and closed valves in the loop.");
     if (rs.trip === "FRZ") add("crit", "Freeze protection opened: leaving water headed for 32 °F. A frozen brazed plate splits. Low loop flow or a loop that is already too cold is the cause, not the stat.");
@@ -355,47 +399,32 @@ export function createRefSection(ctx: SectionCtx): RefSection {
   /* ---- quiz ---- */
   const pool = (): Fault<RefParams>[] => [...faultsFor(REF_FAULTS, kind), ...faultsFor(REF_CASES, kind)];
 
-  function choiceList(f: Fault<RefParams>): string[] {
-    const answers = [...new Set(pool().map((x) => x.ans))].filter((a) => a !== f.ans);
-    // keep one of the accepted alternatives in the mix so "right direction" is a real option
-    const alt = f.accept ? shuffle(f.accept.filter((a) => answers.includes(a))).slice(0, 1) : [];
-    const others = shuffle(answers.filter((a) => !alt.includes(a))).slice(0, 5 - alt.length);
-    return shuffle([f.ans, ...alt, ...others]);
-  }
-
   function newQuiz(): void {
     const ps = pool().filter((x) => x.id !== lastQuizId);
     const f = ps[Math.floor(Math.random() * ps.length)];
     lastQuizId = f.id;
     quiz = { f, answered: false };
-    resetInto(rp, defaults, { refrig: rp.refrig }, f.set, { power: false, hold: false });
+    resetInto(rp, defaults, { refrig: rp.refrig, metering: rp.metering }, f.set, { power: false, hold: false });
     rs = initialRefState(rp, eng);
+    // the keypad starts the call switched off, in the mode the boat was in
+    bus.setState({ power: false, mode: rp.mode, enabled: true, locked: false });
     $("#refComplaint").textContent = `"${f.c}"`;
-    buildControls($("#refQuizCtrls"), [{ name: "", items: groups(unit, w)[0].items.slice(0, 3) }], rp as unknown as Record<string, unknown>, "rq-");
-    $("#refChoices").innerHTML = choiceList(f).map((a) => `<button type="button" class="choice">${a}</button>`).join("");
+    buildControls($("#refQuizCtrls"), [{ name: "", items: groups(unit, w)[0].items.slice(0, 3) }], rp as unknown as Record<string, unknown>, "rq-", onBench);
+    choices.show(f, pool());
     $("#refResult").hidden = true;
     $("#refExplainCard").hidden = true;
     syncCtl();
   }
 
-  $("#refChoices").addEventListener("click", (e) => {
-    const b = (e.target as HTMLElement).closest(".choice") as HTMLButtonElement | null;
-    if (!b || !quiz || quiz.answered) return;
+  const choices = choiceBox<RefParams>($("#refChoices"), (f, picks) => {
+    if (!quiz || quiz.answered) return;
     quiz.answered = true;
-    const chosen = b.textContent ?? "";
-    const g = grade(quiz.f, chosen);
-    const ok = g !== "wrong";
-    [...$("#refChoices").children].forEach((c) => {
-      const cb = c as HTMLButtonElement;
-      cb.disabled = true;
-      if (cb.textContent === quiz!.f.ans) cb.classList.add("right");
-      else if (cb === b) cb.classList.add(g === "direction" ? "right" : "wrong");
-    });
+    const ok = grade(f, picks) !== "wrong";
     const r = $("#refResult");
     r.hidden = false;
-    r.innerHTML = resultHtml(quiz.f, chosen);
+    r.innerHTML = resultHtml(f, picks);
     $("#refExplainCard").hidden = false;
-    ctx.log("Refrigeration", quiz.f.ans, ok, 0);
+    ctx.log("Refrigeration", f.ans, ok, 0);
   });
   $("#refNewQ").addEventListener("click", newQuiz);
   $("#refQReset").addEventListener("click", () => resetTrip(rs));
@@ -409,7 +438,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     $("#refQuizCard").hidden = !quizMode;
     $("#refExplainCard").hidden = quizMode;
     if (quizMode) newQuiz();
-    else { quiz = null; resetInto(rp, defaults, { refrig: rp.refrig }); rs = initialRefState(rp, eng); syncCtl(); }
+    else { quiz = null; resetInto(rp, defaults, { refrig: rp.refrig, metering: rp.metering }); rs = initialRefState(rp, eng); syncCtl(); }
   });
   setSeg($("#refSpeed"), "10");
 
