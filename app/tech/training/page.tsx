@@ -11,6 +11,7 @@ const SHORTCUTS = [
   { href: "/tech", label: "← Paperwork" },
   { href: "/tech/assistant", label: "Tech Assistant" },
   { href: "/fault-codes", label: "Fault Codes" },
+  { href: "/tech/apprentice", label: "Apprentice Program" },
 ] as const;
 
 export default function TrainingPage(): React.ReactElement {

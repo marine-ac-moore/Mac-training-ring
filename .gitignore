@@ -44,3 +44,5 @@ next-env.d.ts
 logs/
 data/training-log.json
 data/training-log.json.tmp
+data/apprentice.json
+data/apprentice.json.tmp

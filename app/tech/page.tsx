@@ -14,6 +14,7 @@ const TECH_SHORTCUTS = [
   { href: "/fault-codes", label: "Fault Codes" },
   { href: "/tech/assistant", label: "Tech Assistant" },
   { href: "/tech/training", label: "Training Rig" },
+  { href: "/tech/apprentice", label: "Apprentice Program" },
 ] as const;
 
 export default function TechPage(): React.ReactElement {
