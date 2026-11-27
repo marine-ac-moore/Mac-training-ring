@@ -6,7 +6,8 @@ import type { Lang } from "@/lib/i18n";
 export interface FaultCode {
   code: string;
   meaning: string;
-  ownerCheck: string;
+  /** The tech check for this code, in order */
+  check: string;
 }
 
 export interface Control {

@@ -29,8 +29,7 @@ export function Footer(): React.ReactElement {
             </span>
           </div>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-muted text-pretty">
-            {t("heroHook")} {meta.region} — Broward, Miami-Dade, Palm Beach,
-            St&nbsp;Lucie, Monroe &amp; Collier.
+            Internal tech portal. Factory procedures from the manual library on the NAS plus the shop&apos;s job history, {meta.region}.
           </p>
           <a
             href={meta.phoneHref}
@@ -62,7 +61,7 @@ export function Footer(): React.ReactElement {
             {meta.disclaimer}
           </p>
           <p className="mt-2 text-[11px] text-muted">
-            {totalSymptomCount()} guides · {meta.generatedFrom} · build LIVE-37
+            {totalSymptomCount()} guides · {meta.generatedFrom} · build LIVE-38
             (prod)
           </p>
         </div>

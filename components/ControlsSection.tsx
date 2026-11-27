@@ -12,7 +12,7 @@ function matches(control: IndexedControl, q: string): boolean {
     control.brand,
     control.appliesTo,
     control.groupTitle,
-    ...control.codes.flatMap((c) => [c.code, c.meaning, c.ownerCheck]),
+    ...control.codes.flatMap((c) => [c.code, c.meaning, c.check]),
   ]
     .join(" ")
     .toLowerCase();
@@ -84,8 +84,7 @@ export function ControlsSection(): React.ReactElement {
         <div className="space-y-8">
           {grouped.length === 0 && (
             <p className="glass rounded-2xl border-dashed p-6 text-center text-sm text-muted">
-              No control or code matches that. Try the code letters, the brand, or
-              call us — we&rsquo;ll read it with you.
+              No control or code matches that. Try the code letters or the brand, or ask the Tech Assistant with the manual open.
             </p>
           )}
 
@@ -163,7 +162,7 @@ export function ControlsSection(): React.ReactElement {
                                   </span>
                                 </div>
                                 <p className="mt-1.5 text-sm leading-relaxed text-ink-soft text-pretty">
-                                  {fc.ownerCheck}
+                                  {fc.check}
                                 </p>
                               </li>
                             ))}

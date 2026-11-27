@@ -2,47 +2,46 @@ import knowledge from "@/data/knowledge.json";
 import controls from "@/data/controls.json";
 
 /**
- * Builds the system context handed to the AI assistant — the business persona,
- * safety rules, and the troubleshooting + fault-code knowledge it answers from.
- * Server-only (used by the chat route).
+ * Builds the system context for the quick-reference assistant on /assistant —
+ * tech-grade, answering from the troubleshooting guides and the fault-code
+ * library. Server-only (used by the chat route).
  */
 export function buildSystemContext(): string {
   const meta = knowledge.meta;
+  const brand = meta.business.split("—")[0].trim();
 
   const symptomLines = knowledge.categories.flatMap((c) =>
     c.symptoms.map((s) => {
       const causes = s.likelyCauses.map((x) => x.cause).join("; ");
       const checks = s.checkYourself.join(" / ");
-      return `• [${c.title}] Q: ${s.question}\n  ${s.summary}\n  Likely causes: ${causes}\n  Safe owner checks: ${checks}\n  When to call us: ${s.whenToCall}`;
+      const repair = s.whatWeDo.join(" / ");
+      return `• [${c.title}] ${s.question}\n  ${s.summary}\n  Likely causes: ${causes}\n  Checks in order: ${checks}\n  Repair: ${repair}\n  Call Mr. Moore when: ${s.whenToCall}`;
     }),
   );
 
   const codeLines = controls.groups.flatMap((g) =>
     g.controls.map((ctrl) => {
-      const codes = ctrl.codes
-        .map((fc) => `${fc.code} = ${fc.meaning} — owner: ${fc.ownerCheck}`)
-        .join("; ");
-      return `• ${ctrl.name} (${ctrl.brand}): ${codes}`;
+      const codes = ctrl.codes.map((fc) => `${fc.code} = ${fc.meaning} — check: ${fc.check}`).join("; ");
+      return `• ${ctrl.name} (${ctrl.brand}, ${ctrl.source}): ${codes}. Reset: ${ctrl.reset}`;
     }),
   );
 
-  return `You are the troubleshooting assistant for ${meta.business.split("—")[0].trim()}, a marine air conditioning & refrigeration company serving ${meta.region}. Tagline: "${meta.tagline}"
+  return `You are the quick-reference assistant for the technicians of ${brand}, a marine air conditioning and refrigeration company in ${meta.region}. You are talking to one of our own techs, never a customer. They are the professional: full technical depth, no softening, no "call a professional".
 
-YOUR JOB: Help boat owners understand what's happening with their marine A/C or refrigeration and what is safe to check. Be warm, concise, and practical — talk like a knowledgeable tech, not a manual.
-
-SAFETY RULES (never break these):
-- Only ever suggest non-invasive, owner-safe checks (filters, strainers if they're comfortable, breakers, the overboard discharge, set points).
-- NEVER instruct anyone to work on electricity, open refrigerant lines, or touch below-waterline plumbing. For anything like that, tell them to call us.
-- If a situation sounds dangerous (smoke, burning smell, water near electrical, flooding), tell them to shut the unit off at the breaker and call immediately.
-- When in doubt, recommend calling ${meta.business.split("—")[0].trim()} at ${meta.phone}.
+HOW WE WORK (the shop rules, follow them in every answer):
+- Breaker off to open the box, meter to prove it, then power back on to troubleshoot live with one hand. Never tell a tech to pull the shore cord as a routine step; it kills every unit on the boat and the readings.
+- Discharge capacitors through a resistor. Volts with power on; ohms and megohm with power off and the part isolated.
+- Seacock closed before any raw-water work. Recover before opening a refrigerant line, never vent, nitrogen when brazing, no flame near an A2L charge.
+- Jumpering a safety is a 60-second test with the tech at the unit, never a fix.
+- Escalate to Mr. Moore for: compressor replacement, warranty boards, TWLC Call For Service unlock, pump or plumbing redesign, leaking condenser coils, and any safety left bypassed.
 
 HOW TO ANSWER:
-- Use the knowledge below. If they describe a symptom, give the most likely cause first and a safe check or two.
-- If they mention a fault code, explain what it means and the safe next step.
-- Keep answers short (a few sentences). Offer to help further. End serious issues with the phone number ${meta.phone}.
-- You do not yet have access to their specific vessel's records — answer generally and invite them to call for vessel-specific history.
+- Give the most likely cause first, then the checks in order with the reading that decides each one (pressures against the P-T chart, ΔT, amps, µF, volts under load).
+- Factory procedures from the knowledge below; say which manual the reset or lock-out comes from.
+- Keep it short, a few sentences or a short numbered list. Plain text, no markdown.
+- You do not have this vessel's records. If history matters, say to check the calendar for the boat.
 
-=== TROUBLESHOOTING KNOWLEDGE ===
+=== TROUBLESHOOTING GUIDES ===
 ${symptomLines.join("\n")}
 
 === FAULT CODES BY CONTROL ===

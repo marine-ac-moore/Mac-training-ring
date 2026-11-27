@@ -1,11 +1,23 @@
 {
-  "intro": "Marine A/C and refrigeration controls show a short code when the system shuts down to protect itself. Find your control below to see what each code means and what's safe to check. When a code points to electricity, refrigerant, or below-waterline plumbing, the safe move is always to call us.",
+  "intro": "Every control we service: the codes it shows, what each one means, the tech check in order, and the reset or lock-out procedure, from the factory manual named on the card. Fix the cause before you clear the code a second time.",
   "sourceNote": "",
   "needsManual": [
-    { "brand": "Aqua Air", "note": "No Aqua Air manual is in our reference library yet — we don't publish codes we can't verify. We service these in person; codes will be added once we have the factory manual." },
-    { "brand": "Isotherm (Indel Webasto)", "note": "Not in our reference library yet — coverage pending the factory manual." },
-    { "brand": "Vitrifrigo", "note": "Not in our reference library yet — coverage pending the factory manual." },
-    { "brand": "Flow Marine / Micro Air (FX-2)", "note": "We have the FX-2 control-board manual, but the displayed fault-code list lives in the EasyTouch display manual, which we don't have yet. Board behavior is known; the on-screen codes are pending." }
+    {
+      "brand": "Aqua Air",
+      "note": "No Aqua Air manual is in our reference library yet — we don't publish codes we can't verify. We service these in person; codes will be added once we have the factory manual."
+    },
+    {
+      "brand": "Isotherm (Indel Webasto)",
+      "note": "Not in our reference library yet — coverage pending the factory manual."
+    },
+    {
+      "brand": "Vitrifrigo",
+      "note": "Not in our reference library yet — coverage pending the factory manual."
+    },
+    {
+      "brand": "Flow Marine / Micro Air (FX-2)",
+      "note": "We have the FX-2 control-board manual, but the displayed fault-code list lives in the EasyTouch display manual, which we don't have yet. Board behavior is known; the on-screen codes are pending."
+    }
   ],
   "groups": [
     {
@@ -20,15 +32,43 @@
           "name": "Elite",
           "appliesTo": "DX self-contained units & air handlers",
           "source": "Dometic Elite Control Manual L-2230",
-          "reset": "After four straight HPF, LPF, or PLF faults the control locks out. To clear: press Power to OFF, then Power to ON. If it faults again, leave it for us.",
+          "reset": "After four consecutive HPF, LPF or PLF faults the control locks out. Clear: Power OFF, then Power ON. Fix the cause before the second reset.",
           "codes": [
-            { "code": "HPF", "meaning": "High refrigerant pressure (cooling)", "ownerCheck": "Almost always restricted seawater flow — confirm the seacock is open, clean the strainer, and check for a strong overboard discharge." },
-            { "code": "LPF", "meaning": "Low refrigerant pressure (10-min shutdown delay)", "ownerCheck": "Check return airflow (filter/grille). Suspected low charge = call us." },
-            { "code": "ASF", "meaning": "Air sensor failure", "ownerCheck": "Failed display sensor or a loose/damaged display cable — call us." },
-            { "code": "LAC", "meaning": "Low AC voltage (brownout)", "ownerCheck": "Check that shore/genset power is steady and the breaker is set." },
-            { "code": "FIL", "meaning": "Filter reminder", "ownerCheck": "Just clean the return-air filter, then reset the reminder. Not a failure." },
-            { "code": "PLF", "meaning": "High condenser water temperature (Pump Sentry)", "ownerCheck": "Confirm seawater flow — seacock open, strainer clean, steady discharge." },
-            { "code": "LC", "meaning": "Keypad LOCKED — not a fault. Every button is ignored, so the unit looks dead/unresponsive (a very common false alarm).", "ownerCheck": "Unlock it: press the Up, Down, and Fan buttons all at the same time. 'UL' flashes to confirm it's unlocked, and the keypad works again. (The same three buttons lock it back up.)" }
+            {
+              "code": "HPF",
+              "meaning": "High refrigerant pressure (cooling)",
+              "check": "Water side first: seacock, strainer, pump, discharge. Then gauges: head pressure against seawater temperature on the P-T chart. High head with good flow is a fouled condenser: flush it."
+            },
+            {
+              "code": "LPF",
+              "meaning": "Low refrigerant pressure (10-min shutdown delay)",
+              "check": "Airflow first (filter, grille, duct, blower speed), then gauges: low suction with high superheat is low charge, find the leak. In heat, cold seawater can trip it legitimately."
+            },
+            {
+              "code": "ASF",
+              "meaning": "Air sensor failure",
+              "check": "Display cable seated at both ends, pins clean. Swap in a known-good display. An open or shorted sensor means the display or the remote sensor gets replaced."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Low AC voltage (brownout)",
+              "check": "Voltage at the board under load. Dock, cord, connection or undersized wire. Fix the drop, not the board."
+            },
+            {
+              "code": "FIL",
+              "meaning": "Filter reminder",
+              "check": "Clean the return-air filter and reset the filter timer in the parameters."
+            },
+            {
+              "code": "PLF",
+              "meaning": "High condenser water temperature (Pump Sentry)",
+              "check": "Pump Sentry sees hot condenser water: confirm pump output and the strainer, then condenser fouling."
+            },
+            {
+              "code": "LC",
+              "meaning": "Keypad LOCKED — not a fault. Every button is ignored, so the unit looks dead/unresponsive (a very common false alarm).",
+              "check": "Keypad lock, not a fault: press Up, Down and Fan together. 'UL' flashes when it unlocks. The same three buttons lock it again."
+            }
           ]
         },
         {
@@ -37,14 +77,38 @@
           "name": "CapTouch",
           "appliesTo": "DX self-contained & chilled-water cabin control (touchscreen)",
           "source": "Dometic CapTouch Manual L-5119",
-          "reset": "Same family as Elite — locks out after four consecutive HPF/LPF/PLF faults; clear with OFF then ON.",
+          "reset": "Same family as Elite: four consecutive HPF, LPF or PLF faults lock it out. Clear with OFF then ON.",
           "codes": [
-            { "code": "ASF", "meaning": "Air sensor failure", "ownerCheck": "Sensor or display cable — call us." },
-            { "code": "FIL", "meaning": "Filter needs cleaning", "ownerCheck": "Clean the filter and grille, then reset the filter timer." },
-            { "code": "HPF", "meaning": "High refrigerant pressure (not used in Heat)", "ownerCheck": "Clear return-air obstructions and confirm seawater flow." },
-            { "code": "LAC", "meaning": "Low AC voltage", "ownerCheck": "Check supply voltage; locks out after the 4th low-voltage fault." },
-            { "code": "LPF", "meaning": "Low refrigerant pressure (10-min delay)", "ownerCheck": "Check return airflow; suspected low charge = call us." },
-            { "code": "PLF", "meaning": "High condenser water temp / low pump flow", "ownerCheck": "Confirm seawater flow — seacock, strainer, discharge." }
+            {
+              "code": "ASF",
+              "meaning": "Air sensor failure",
+              "check": "Display cable and sensor. Swap the display to confirm."
+            },
+            {
+              "code": "FIL",
+              "meaning": "Filter needs cleaning",
+              "check": "Clean the filter and grille, reset the filter timer."
+            },
+            {
+              "code": "HPF",
+              "meaning": "High refrigerant pressure (not used in Heat)",
+              "check": "Return-air obstruction in heat, seawater flow in cool. Then gauges and condenser."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Low AC voltage",
+              "check": "Supply voltage under load at the board. Locks out after the fourth low-voltage fault."
+            },
+            {
+              "code": "LPF",
+              "meaning": "Low refrigerant pressure (10-min delay)",
+              "check": "Airflow first, then charge and leak check."
+            },
+            {
+              "code": "PLF",
+              "meaning": "High condenser water temp / low pump flow",
+              "check": "Seawater flow: pump, strainer, condenser."
+            }
           ]
         },
         {
@@ -53,12 +117,28 @@
           "name": "SMX / SMX-II",
           "appliesTo": "DX self-contained & air handlers (SMX keypads)",
           "source": "SMX II / SMX Online Net Owner's Manual",
-          "reset": "Fault shutdowns are sustained — the unit stays off even after the condition clears. To clear a flashing code: press OFF. Keypad shows 'LC' when the keypad is locked (not a fault) — unlock with LOCK, then OFF + RESUME.",
+          "reset": "Fault shutdowns are sustained: the unit stays off after the condition clears. Press OFF to clear a flashing code. 'LC' is the keypad lock, not a fault: LOCK, then OFF + RESUME.",
           "codes": [
-            { "code": "HI/PS", "meaning": "High head pressure (~400–425 PSI) — usually pump failure or loss of water flow", "ownerCheck": "Confirm seacock open, strainer clean, strong discharge. Retries 3× then stays off until reset." },
-            { "code": "LO/PS", "meaning": "Low suction pressure — loss of gas, or in heat the water is too cold", "ownerCheck": "Check return airflow (cool) or seawater temp (heat). Suspected low charge = call us." },
-            { "code": "LO/AC", "meaning": "Low operating voltage (under 100V / 200V for 3+ min)", "ownerCheck": "Check for a brownout or overloaded circuit; verify steady supply voltage." },
-            { "code": "PE", "meaning": "Program error in software", "ownerCheck": "Control fault — call us." }
+            {
+              "code": "HI/PS",
+              "meaning": "High head pressure (~400–425 PSI) — usually pump failure or loss of water flow",
+              "check": "Head above about 400 to 425 psi: pump, strainer, seacock, then condenser fouling. It retries three times, then stays off until reset."
+            },
+            {
+              "code": "LO/PS",
+              "meaning": "Low suction pressure — loss of gas, or in heat the water is too cold",
+              "check": "Loss of gas, or cold seawater in heat. Gauges on: suction and superheat, leak check if low."
+            },
+            {
+              "code": "LO/AC",
+              "meaning": "Low operating voltage (under 100V / 200V for 3+ min)",
+              "check": "Voltage under 100 V (200 V) for 3+ minutes: measure at the board under load, then cord and connections."
+            },
+            {
+              "code": "PE",
+              "meaning": "Program error in software",
+              "check": "Program error. Cycle power. If it comes back the board is done: replace it."
+            }
           ]
         },
         {
@@ -67,14 +147,38 @@
           "name": "VMD 2.5",
           "appliesTo": "DX self-contained & variable-speed (VFD) units (touchscreen, networked)",
           "source": "Dometic VMD 2.5 Display Manual (P/N 4445103927)",
-          "reset": "Alarms show by name on the Alarm indicator — tap it to read the alarm, tap CLR to clear it. Clearing the notice doesn't fix the cause; it returns until the underlying problem is resolved.",
+          "reset": "Alarms show by name on the Alarm indicator: tap it to read the alarm, tap CLR to clear it. It comes back until the cause is fixed.",
           "codes": [
-            { "code": "High Discharge Pressure", "meaning": "Seawater flow obstructed/blocked, dirty condenser, or airlocked pump", "ownerCheck": "Confirm seacock open and water flowing, clean the strainer, check for a steady discharge." },
-            { "code": "Low Suction Pressure", "meaning": "Return air too cold (needs ≥65°F) or restricted", "ownerCheck": "Clear return-air obstructions, clean the filter and grille." },
-            { "code": "AC Low Voltage / AC High Voltage", "meaning": "Supply voltage too low / too high", "ownerCheck": "Verify voltage at the power source; if it persists, call us." },
-            { "code": "Low Refrigerant", "meaning": "System has lost refrigerant", "ownerCheck": "Call us — refrigerant work only." },
-            { "code": "High VFD Temperature", "meaning": "Airflow to the drive heatsink is blocked", "ownerCheck": "Remove any object blocking the cooling-airflow path." },
-            { "code": "Filter", "meaning": "Filter timer reached", "ownerCheck": "Clean/replace the filter and reset Filter Hours." }
+            {
+              "code": "High Discharge Pressure",
+              "meaning": "Seawater flow obstructed/blocked, dirty condenser, or airlocked pump",
+              "check": "Seawater flow (seacock, pump, strainer), air-locked pump, fouled condenser."
+            },
+            {
+              "code": "Low Suction Pressure",
+              "meaning": "Return air too cold (needs ≥65°F) or restricted",
+              "check": "Return air under 65 °F or restricted: airflow first, then charge."
+            },
+            {
+              "code": "AC Low Voltage / AC High Voltage",
+              "meaning": "Supply voltage too low / too high",
+              "check": "Measure at the source under load. Dock or genset regulation if it persists."
+            },
+            {
+              "code": "Low Refrigerant",
+              "meaning": "System has lost refrigerant",
+              "check": "Leak check, repair, evacuate and recharge by weight. VFD units need the correct charge for the whole speed range."
+            },
+            {
+              "code": "High VFD Temperature",
+              "meaning": "Airflow to the drive heatsink is blocked",
+              "check": "Clear the airflow path to the drive heatsink."
+            },
+            {
+              "code": "Filter",
+              "meaning": "Filter timer reached",
+              "check": "Clean or replace the filter, reset Filter Hours."
+            }
           ]
         }
       ]
@@ -91,14 +195,38 @@
           "name": "TWLC (Tempered Water Logic Control)",
           "appliesTo": "Cruisair tempered-water chiller systems (up to 6 chillers)",
           "source": "Cruisair TWLC Manual L-2199",
-          "reset": "A chiller locks itself out after repeated faults; after three lockouts in 48 hours the screen reads 'Call For Service' and it can't be re-enabled. That unlock is a dealer/factory procedure — call us. We always fix the recurring fault first or it re-locks.",
+          "reset": "A stage locks itself out after three of the same fault in a row. After three lock-outs in 48 hours the screen reads 'Call For Service' and it cannot be re-enabled from the menu. The unlock is the dealer sequence in the Training Rig TWLC keypad (Stage 6 Cool 59.8, Stage 6 Heat 98.2). Fix the recurring fault first or it re-locks.",
           "codes": [
-            { "code": "Flow Switch", "meaning": "Loss of loop water flow (locks out after 5)", "ownerCheck": "Confirm the loop pump is running, valves open, strainers clean; bleed air from the loop." },
-            { "code": "High Discharge", "meaning": "High discharge pressure", "ownerCheck": "Confirm seawater flow (cool) — seacock, strainer, pump." },
-            { "code": "Low Suction", "meaning": "Low suction pressure", "ownerCheck": "Confirm loop flow (cool) / seawater flow (heat); pressures = call us." },
-            { "code": "Low AC Voltage", "meaning": "Control voltage too low for 2+ min", "ownerCheck": "Check steady supply voltage and breaker." },
-            { "code": "Loop High/Low Temp", "meaning": "Loop water out too hot (130°F) or too cold (37°F)", "ownerCheck": "Confirm loop flow; verify glycol/water mix." },
-            { "code": "...Probe faults", "meaning": "A temperature sensor opened/shorted/out of range", "ownerCheck": "We replace the affected sensor — call us." }
+            {
+              "code": "Flow Switch",
+              "meaning": "Loss of loop water flow (locks out after 5)",
+              "check": "Loop pump running, valves open, strainers clean, bleed air. Then the flow-switch paddle and its wiring. Locks out after five."
+            },
+            {
+              "code": "High Discharge",
+              "meaning": "High discharge pressure",
+              "check": "Seawater flow in cool (seacock, strainer, pump), then condenser fouling. In heat, loop flow."
+            },
+            {
+              "code": "Low Suction",
+              "meaning": "Low suction pressure",
+              "check": "Loop flow in cool, seawater flow in heat. Then gauges on that stage: charge and leak check."
+            },
+            {
+              "code": "Low AC Voltage",
+              "meaning": "Control voltage too low for 2+ min",
+              "check": "Control voltage low for 2+ minutes: measure under load, then the control transformer and connections."
+            },
+            {
+              "code": "Loop High/Low Temp",
+              "meaning": "Loop water out too hot (130°F) or too cold (37°F)",
+              "check": "130 °F and 37 °F limits: loop flow, glycol mix, stuck reversing valve, staging."
+            },
+            {
+              "code": "...Probe faults",
+              "meaning": "A temperature sensor opened/shorted/out of range",
+              "check": "Sensor open, shorted or out of range: plug and wiring first, ohm the probe against the chart, replace it."
+            }
           ]
         },
         {
@@ -107,15 +235,43 @@
           "name": "DDC (Digital Diagnostic Control)",
           "appliesTo": "Modular chiller assemblies / MCW chillers",
           "source": "Dometic DDC Manual L-2281",
-          "reset": "Locks the compressor out after four straight HiP or LoP faults in one cycle. Clear by switching the mode to Off then back to Cool/Heat (or cycle power).",
+          "reset": "Locks the compressor out after four straight HiP or LoP faults in one cycle. Clear by switching the mode to Off then back to Cool or Heat, or cycle power.",
           "codes": [
-            { "code": "HiP", "meaning": "High refrigerant pressure", "ownerCheck": "Confirm seawater flow — seacock, strainer, pump." },
-            { "code": "LoP", "meaning": "Low refrigerant pressure (10-min delay)", "ownerCheck": "Confirm chilled-water/loop flow; refrigerant = call us." },
-            { "code": "FLO", "meaning": "Chilled-water flow failure", "ownerCheck": "Confirm the circulation pump runs, valves open, strainer clean; bleed air." },
-            { "code": "FrE", "meaning": "Freeze stat — supply water below 38°F", "ownerCheck": "Confirm adequate chilled-water flow and glycol mix." },
-            { "code": "HiL", "meaning": "High water limit (supply above 125°F in heat)", "ownerCheck": "Possible stuck reversing valve or runaway heat — call us." },
-            { "code": "Sen / FSn / HSn", "meaning": "A water temperature sensor failed", "ownerCheck": "We replace the sensor — call us." },
-            { "code": "LAC", "meaning": "Low AC voltage (10-min delay)", "ownerCheck": "Check supply voltage and breaker." }
+            {
+              "code": "HiP",
+              "meaning": "High refrigerant pressure",
+              "check": "Seawater flow, then condenser."
+            },
+            {
+              "code": "LoP",
+              "meaning": "Low refrigerant pressure (10-min delay)",
+              "check": "Loop flow first, then charge and leak check (10-minute delay)."
+            },
+            {
+              "code": "FLO",
+              "meaning": "Chilled-water flow failure",
+              "check": "Circulation pump, valves, strainer, bleed air. Then the flow switch."
+            },
+            {
+              "code": "FrE",
+              "meaning": "Freeze stat — supply water below 38°F",
+              "check": "Supply below 38 °F: loop flow, glycol mix, freeze-stat setting."
+            },
+            {
+              "code": "HiL",
+              "meaning": "High water limit (supply above 125°F in heat)",
+              "check": "Supply above 125 °F in heat: stuck reversing valve or runaway heat. Check the valve and the staging."
+            },
+            {
+              "code": "Sen / FSn / HSn",
+              "meaning": "A water temperature sensor failed",
+              "check": "Water sensor failed: plug, wiring, ohm it, replace."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Low AC voltage (10-min delay)",
+              "check": "Voltage at the board under load (10-minute delay)."
+            }
           ]
         },
         {
@@ -124,9 +280,13 @@
           "name": "CWMC (Chilled Water Master Control)",
           "appliesTo": "Multi-stage chilled-water systems (up to 6 DDC modules)",
           "source": "Dometic CWMC Manual L-2282",
-          "reset": "Reports the DDC codes (above) per stage. A steady Service-Required LED means a fault; a blinking one means a stage is locked out on a fatal fault (4 consecutive). Restart a stage with the SELECT button after the fault is fixed.",
+          "reset": "Reports the DDC codes per stage. A steady Service-Required LED is a fault; a blinking one is a stage locked out on a fatal fault (four consecutive). Fix it, then restart the stage with SELECT.",
           "codes": [
-            { "code": "(per-stage DDC codes)", "meaning": "Shows HiP/LoP/FLO/FrE/HiL/Sen/LAC for whichever stage faulted", "ownerCheck": "Same checks as the DDC codes above; note which stage is flagged." }
+            {
+              "code": "(per-stage DDC codes)",
+              "meaning": "Shows HiP/LoP/FLO/FrE/HiL/Sen/LAC for whichever stage faulted",
+              "check": "Same checks as the DDC codes above. Note which stage is flagged."
+            }
           ]
         },
         {
@@ -135,12 +295,28 @@
           "name": "Q-Logic (Q3 / Qht)",
           "appliesTo": "Tempered-water air-handler cabin controls",
           "source": "Q-Logic TW Manual L-2962",
-          "reset": "Cancel a fault by pressing MODE (Q3) or POWER (Qht). Keypad 'LC/UL' is just the keypad lock (MODE + UP + FAN to toggle), not a fault.",
+          "reset": "Cancel a fault by pressing MODE (Q3) or POWER (Qht). 'LC/UL' is the keypad lock (MODE + UP + FAN to toggle), not a fault.",
           "codes": [
-            { "code": "IL / - -", "meaning": "Loop water sensor failed (open/short) — no operation until reset", "ownerCheck": "Reseat the loop-water sensor plug; press MODE/POWER to reset. Else call us." },
-            { "code": "IS / - -", "meaning": "Inside temperature sensor failure", "ownerCheck": "Reseat the inside-temp sensor plug; emergency run is still allowed." },
-            { "code": "Ar / FL", "meaning": "Return-air filter needs cleaning", "ownerCheck": "Clean/replace the filter; clear with FAN + UP + DOWN." },
-            { "code": "OU / OL / HS", "meaning": "Optional outside / loop / humidity sensor not installed or failed", "ownerCheck": "Informational — verify the optional sensor is plugged in, or ignore if not fitted." }
+            {
+              "code": "IL / - -",
+              "meaning": "Loop water sensor failed (open/short) — no operation until reset",
+              "check": "Loop water sensor open or shorted: reseat the plug, ohm the sensor, replace. Reset with MODE or POWER."
+            },
+            {
+              "code": "IS / - -",
+              "meaning": "Inside temperature sensor failure",
+              "check": "Inside sensor: reseat, ohm, replace. Emergency run is still allowed."
+            },
+            {
+              "code": "Ar / FL",
+              "meaning": "Return-air filter needs cleaning",
+              "check": "Clean or replace the filter. Clear with FAN + UP + DOWN."
+            },
+            {
+              "code": "OU / OL / HS",
+              "meaning": "Optional outside / loop / humidity sensor not installed or failed",
+              "check": "Optional sensors: verify fitted and plugged in, otherwise ignore."
+            }
           ]
         },
         {
@@ -149,12 +325,28 @@
           "name": "PLC Chiller Control / FAMU",
           "appliesTo": "PLC-sequenced chiller plants & Fresh-Air Make-Up units (PGD1 / touchscreen)",
           "source": "Dometic PLC L-3388 / Basic PLC L-3527 / FAMU P/N 341819",
-          "reset": "Named alarms (no short codes). The Alarm button flashes red — press and hold it ~3 seconds to clear after the fault is corrected. Flow faults (3 in 30 min) lock the system out and need a manual restart.",
+          "reset": "Named alarms, no short codes. The Alarm button flashes red: hold it about 3 seconds to clear after the fault is corrected. Three flow faults in 30 minutes lock the system out and need a manual restart.",
           "codes": [
-            { "code": "CW Flow / SW Flow", "meaning": "Lost chilled-water or seawater flow", "ownerCheck": "Confirm the matching pump runs, valves open, strainer clean; bleed air." },
-            { "code": "HP / LP", "meaning": "Refrigerant high / low pressure switch tripped", "ownerCheck": "HP → seawater flow; LP → chilled-water flow / call us for refrigerant." },
-            { "code": "High Limit / Freeze", "meaning": "Supply water too hot (125°F) or too cold (38°F)", "ownerCheck": "Check loop flow and glycol mix; stuck reversing valve = call us." },
-            { "code": "Low Voltage", "meaning": "Input voltage out of range", "ownerCheck": "Check shore/genset voltage, breaker, and connections." }
+            {
+              "code": "CW Flow / SW Flow",
+              "meaning": "Lost chilled-water or seawater flow",
+              "check": "Matching pump runs, valves open, strainer clean, bleed air. Then the flow switch and its wiring."
+            },
+            {
+              "code": "HP / LP",
+              "meaning": "Refrigerant high / low pressure switch tripped",
+              "check": "HP: seawater flow and condenser. LP: chilled-water flow, then charge and leak check."
+            },
+            {
+              "code": "High Limit / Freeze",
+              "meaning": "Supply water too hot (125°F) or too cold (38°F)",
+              "check": "Loop flow, glycol mix, reversing valve."
+            },
+            {
+              "code": "Low Voltage",
+              "meaning": "Input voltage out of range",
+              "check": "Measure under load: shore or genset, breaker, connections."
+            }
           ]
         },
         {
@@ -163,17 +355,53 @@
           "name": "VARC (Variable-Speed Chiller)",
           "appliesTo": "Dometic VARC variable-capacity / inverter chillers (touchscreen, multi-stage)",
           "source": "Dometic VARC IOM L-3499",
-          "reset": "A fault must be acknowledged AND cleared on the VARC display before the chiller (or that stage) will re-enable. Tap the alarm button, view the active alarm, fix the cause, then clear it.",
+          "reset": "A fault must be acknowledged AND cleared on the VARC display before the chiller or that stage re-enables. Tap the alarm button, view the active alarm, fix the cause, clear it.",
           "codes": [
-            { "code": "Chilled Water Flow", "meaning": "Loss of chilled-water (loop) flow — the flow switch must be closed before a stage can start", "ownerCheck": "Confirm the loop pump is running, valves are open, and the strainer is clean; bleed air from the loop." },
-            { "code": "Chilled Water Freeze Limit", "meaning": "Loop water too cold (freeze protection)", "ownerCheck": "Confirm adequate loop flow and the correct glycol/water mix." },
-            { "code": "Chilled Water High Temperature Limit", "meaning": "Loop water too hot", "ownerCheck": "Check loop flow; a stuck reversing valve or runaway heat is ours to handle." },
-            { "code": "High Discharge Pressure", "meaning": "Head pressure too high (also trips if a pressure sensor opens)", "ownerCheck": "Confirm seawater flow — seacock open, strainer clean, condenser clear." },
-            { "code": "High Discharge Temp", "meaning": "Discharge gas temperature too high", "ownerCheck": "Refrigerant-side — call us." },
-            { "code": "Low Suction Pressure", "meaning": "Suction pressure below the limit", "ownerCheck": "Refrigerant-side — call us." },
-            { "code": "Condenser Freeze", "meaning": "Condenser freeze protection tripped", "ownerCheck": "Check seawater flow for the mode and bleed air." },
-            { "code": "Motor Phase", "meaning": "Compressor motor phase fault", "ownerCheck": "Electrical / compressor — call us." },
-            { "code": "Sensor fault", "meaning": "A temperature sensor is defective or not connected", "ownerCheck": "We replace the sensor — call us." }
+            {
+              "code": "Chilled Water Flow",
+              "meaning": "Loss of chilled-water (loop) flow — the flow switch must be closed before a stage can start",
+              "check": "Loop pump running, valves open, strainer clean, bleed air. The flow switch must be closed before a stage can start."
+            },
+            {
+              "code": "Chilled Water Freeze Limit",
+              "meaning": "Loop water too cold (freeze protection)",
+              "check": "Loop flow and the glycol mix."
+            },
+            {
+              "code": "Chilled Water High Temperature Limit",
+              "meaning": "Loop water too hot",
+              "check": "Loop flow, stuck reversing valve, staging."
+            },
+            {
+              "code": "High Discharge Pressure",
+              "meaning": "Head pressure too high (also trips if a pressure sensor opens)",
+              "check": "Seawater flow and condenser. It also trips if a pressure sensor opens: check the sensor plug."
+            },
+            {
+              "code": "High Discharge Temp",
+              "meaning": "Discharge gas temperature too high",
+              "check": "Charge and superheat on that circuit, EEV and sensors."
+            },
+            {
+              "code": "Low Suction Pressure",
+              "meaning": "Suction pressure below the limit",
+              "check": "Charge, leak check, EEV, loop flow."
+            },
+            {
+              "code": "Condenser Freeze",
+              "meaning": "Condenser freeze protection tripped",
+              "check": "Seawater flow for the mode, bleed air."
+            },
+            {
+              "code": "Motor Phase",
+              "meaning": "Compressor motor phase fault",
+              "check": "Inverter output, compressor windings (ohm and megohm), connections."
+            },
+            {
+              "code": "Sensor fault",
+              "meaning": "A temperature sensor is defective or not connected",
+              "check": "Plug, wiring, ohm against the chart, replace."
+            }
           ]
         }
       ]
@@ -190,14 +418,38 @@
           "name": "Easy Chiller / Top Chiller / LOGIQ",
           "appliesTo": "Condaria/SeaStar chillers",
           "source": "Condaria Easy Chiller (Rev 01/2010) & SeaStar LOGIQ training",
-          "reset": "Alarms clear on their own once the cause (flow, pressure, probe) is corrected — there's no owner unlock to enter. The programming menu is tech-only (changing it voids the Condaria warranty).",
+          "reset": "Alarms clear on their own once the cause (flow, pressure, probe) is corrected. Parameter changes in the programming menu void the Condaria warranty: do not change them without Mr. Moore.",
           "codes": [
-            { "code": "HP1 / HP2", "meaning": "High refrigerant pressure, compressor 1 / 2", "ownerCheck": "In cooling, clean the seawater strainer and confirm the seawater pump is running." },
-            { "code": "LP1 / LP2", "meaning": "Low refrigerant pressure, compressor 1 / 2", "ownerCheck": "Likely a leak or air in the circuit — call us." },
-            { "code": "CP", "meaning": "Fresh-water (loop) circulation alarm", "ownerCheck": "Bleed air from the chilled-water loop, confirm the circulation pump runs, check for closed valves/kinks." },
-            { "code": "SP", "meaning": "Seawater pump alarm", "ownerCheck": "Clean the seawater strainer, confirm the seawater pump runs and intake is clear." },
-            { "code": "AF1–AF4 / HF1 / HF2", "meaning": "Antifreeze / high-temp condenser-probe trips", "ownerCheck": "Bleed air and confirm the matching pump flow for the mode (seawater in heat, loop in cool)." },
-            { "code": "PE1–PE4", "meaning": "A water or antifreeze probe is disconnected/damaged", "ownerCheck": "We check/replace the probe — call us." }
+            {
+              "code": "HP1 / HP2",
+              "meaning": "High refrigerant pressure, compressor 1 / 2",
+              "check": "Cooling: seawater strainer, pump, condenser. Then gauges on that compressor."
+            },
+            {
+              "code": "LP1 / LP2",
+              "meaning": "Low refrigerant pressure, compressor 1 / 2",
+              "check": "Leak or air in the circuit: gauges, leak check, evacuate and recharge."
+            },
+            {
+              "code": "CP",
+              "meaning": "Fresh-water (loop) circulation alarm",
+              "check": "Bleed the loop, circulation pump, valves, kinks."
+            },
+            {
+              "code": "SP",
+              "meaning": "Seawater pump alarm",
+              "check": "Seawater strainer, pump, intake."
+            },
+            {
+              "code": "AF1–AF4 / HF1 / HF2",
+              "meaning": "Antifreeze / high-temp condenser-probe trips",
+              "check": "Bleed air, then the matching pump flow for the mode (seawater in heat, loop in cool)."
+            },
+            {
+              "code": "PE1–PE4",
+              "meaning": "A water or antifreeze probe is disconnected/damaged",
+              "check": "Probe disconnected or damaged: plug, wiring, ohm, replace."
+            }
           ]
         },
         {
@@ -206,12 +458,28 @@
           "name": "Fan Coil (IDEA board)",
           "appliesTo": "Condaria/SeaStar fan-coil air handlers",
           "source": "Condaria Fan Coil / IDEA training",
-          "reset": "Most alarms clear when the sensor/condition is corrected. SE thermal-safety alarms need a tech reset via parameter P24.",
+          "reset": "Most alarms clear when the sensor or condition is corrected. SE thermal-safety alarms need a reset through parameter P24.",
           "codes": [
-            { "code": "Hourglass symbol", "meaning": "Water isn't cold/hot enough yet, so the valve stays closed and the coil 'doesn't work'", "ownerCheck": "Safe and common — there's likely air in the fresh-water loop. Bleed/purge the air. This is NOT a warranty issue." },
-            { "code": "PE1 / PE2", "meaning": "Air sensor / water sensor failure (PE2 is the most common alarm)", "ownerCheck": "We check the sensors — call us." },
-            { "code": "SE1 / SE2", "meaning": "Heater thermal-safety tripped", "ownerCheck": "Check the fan runs and air intakes/ducts aren't blocked; needs a tech P24 reset." },
-            { "code": "DE1 / SC / BE", "meaning": "Settings conflict, shorted blower, or update failure", "ownerCheck": "Control-side — call us." }
+            {
+              "code": "Hourglass symbol",
+              "meaning": "Water isn't cold/hot enough yet, so the valve stays closed and the coil 'doesn't work'",
+              "check": "Water not cold or hot enough yet so the valve stays closed: air in the loop, bleed it. Not a warranty issue."
+            },
+            {
+              "code": "PE1 / PE2",
+              "meaning": "Air sensor / water sensor failure (PE2 is the most common alarm)",
+              "check": "Air or water sensor: plug, ohm, replace. PE2 is the most common alarm."
+            },
+            {
+              "code": "SE1 / SE2",
+              "meaning": "Heater thermal-safety tripped",
+              "check": "Fan runs, intakes and ducts clear. Reset through P24."
+            },
+            {
+              "code": "DE1 / SC / BE",
+              "meaning": "Settings conflict, shorted blower, or update failure",
+              "check": "Settings conflict, shorted blower, or failed update: ohm the blower, restore settings, reload."
+            }
           ]
         }
       ]
@@ -228,13 +496,33 @@
           "name": "MABRU (MSCACS)",
           "appliesTo": "MABRU self-contained marine A/C (Standard, VFD, VI inverter, 12V)",
           "source": "MABRU MSCACS Installation Manual (2025)",
-          "reset": "Most faults clear by restarting at the breaker — leave it off 5 minutes for water/voltage faults, or 30 minutes for an intermittent inverter (VFD/VI) board fault.",
+          "reset": "Most faults clear by restarting at the breaker: off 5 minutes for water or voltage faults, 30 minutes for an intermittent inverter (VFD/VI) board fault.",
           "codes": [
-            { "code": "Error 1 / 15", "meaning": "Return sensor read error / board-to-display communication (possible moisture)", "ownerCheck": "Reseat the RJ45 CAT5 display cable; check for moisture; try a new CAT5 cable." },
-            { "code": "Error 4 / 9", "meaning": "Evaporator high-temp / protection — air not circulating", "ownerCheck": "Clean the return grille and filter, confirm the fan runs, clear duct restrictions." },
-            { "code": "Error 5", "meaning": "Possible refrigerant leak / condenser too hot", "ownerCheck": "Confirm condenser water temp below 110°F; on 12V check voltage 11.5–14.2. Leak = call us." },
-            { "code": "Error 8 / 10", "meaning": "High-pressure protection / condenser temp — seawater restriction", "ownerCheck": "Clean the seawater strainer, bleed the seawater pump, confirm flow at the thru-hull." },
-            { "code": "Error 12", "meaning": "Low voltage protection (12V models, below 10.5V)", "ownerCheck": "Raise supply voltage / charge the battery bank." }
+            {
+              "code": "Error 1 / 15",
+              "meaning": "Return sensor read error / board-to-display communication (possible moisture)",
+              "check": "Reseat the RJ45 display cable, check for moisture, try a new CAT5."
+            },
+            {
+              "code": "Error 4 / 9",
+              "meaning": "Evaporator high-temp / protection — air not circulating",
+              "check": "Return grille and filter, fan runs, duct restrictions."
+            },
+            {
+              "code": "Error 5",
+              "meaning": "Possible refrigerant leak / condenser too hot",
+              "check": "Condenser water under 110 °F. 12 V models: 11.5 to 14.2 V. Then gauges and leak check."
+            },
+            {
+              "code": "Error 8 / 10",
+              "meaning": "High-pressure protection / condenser temp — seawater restriction",
+              "check": "Seawater strainer, bleed the pump, flow at the thru-hull."
+            },
+            {
+              "code": "Error 12",
+              "meaning": "Low voltage protection (12V models, below 10.5V)",
+              "check": "Below 10.5 V: charge the bank, connections, wire size."
+            }
           ]
         },
         {
@@ -243,13 +531,33 @@
           "name": "PCWM-VAR (Carel uPC inverter)",
           "appliesTo": "Variable-speed inverter chiller (1–4 circuits)",
           "source": "Carel 'Drive for uPC' IOM (PCWM VAR, Rev 04 2017)",
-          "reset": "This inverter chiller logs an extensive technical alarm set (AL###). The owner-actionable ones are below; the rest are internal inverter/sensor faults we read from the log. Press the alarm key on the display ~5 seconds to reset after the fault is fixed.",
+          "reset": "Carel AL### alarm set. Press the alarm key on the display about 5 seconds to reset after the fault is fixed. Read the alarm log on the display for the inverter and sensor codes not listed here.",
           "codes": [
-            { "code": "AL098 / AL099", "meaning": "No seawater flow (sea pump)", "ownerCheck": "Clean the seawater strainer/filter, confirm the seawater pump runs, bleed air." },
-            { "code": "AL100 / AL101", "meaning": "No recirculation (chilled-water) flow", "ownerCheck": "Clean the filter, check the recirculation pump and valves, bleed air." },
-            { "code": "AL106–AL113", "meaning": "High / low refrigerant pressure (from the pressure switch)", "ownerCheck": "High → clean seawater filter & confirm pump; low → call us." },
-            { "code": "AL102–AL105 / AL120", "meaning": "Antifreeze trip (air in the system / poor condenser flow)", "ownerCheck": "Bleed/eliminate air from the loop; clean seawater filter & condenser." },
-            { "code": "AL015–AL018", "meaning": "Power+ inverter fault (sub-code on display)", "ownerCheck": "Wait a few minutes and try resetting; if it returns, call us." }
+            {
+              "code": "AL098 / AL099",
+              "meaning": "No seawater flow (sea pump)",
+              "check": "Seawater strainer, pump, bleed air."
+            },
+            {
+              "code": "AL100 / AL101",
+              "meaning": "No recirculation (chilled-water) flow",
+              "check": "Filter, recirculation pump, valves, bleed air."
+            },
+            {
+              "code": "AL106–AL113",
+              "meaning": "High / low refrigerant pressure (from the pressure switch)",
+              "check": "High: seawater filter and pump. Low: gauges, charge and leak check on that circuit."
+            },
+            {
+              "code": "AL102–AL105 / AL120",
+              "meaning": "Antifreeze trip (air in the system / poor condenser flow)",
+              "check": "Bleed the loop, seawater filter, condenser."
+            },
+            {
+              "code": "AL015–AL018",
+              "meaning": "Power+ inverter fault (sub-code on display)",
+              "check": "Power+ inverter fault with a sub-code: wait, reset. If it repeats, read the sub-code in the Carel manual and call Mr. Moore before ordering a drive."
+            }
           ]
         }
       ]
@@ -266,14 +574,38 @@
           "name": "Eskimo Ice (EI540D / EI540X)",
           "appliesTo": "Onboard flake/chip ice maker",
           "source": "Eskimo Ice Installation Guide L-3040",
-          "reset": "A flashing code = lockout. Clear by cycling On/Off, pressing the reset switch, or the Function button. Nuisance faults often clear with a 30-second breaker reboot.",
+          "reset": "A flashing code is a lock-out. Clear by cycling On/Off, pressing the reset switch, or the Function button. A 30-second breaker reboot clears nuisance faults.",
           "codes": [
-            { "code": "FULL", "meaning": "Ice bin full (or bin sensor blocked)", "ownerCheck": "If the box is actually full, that's normal — it restarts as ice clears. If empty but still FULL, the bin sensor is suspect — call us." },
-            { "code": "H20", "meaning": "Potable-water switch / no fresh-water flow", "ownerCheck": "Confirm fresh-water supply is on; clean the main water filter and Y-strainer." },
-            { "code": "HPF", "meaning": "High refrigerant pressure", "ownerCheck": "Usually low seawater flow — clean the strainer, confirm discharge flow (3 in 30 min = lockout)." },
-            { "code": "LPF", "meaning": "Low refrigerant pressure", "ownerCheck": "Note seawater temp (below 50°F can trip it); refrigerant = call us." },
-            { "code": "OCA / OCC / UCA", "meaning": "Auger or compressor over/under-current (ice jam or motor)", "ownerCheck": "Check the ice-delivery hose for kinks/clogs; internal faults = call us." },
-            { "code": "LAC", "meaning": "Low AC line voltage", "ownerCheck": "Check steady shore/genset power." }
+            {
+              "code": "FULL",
+              "meaning": "Ice bin full (or bin sensor blocked)",
+              "check": "Bin actually full is normal. Empty but FULL is the bin sensor: clean it, check wiring, replace."
+            },
+            {
+              "code": "H20",
+              "meaning": "Potable-water switch / no fresh-water flow",
+              "check": "Fresh-water supply on, main water filter and Y-strainer."
+            },
+            {
+              "code": "HPF",
+              "meaning": "High refrigerant pressure",
+              "check": "Seawater flow (three in 30 minutes locks out), then condenser."
+            },
+            {
+              "code": "LPF",
+              "meaning": "Low refrigerant pressure",
+              "check": "Seawater under 50 °F can trip it. Otherwise gauges and leak check."
+            },
+            {
+              "code": "OCA / OCC / UCA",
+              "meaning": "Auger or compressor over/under-current (ice jam or motor)",
+              "check": "Ice-delivery hose kinks and clogs, then auger-motor and compressor amps against the plate."
+            },
+            {
+              "code": "LAC",
+              "meaning": "Low AC line voltage",
+              "check": "Voltage under load."
+            }
           ]
         },
         {
@@ -282,12 +614,28 @@
           "name": "KRA (433X / 450X)",
           "appliesTo": "Refrigeration / bait-freeze condensing units (digital control)",
           "source": "Dometic KRA Manual L-3571",
-          "reset": "The control shows the active code and clears when the switch/probe condition is corrected (anti-short-cycle delays apply).",
+          "reset": "The control shows the active code and clears when the switch or probe condition is corrected (anti-short-cycle delays apply).",
           "codes": [
-            { "code": "1A", "meaning": "High pressure fault", "ownerCheck": "Poor condenser cooling — check raw-water flow/strainer, or ventilate the unit space; then call us." },
-            { "code": "LP", "meaning": "Low pressure fault", "ownerCheck": "Confirm the seacock is open and water is flowing; refrigerant = call us." },
-            { "code": "rE / E0", "meaning": "Temperature probe fault (open/short)", "ownerCheck": "We replace the probe — call us." },
-            { "code": "EE / EF", "meaning": "Control memory (EEPROM) error", "ownerCheck": "Control fault — call us." }
+            {
+              "code": "1A",
+              "meaning": "High pressure fault",
+              "check": "Condenser cooling: raw-water flow and strainer, or ventilation. Then head pressure on gauges."
+            },
+            {
+              "code": "LP",
+              "meaning": "Low pressure fault",
+              "check": "Seacock open, water flowing. Then charge and leak check."
+            },
+            {
+              "code": "rE / E0",
+              "meaning": "Temperature probe fault (open/short)",
+              "check": "Probe open or short: plug, ohm, replace."
+            },
+            {
+              "code": "EE / EF",
+              "meaning": "Control memory (EEPROM) error",
+              "check": "EEPROM error: cycle power. If it returns, replace the control."
+            }
           ]
         },
         {
@@ -296,12 +644,28 @@
           "name": "Polar Mate (DC)",
           "appliesTo": "Self-contained DC refrigeration (LED flash diagnostics)",
           "source": "Grunert Polar Mate Manual L-2058",
-          "reset": "The DC control flashes a count on its LED. Conditions clear when the cause (voltage, load, temperature) is corrected.",
+          "reset": "The DC control flashes a count on its LED. It clears when the cause (voltage, load, temperature) is corrected.",
           "codes": [
-            { "code": "1 flash", "meaning": "Low battery voltage (under 10.4V / 22.8V)", "ownerCheck": "Charge the bank and check connections." },
-            { "code": "2 flashes", "meaning": "Fan/relay overload", "ownerCheck": "Call us." },
-            { "code": "3 flashes", "meaning": "Compressor overload (blocked rotor or high pressure)", "ownerCheck": "Improve condenser cooling/airflow; refrigerant = call us." },
-            { "code": "5 flashes", "meaning": "Overheated (system overloaded or ambient too high)", "ownerCheck": "Improve ventilation/airflow around the unit." }
+            {
+              "code": "1 flash",
+              "meaning": "Low battery voltage (under 10.4V / 22.8V)",
+              "check": "Charge the bank, then connections and wire size (voltage drop under load)."
+            },
+            {
+              "code": "2 flashes",
+              "meaning": "Fan/relay overload",
+              "check": "Fan or relay overload: check the fan draw and the relay, replace what is over."
+            },
+            {
+              "code": "3 flashes",
+              "meaning": "Compressor overload (blocked rotor or high pressure)",
+              "check": "Blocked rotor or high pressure: condenser airflow, then the compressor."
+            },
+            {
+              "code": "5 flashes",
+              "meaning": "Overheated (system overloaded or ambient too high)",
+              "check": "Ventilation and airflow around the unit."
+            }
           ]
         },
         {
@@ -310,10 +674,18 @@
           "name": "BordBar CDF-11",
           "appliesTo": "Portable 12/24V compressor cool box",
           "source": "Dometic CDF-11 Instructions",
-          "reset": "Err1/Err2 mean the unit is defective (service only). If the interior electronics fail, slide the emergency switch to 'Emergency' to keep it cooling.",
+          "reset": "Err1 and Err2 mean the unit is defective (factory service). Slide the emergency switch to 'Emergency' to keep it cooling meanwhile.",
           "codes": [
-            { "code": "Power LED flashes orange", "meaning": "Insufficient voltage / not ready", "ownerCheck": "Check/charge the battery, reseat the plug, check the 5A plug fuse and socket fuse." },
-            { "code": "Err1 / Err2", "meaning": "Device defective", "ownerCheck": "Service only — call us. Use the emergency switch to keep cooling meanwhile." }
+            {
+              "code": "Power LED flashes orange",
+              "meaning": "Insufficient voltage / not ready",
+              "check": "Battery, plug, 5 A plug fuse, socket fuse."
+            },
+            {
+              "code": "Err1 / Err2",
+              "meaning": "Device defective",
+              "check": "Defective: emergency switch to keep it cooling. Replace or return, not a field repair."
+            }
           ]
         }
       ]

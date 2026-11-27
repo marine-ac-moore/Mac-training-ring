@@ -1,16 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { getSafetyFor } from "@/lib/knowledge";
 import { useLang, useT } from "./LangProvider";
+
+const ACK_KEY = "macm_rules_ack";
+const listeners = new Set<() => void>();
+const subscribe = (fn: () => void): (() => void) => {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+};
+const readAck = (): boolean => {
+  try {
+    return localStorage.getItem(ACK_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
 
 export function SafetyGate(): React.ReactElement | null {
   const { lang } = useLang();
   const t = useT();
   const safety = getSafetyFor(lang);
 
-  // Shows on EVERY app entry — acceptance is per page load, not remembered.
-  const [accepted, setAccepted] = useState(false);
+  // Techs see the shop rules once per device; the full page stays under Shop rules.
+  // Server renders the gate, the client hides it once this device has accepted.
+  const accepted = useSyncExternalStore(subscribe, readAck, () => false);
+  const accept = (): void => {
+    try {
+      localStorage.setItem(ACK_KEY, "1");
+    } catch {
+      /* private window: shows again next load */
+    }
+    listeners.forEach((fn) => fn());
+  };
 
   useEffect(() => {
     if (!accepted) {
@@ -79,7 +102,7 @@ export function SafetyGate(): React.ReactElement | null {
 
           <button
             type="button"
-            onClick={() => setAccepted(true)}
+            onClick={accept}
             className="mt-6 w-full rounded-full bg-signal px-6 py-3.5 text-sm font-bold text-onaccent transition hover:brightness-105"
           >
             {t("gateAccept")}

@@ -27,9 +27,9 @@ const brand = Archivo_Black({
 });
 
 export const metadata: Metadata = {
-  title: "Marine A/C & Moore | Marine Air Conditioning & Refrigeration",
+  title: "MACM Tech Portal | Marine A/C & Moore",
   description:
-    "Marine A/C & Moore — your one-stop marine air conditioning and refrigeration company serving South Florida. Plain-language troubleshooting, fault codes, and 24/7 service.",
+    "Internal technician portal for Marine A/C & Moore: paperwork, training rig, apprentice program, troubleshooting and fault codes.",
 };
 
 export default function RootLayout({

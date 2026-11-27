@@ -5,7 +5,7 @@ import { getMeta } from "@/lib/knowledge";
 export const metadata: Metadata = {
   title: "Ask the Assistant | Marine A/C & Moore",
   description:
-    "Describe what your marine A/C is doing and get an instant, safety-first answer from the Marine A/C & Moore assistant.",
+    "Quick-reference assistant for MACM technicians: symptoms, fault codes, factory resets.",
 };
 
 export default async function AssistantPage({

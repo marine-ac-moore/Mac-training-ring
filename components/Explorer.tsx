@@ -182,8 +182,7 @@ export function Explorer(): React.ReactElement {
         <div ref={listRef} className="mt-5 space-y-3 scroll-mt-24">
           {filtered.length === 0 && (
             <p className="glass rounded-2xl border-dashed p-6 text-center text-sm text-muted">
-              No matches. Try a different word, or call us — we&rsquo;ll talk it
-              through.
+              No matches. Try a different word, or ask the Tech Assistant.
             </p>
           )}
 

@@ -8,8 +8,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function TechAssistantPage(): React.ReactElement {
+export default async function TechAssistantPage({ searchParams }: { searchParams: Promise<{ q?: string }> }): Promise<React.ReactElement> {
   const meta = getMeta();
+  const sp = await searchParams;
+  const initialQuestion = typeof sp.q === "string" ? sp.q : undefined;
   return (
     <main className="mx-auto max-w-2xl px-4 pb-24 pt-8">
       <header className="mb-5">
@@ -33,7 +35,7 @@ export default function TechAssistantPage(): React.ReactElement {
           </Link>
         </nav>
       </header>
-      <AiChat business={meta.business} phone={meta.phone} endpoint="/api/tech/chat" />
+      <AiChat business={meta.business} phone={meta.phone} endpoint="/api/tech/chat" initialQuestion={initialQuestion} />
     </main>
   );
 }

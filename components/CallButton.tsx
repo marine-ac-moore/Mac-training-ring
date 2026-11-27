@@ -44,7 +44,7 @@ export function CallButton({
           />
         </svg>
       </span>
-      <span>Call us</span>
+      <span>Call the shop</span>
     </a>
   );
 }

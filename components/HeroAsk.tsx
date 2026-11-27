@@ -17,7 +17,7 @@ export function HeroAsk(): React.ReactElement {
   function go(): void {
     const question = q.trim();
     router.push(
-      question ? `/assistant?q=${encodeURIComponent(question)}` : "/assistant",
+      question ? `/tech/assistant?q=${encodeURIComponent(question)}` : "/tech/assistant",
     );
   }
 

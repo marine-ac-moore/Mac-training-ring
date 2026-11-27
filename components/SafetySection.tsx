@@ -39,7 +39,7 @@ export function SafetySection(): React.ReactElement {
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-coral">
-              Safety first — always
+              Shop rules — every job
             </p>
             <h2
               id="safety-heading"
@@ -119,7 +119,7 @@ export function SafetySection(): React.ReactElement {
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-coral/30 bg-coral/6 p-6">
             <h3 className="mb-4 flex items-center gap-2 text-sm font-bold text-coral">
-              <span aria-hidden>🚫</span> Never attempt yourself
+              <span aria-hidden>🚫</span> Hard rules, even for a tech
             </h3>
             <ul className="space-y-2.5">
               {safety.doNotAttempt.map((item, i) => (
