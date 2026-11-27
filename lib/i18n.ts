@@ -56,7 +56,7 @@ const EN: Dict = {
   statControls: "controls covered",
   statCodes: "fault codes decoded",
   safeStripTitle: "Shop rules.",
-  safeStripBody: "Breaker off to open the box, meter to prove it, power on to troubleshoot. Seacock closed before raw-water work. Recover before you open a line.",
+  safeStripBody: "Breaker off, open the box, meter the block, dead checks, breaker on, troubleshoot it live. Seacock closed before raw-water work. Recover before you open a line.",
   safeStripCta: "Read the shop rules",
   toolsLabel: "Tech tools",
   toolsHeading: "Everything you need on the boat.",

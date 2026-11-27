@@ -8,27 +8,31 @@
     "generatedFrom": "2019–2026 field service history (3,642 analyzed jobs)",
     "totalJobs": 3642,
     "disclaimer": "Internal tech portal for Marine A/C & Moore. Procedures are the factory service methods plus what the shop has learned on 3,600 jobs. Not for customers.",
-    "safetyNote": "Breaker off to open the box, meter to prove it, power on to troubleshoot. Seacock closed before raw-water work. Recover before you open a line."
+    "safetyNote": "Breaker off. Open the box. Meter the terminal block. Dead checks. Breaker on, troubleshoot it live. Seacock closed before raw-water work. Recover before you open a line."
   },
   "safety": {
     "headline": "How we work: the shop rules",
     "intro": "This portal is for MACM technicians. You work on live equipment every day, so the rules here are the factory service procedures (Dometic, Cruisair, Marine Air, Webasto, Condaria, MABRU) plus what we have learned on 3,600 jobs. They are written so you can keep troubleshooting, not so you stop.",
-    "coreRule": "Breaker off to open the box, meter to prove it, then power back on to troubleshoot. You cannot diagnose a dead system. The factory procedure is to open the enclosure with the unit's own breaker off, verify with your meter, restore power, and take your readings live with one hand, insulated leads and dry feet. Never pull the shore cord as a routine step: it kills every unit on the boat, the battery chargers, and the readings you came for.",
+    "coreRule": "Breaker off. Open the box. Meter the terminal block before you touch anything. Do your dead checks. Breaker back on and troubleshoot it live. That is the factory procedure and the only way to read a running unit. Never pull the shore cord as a routine step: it kills every unit on the boat, the chargers, and the readings you came for.",
     "generalRules": [
-      "Open the box with the unit's own breaker off. Confirm zero volts L1 to L2, L1 to neutral and L1 to ground at the terminal block, then restore power for live readings. Lock or tag the breaker any time you walk away from an open box or have your hands on compressor terminals.",
-      "Discharge run and start capacitors through a 20 kΩ, 5 W resistor before you touch or test them. Never short them with a screwdriver.",
-      "Live readings: one hand in the box, insulated meter leads, clamp around one conductor only, stand on something dry. Volts with power on. Ohms, continuity and megohm only with power off and the component isolated.",
-      "Control OFF before you reach near a blower wheel or pump. Boards start the pump and blower on their own when they call, and a de-ice cycle can start the compressor while the display shows off.",
-      "Close the seacock before you open a strainer, pump or raw-water hose. Keep a plug or cap within reach. Reopen it and check the strainer lid seal before you start the unit.",
-      "Refrigerant: recover before you open a line, gauges and hoses rated for the refrigerant (R-410A: 800 psi gauge set), glasses and gloves, nitrogen flowing when you braze, no flame near an A2L charge. Vent nothing.",
-      "Ventilate engine rooms and lazarettes before you work in them, never with a generator or main running, and tell someone where you are if you work alone in one.",
-      "Jumpering a safety (HP, LP, flow, freeze) is a 60-second diagnostic test with you at the unit. It is never a fix and never left in place. Call Mr. Moore before you leave a unit running with any safety bypassed."
+      "Find the unit's own breaker at the panel and turn it off. Not sure which one it is? Open the box and meter first (step 3), then flip breakers until the block reads zero.",
+      "Open the box. Touch nothing yet.",
+      "Meter the terminal block: L1 to L2, L1 to neutral, L1 to ground. All zero. Still reading volts? Wrong breaker or a second feed (genset, inverter, second shore cord). Find it before you go further.",
+      "Discharge run and start capacitors through a 20 kΩ, 5 W resistor, never a screwdriver. Then the dead checks: ohm the compressor windings and megohm them to ground, check board connectors, terminal block torque and the ground.",
+      "Breaker on, hands out. Now the live checks: volts at the block under load, amps with the clamp on one conductor, board outputs to pump, fan and compressor. One hand in the box, insulated leads, dry feet.",
+      "Keypad OFF and breaker off again before you reach near a blower wheel or pump. The board starts them on its own, and a de-ice cycle can start the compressor while the display shows off.",
+      "Walking away from an open box, or hands on compressor terminals: lock or tag the breaker.",
+      "Seacock closed before you open a strainer, pump or raw-water hose. Plug within reach. Reopen it and check the strainer lid seal before start-up.",
+      "Refrigerant: recover before you open a line, gauges and hoses rated for the refrigerant (R-410A: 800 psi set), glasses and gloves, nitrogen flowing when you braze, no flame near an A2L charge. Vent nothing.",
+      "Ventilate engine rooms and lazarettes before you work in them, never with a generator or main running, and tell someone where you are.",
+      "Jumpering a safety (HP, LP, flow, freeze) is a 60-second test with you at the unit. Never a fix, never left in place. Call Mr. Moore before you leave a unit with any safety bypassed.",
+      "Before you close the box: ground checked, terminal block torqued, no wire nuts (crimp and heat-shrink per ABYC), and the readings written on the paperwork."
     ],
     "hazards": [
       {
         "title": "Shock",
         "level": "danger",
-        "warning": "115 and 230 V in a wet space. Breaker off to open the box, verify with the meter, power on to read. Capacitors hold a charge after power is off: discharge them through a resistor. Two hands in a live box makes you the path. Follow ABYC E-11: every AC circuit grounded, GFCI and ELCI trips are telling you something, find it instead of defeating it."
+        "warning": "115 and 230 V in a wet space. Breaker off, open the box, meter the block, then work. Capacitors hold a charge after the power is off: discharge them through a resistor. Two hands in a live box makes you the path. Follow ABYC E-11: every AC circuit grounded, and a GFCI or ELCI trip is telling you something, find it instead of defeating it."
       },
       {
         "title": "Refrigerant under pressure",
@@ -89,7 +93,7 @@
       "body": "Internal training and reference material for Marine A/C & Moore technicians, not for customers. Procedures follow the manufacturer service manuals in the shop knowledge base (Dometic, Cruisair, Marine Air, Webasto, Condaria, MABRU and others) and ABYC E-11. Where the shop's field experience differs from the book it is written that way on purpose, from the job records. When the manual and this page disagree, stop and ask Mr. Moore.",
       "attorneyNote": ""
     },
-    "acknowledgement": "I'm a MACM tech. I open boxes with the breaker off and prove it with the meter, work live with one hand, discharge caps, close the seacock before raw-water work, recover before I open a line, and call Mr. Moore before I leave any safety bypassed."
+    "acknowledgement": "I'm a MACM tech. Breaker off, open the box, meter the block, dead checks, breaker on, troubleshoot it live. I discharge caps, close the seacock before raw-water work, recover before I open a line, and I call Mr. Moore before I leave any safety bypassed."
   },
   "categories": [
     {
