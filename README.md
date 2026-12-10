@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MACM Tech Portal
 
-## Getting Started
+Internal web app for Marine A/C & Moore technicians: job paperwork, the Training Rig, the 12-month Apprentice Program, truck and shop inventory, boat photos, troubleshooting guides, fault codes and the shop rules. Not for customers.
 
-First, run the development server:
+## Run it on a new machine
+
+Needs Node 20 or newer and pnpm. Install pnpm once with `npm install -g pnpm` if it is missing.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/marine-ac-moore/Mac-training-ring.git
+cd Mac-training-ring
+pnpm install
+pnpm build
+pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Use a production build (`pnpm build` then `pnpm start`), never `next dev`, when techs will reach it over Tailscale.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The footer shows the build marker (`build LIVE-nn`) so you can tell which version is running.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What works anywhere, what needs the shop Mac
 
-## Learn More
+Everything in the portal runs from the repo alone: all pages, the Training Rig and its simulators, the Apprentice Program, troubleshooting, fault codes, inventory.
 
-To learn more about Next.js, take a look at the following resources:
+Three features depend on the shop Mac and degrade cleanly elsewhere:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Feature | Needs | Elsewhere |
+|---|---|---|
+| Tech Assistant and Ask AI | the `claude` CLI signed in on the machine (`CLAUDE_BIN` env var overrides the binary path) | Replies with an error message |
+| Paperwork filing to the calendar | Boogie-Bot's Google token at `~/Boogie-Bot/data/gcal_token.json` | Filing fails with a clear error; the form still works |
+| Boat photos and the manual knowledge base | the `MarineAC Team` NAS share mounted under `/Volumes` | NAS actions report "unmounted" and stop |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Runtime data
 
-## Deploy on Vercel
+Training-rig scores and apprentice worksheets save to `data/training-log.json` and `data/apprentice.json`. Both are git-ignored and created on first write, so each machine keeps its own. Copy those two files if you move the server.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Layout
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` routes. Customer-facing URLs (`/`, `/safety`, `/troubleshooting`, `/fault-codes`) are tech pages now; `/tech/*` is the portal.
+- `components/tech/training/` the Training Rig shell and keypads; `lib/training/` the simulation engines, unit catalog, faults and quizzes.
+- `lib/apprentice/` the Apprentice Program: `program.ts` outlines all 12 months, `month-NN.ts` holds a written month.
+- `data/` troubleshooting guides, fault codes, inventory. English is the source; the other language files are stale copies and not wired up.
+- `public/training/` unit photos and manual pages used by the rig.
+
+## On the shop Mac
+
+The live copy runs as the launchd service `com.marineac.guide-app` from `~/marineac-guide`. After pulling:
+
+```bash
+pnpm install && pnpm build && launchctl kickstart -k gui/$UID/com.marineac.guide-app
+```
