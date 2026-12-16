@@ -1,7 +1,7 @@
 /** Refrigeration tab controller: controls, gauges, schematic animation, explanations and the mystery-fault quiz. */
 import { REFRIGERANTS } from "./refrigerants";
 import { CHILLER_DEFAULTS, REF_DEFAULTS, RESTART_DELAY, initialRefState, makeRefEngine, refModel, refStep, resetTrip, type RefEngine, type RefModelOut, type RefParams, type RefState } from "./ref-model";
-import { REF_FAULTS, faultsFor, grade, resultHtml, type Fault } from "./faults";
+import { REF_FAULTS, faultsFor, grade, resultHtml, type Fault, forKind } from "./faults";
 import { REF_CASES } from "./cases";
 import { refSpec } from "./sim-spec";
 import { meterLabel, refSvg } from "./svg";
@@ -407,7 +407,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
 
   function newQuiz(): void {
     const ps = pool().filter((x) => x.id !== lastQuizId);
-    const f = ps[Math.floor(Math.random() * ps.length)];
+    const f = forKind(ps[Math.floor(Math.random() * ps.length)], kind);
     lastQuizId = f.id;
     quiz = { f, answered: false };
     resetInto(rp, defaults, { refrig: rp.refrig, metering: rp.metering }, f.set, { power: false, hold: false });

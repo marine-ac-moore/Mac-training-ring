@@ -21,6 +21,20 @@ export interface Fault<P> {
   fix?: string;
   /** Roughly how many jobs like this are in our 2019–2026 calendar */
   jobs?: number;
+  /** Complaint / case-file wording for other system types when the job was on a different kind of unit */
+  byKind?: Partial<Record<SystemKind, KindText>>;
+}
+
+export interface KindText {
+  c?: string;
+  found?: string[];
+  fix?: string;
+}
+
+/** The case as it should read on this kind of unit. */
+export function forKind<P>(f: Fault<P>, kind: SystemKind): Fault<P> {
+  const k = f.byKind?.[kind];
+  return k ? { ...f, ...k } : f;
 }
 
 const REF_AIR: SystemKind[] = ["sc", "dx"];

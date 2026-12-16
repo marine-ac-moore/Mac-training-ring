@@ -14,6 +14,21 @@ import type { SystemKind } from "./types";
 const SC_DX: SystemKind[] = ["sc", "dx"];
 const ALL_REF: SystemKind[] = ["sc", "dx", "chiller"];
 
+/** Same jobs, worded for a self-contained or split unit instead of the chiller they were logged on. */
+const SC_SHELLS = {
+  c: "Unit shutting down on HPF. Strainer was just cleaned by the crew.",
+  found: ["Found unit shutting down on high pressure fault", "Strainer clean, overboard stream still weak", "Found thru-hull slightly restricted, cleared with nitrogen", "Found shells in the inlet hose between the thru-hull and the pump", "Replaced the hose section, flushed the unit"],
+  fix: "Nitrogen-cleared the thru-hull, replaced the shelled inlet hose, flushed. Recommended a diver check the scoop.",
+};
+const SC_CAP_OIL = {
+  c: "Salon unit shows compressor on but it isn't running. There's oil in the electric box.",
+  found: ["Found salon unit with a blown run cap, electric box covered in oil", "SmartStart showing low-voltage fault"],
+};
+const SC_BURNT = {
+  c: "Master stateroom unit tripping its breaker and there's a burnt smell in the electric box.",
+  found: ["Found unit tripping breaker", "Found wiring burnt and touching the electric box"],
+};
+
 /** Water-side causes look the same on the gauges; any of them counts as the right direction. */
 const WATER_SIDE = ["Clogged seawater strainer", "Thru-hull / inlet hose restricted", "Worn impeller / tired seawater pump", "Seawater pump air-locked", "Scaled / fouled seawater coil"];
 
@@ -31,6 +46,9 @@ export const REF_CASES: readonly Fault<RefParams>[] = [
     teach: "Clean strainer, still no stream: the restriction is upstream of it. Nitrogen the thru-hull and the inlet hose; shells love the hose from the manifold.",
     found: ["Found chiller shutting down on high pressure fault", "Found thru-hull slightly restricted, cleared with nitrogen", "Found shells in hoses from SW manifold to chiller plant", "Removed both manifolds and cleaned", "Flushed chiller and hoses"],
     fix: "Nitrogen-cleared the thru-hull, cleaned manifolds, flushed. Recommended a diver check the scoop.",
+    byKind: {
+      sc: SC_SHELLS, dx: SC_SHELLS,
+    },
   },
   {
     id: "c-impeller", kinds: ALL_REF, set: { impeller: 80 }, ans: "Worn impeller / tired seawater pump", accept: WATER_SIDE, jobs: 165,
@@ -225,6 +243,7 @@ export const ELEC_CASES: readonly Fault<ElecParams>[] = [
     teach: "A blown cap leaves oil everywhere; the soft-start then throws low-voltage or cycle faults because the motor never gets going.",
     found: ["Found chiller 2 with a blown run cap, control box covered in oil", "SmartStart showing low-voltage fault"],
     fix: "Replaced the run cap, cleaned the box, SmartStart cleared after restart.",
+    byKind: { sc: SC_CAP_OIL, dx: SC_CAP_OIL },
   },
   {
     id: "e-burnt-lead", kinds: ELEC_ALL, set: { compWireOff: true }, ans: "Compressor lead burnt off / off the terminal", jobs: 80,
@@ -267,6 +286,7 @@ export const ELEC_CASES: readonly Fault<ElecParams>[] = [
     teach: "Big voltage drop under load turns into heat at the bad connection. Look for discolored terminals and melted insulation.",
     found: ["Found chiller 3 tripping breaker", "Found wiring burnt and touching the control box"],
     fix: "Replaced the burnt wiring and connectors, re-terminated.",
+    byKind: { sc: SC_BURNT, dx: SC_BURNT },
   },
   {
     id: "e-grounded", kinds: ELEC_ALL, set: { grounded: true }, ans: "Winding shorted to case", jobs: 30,

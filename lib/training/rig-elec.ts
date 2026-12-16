@@ -1,6 +1,6 @@
 /** Electrical tab controller: wiring animation, the virtual meter with safety strikes, explanations and quiz. */
 import { ELEC_DEFAULTS, MEASUREMENTS, canReversePolarity, elecStep, initialElecState, measLabel, measure, type ElecParams, type ElecState } from "./elec-model";
-import { ELEC_FAULTS, faultsFor, grade, resultHtml, type Fault } from "./faults";
+import { ELEC_FAULTS, faultsFor, grade, resultHtml, type Fault, forKind } from "./faults";
 import { choiceBox } from "./quiz-ui";
 import { ELEC_CASES } from "./cases";
 import { elecSpec, type ElecSpec } from "./sim-spec";
@@ -239,7 +239,7 @@ export function createElecSection(ctx: SectionCtx): ElecSection {
 
   function newQuiz(): void {
     const ps = pool().filter((x) => x.id !== lastQuizId);
-    const f = ps[Math.floor(Math.random() * ps.length)];
+    const f = forKind(ps[Math.floor(Math.random() * ps.length)], unit.kind);
     lastQuizId = f.id;
     quiz = { f, answered: false, strikes: 0 };
     resetInto(ep, ELEC_DEFAULTS, f.set, { hold: false });
