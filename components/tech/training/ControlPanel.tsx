@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ADAPTERS, BOARDS, KEYPADS, PUMP_RELAYS, boardsFor, checkConnection, findBoard, findKeypad, findPumpRelay, keypadsFor, type Diagram, type UnitKind, type Vintage } from "@/lib/training/controls";
+import { ADAPTERS, BOARDS, KEYPADS, PUMP_RELAYS, boardsFor, checkConnection, findBoard, findKeypad, findPumpRelay, keypadsFor, type UnitKind, type Vintage } from "@/lib/training/controls";
 import { bus, type PumpRelayFault } from "@/lib/training/control-bus";
 import { Keypad } from "./Keypad";
+import { Gallery } from "./Gallery";
+import { CONTROL_PAGES, partsPage } from "@/lib/training/parts";
 
 interface ControlPanelProps {
   /** Kind of unit on the bench: decides which boards and keypads are offered */
@@ -44,36 +46,6 @@ function PlugJack({ fits, keypadPins, jackPins }: { fits: boolean; keypadPins: n
       {pins(jackPins, 148 + (8 - jackPins) * 2.5, 20, "var(--text-muted)")}
       <text x={166} y={58} textAnchor="middle" fontSize={9} fill="var(--text-muted)">{jackPins}-pin jack on board</text>
     </svg>
-  );
-}
-
-function Gallery({ diagrams, title }: { diagrams: Diagram[]; title: string }): React.ReactElement | null {
-  const [open, setOpen] = useState<Diagram | null>(null);
-  if (!diagrams.length) return null;
-  return (
-    <div>
-      <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted">{title}</p>
-      <div className="flex gap-2 overflow-x-auto pb-1">
-        {diagrams.map((d) => (
-          <button key={d.src} type="button" onClick={() => setOpen(d)} className="shrink-0 overflow-hidden rounded-md border border-line bg-white" title={d.caption}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- rendered manual page */}
-            <img src={d.src} alt={d.caption} className="h-24 w-32 object-cover object-top" loading="lazy" />
-          </button>
-        ))}
-      </div>
-      {open && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3" onClick={() => setOpen(null)}>
-          <div className="max-h-full max-w-5xl overflow-auto rounded-lg bg-white" onClick={(e) => e.stopPropagation()}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- rendered manual page */}
-            <img src={open.src} alt={open.caption} className="block max-w-full" />
-            <div className="flex items-center justify-between gap-3 border-t border-line px-3 py-2 text-xs text-[#222]">
-              <span>{open.caption}</span>
-              <button type="button" className="rounded border border-[#999] px-2 py-0.5 font-semibold" onClick={() => setOpen(null)}>Close</button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
   );
 }
 
@@ -180,6 +152,7 @@ export function ControlPanel({ kind, boardId, keypadId, adapterId, pumpRelayId, 
           <div className="mt-3 grid gap-3">
             <Gallery diagrams={board.diagrams} title={`${board.short} — board layout and wiring`} />
             <Gallery diagrams={keypad.diagrams} title={`${keypad.name} — pages`} />
+            <Gallery diagrams={CONTROL_PAGES.flatMap((n) => partsPage(n)?.images ?? [])} title="2026 parts guide — cabin controls, chilled-water and mechanical controls, upgrade kits, cables and sensors" wide />
           </div>
         </div>
 

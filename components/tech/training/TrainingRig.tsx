@@ -8,6 +8,7 @@ import { UnitVisual } from "./UnitVisual";
 import { SpecPlate } from "./SpecPlate";
 import { ControlPanel } from "./ControlPanel";
 import { AccessoryPanel } from "./AccessoryPanel";
+import { PartsBreakdown } from "./PartsBreakdown";
 import { boardsFor, defaultControls, findBoard, findKeypad, keypadsFor } from "@/lib/training/controls";
 import { mountRig, type RigHandle } from "@/lib/training/rig";
 import { DEFAULT_UNIT_ID, UNITS, brandsForKind, findUnit, unitsFor } from "@/lib/training/units";
@@ -113,6 +114,7 @@ export function TrainingRig(): React.ReactElement {
         <UnitVisual unit={unit} />
       </section>
       <SpecPlate unit={unit} voltageIndex={voltageIndex} />
+      <PartsBreakdown unit={unit} />
       <section aria-label="Control box">
         <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-aqua">Control box, keypad and pump relay</p>
         <ControlPanel kind={unit.kind} boardId={boardId} keypadId={keypadId} adapterId={adapterId} pumpRelayId={pumpRelayId} onBoard={onBoard} onKeypad={onKeypad} onAdapter={setAdapterId} onPumpRelay={setPumpRelayId} />

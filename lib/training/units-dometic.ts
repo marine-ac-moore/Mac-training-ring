@@ -167,12 +167,49 @@ export const DOMETIC_2026_UNITS: readonly UnitModel[] = [
     "The Low-Profile unit's evaporator side on its own: 7.5 in coil height, two tangential blowers, 230 V 50/60 Hz, 0.62 A, 5 A breaker max, 19 lb. Pairs with Emerald R-410A condensers; Dometic also lists it for R-22 / R-417A condensers.",
     "Same 8 in height class as the DLU16, so it goes where nothing else fits: flybridge dash, cockpit console.",
   ], "dometic.com EDLE16-230V product data + Low-Profile leaflet", true, "7.5 H (coil) × 22.2 W × 11.2 D in", { src: "/training/dlu.jpg", credit: "Dometic Low-Profile leaflet (DLU / EDLE)" }),
-  evap("dometic-tve12", "TVE TurboVap evaporator (115 V)", "TVE12 410A 115V 6MR", 12000, [B(115, 60, 1.2, 5)], [
-    "Square-chassis TurboVap for tight spaces, 4K–16K, 115 V. Works with Emerald R-410A condensing units; listed as TVE4 (4 in ring) through TVE16.",
-    "Duct and grille minimums from the split IOM: TVE12 6 in duct, 140 in² return, 70 in² supply (TVE16: 7 in, 168 / 84 in²).",
-    "Quick-start sheet L-2699: grommet into the mounting leg, rotate the blower on its hose clamp, hose barb in the aft-facing drain (3 wraps of tape, 1 turn past finger tight), plug the other drain.",
-    "Blower amps are typical for the size.",
-  ], "Dometic TurboVap quick-start L-2699 + split IOM 4445104464 duct table", false),
+  ...([
+    ["TVE8", 8000, 1.56, 0.83, 5, "11.4 H × 12.3 W × 9.4 D in · 12–12.25 lb", "5 in duct, 80 in² return, 48 in² supply"],
+    ["TVE12", 12000, 1.14, 0.61, 6, "12.6 H × 14.3 W × 10.4 D in · 17.5 lb", "6 in duct, 130 in² return, 70 in² supply"],
+    ["TVE16", 16000, 1.61, 0.78, 7, "13.6 H × 14.3 W × 11.6 D in · 20.5–21 lb", "7 in duct, 160 in² return, 81 in² supply"],
+  ] as const).map(([model, btu, a115, a230, duct, dims, grille]): UnitModel => evap(`dometic-${model.toLowerCase()}`, "TVE Emerald TurboVap evaporator", `${model} (115 V or 230 V)`, btu, [B(115, 60, a115, 5), B(230, 60, a230, 5)], [
+    `Square-chassis TurboVap for Emerald R-410A condensers; the range is TVE4, 6, 8, 10, 12 and 16 (4,000–16,000 BTU/h), each in 115 V or 230 V. ${grille}. Minimum ${duct} in duct.`,
+    "Composite 'positive-flow' drain pan with anti-slosh channels, vibration-isolation mounts, blower rotates 270° on one screw. Model code adds -115V or -230V; the ring size is in the item description (TVE12 410A 115V 6MR = 6 in ring).",
+    "Quick-start sheet L-2699: grommet into the mounting leg, rotate the blower on its hose clamp, hose barb in the aft-facing drain (3 wraps of tape, 1 turn past finger tight), plug the other drain. Wiring: orange L1, white L2/N, green ground.",
+    "Smaller sizes from the same sheet: TVE4 and TVE6 0.82 A at 115 V / 0.41 A at 230 V (4 in duct), TVE10 1.14 / 0.61 A (6 in duct). All 5 A max breaker.",
+  ], "Dometic Emerald TurboVap R-410A leaflet (technical data table) + L-2699 + split IOM 4445104464", true, dims, { src: "/training/tve.jpg", credit: "Dometic Emerald TurboVap leaflet" })),
+
+  /* ---------------- Emerald Titanium DEGX / DEUX condensing units ---------------- */
+  ...([
+    ["DEGX12", 12000, [V(115, 60, 6.6, 9.1, 0, 50.5, 30), V(230, 60, 3.2, 4.4, 0, 26.7, 15)], "13 H × 13.3 W × 13.3 D in (15.1 with e-box) · 47 lb", "1/4 in discharge, 3/8 in suction, 5/8 in seawater", 4.5],
+    ["DEGX16", 16000, [V(115, 60, 8.7, 11.8, 0, 61, 40), V(230, 60, 4.7, 6.2, 0, 26.9, 20)], "14.1 H × 13.3 W × 13.3 D in (15.1 with e-box) · 49 lb", "1/4 in discharge, 1/2 in suction, 5/8 in seawater", 5],
+    ["DEUX36", 36000, [V(230, 60, 8.9, 13.2, 0, 96.7, 50), { v: 240, hz: 50, phase: 1, fla: 9.9, flaHeat: 13, lra: 97, breaker: 60 }, V(230, 60, 6.3, 8.3, 0, 71, 35, 3), V(460, 60, 3.3, 4.2, 0, 45, 20, 3), V(380, 50, 3.3, 4.2, 0, 38, 15, 3)], "18 H × 16 W × 16 D in (18.8 with e-box) · 115 lb", "3/8 in discharge, 3/4 in suction, 3/4 in seawater", 9],
+    ["DEUX72", 72000, [V(230, 60, 16.6, 24, 0, 145, 100), { v: 220, hz: 50, phase: 1, fla: 21.5, flaHeat: 29.1, lra: 130, breaker: 100 }, V(230, 60, 11.2, 14.8, 0, 120, 60, 3), V(380, 50, 7.1, 8.8, 0, 87, 40, 3), V(460, 60, 5.94, 7.4, 0, 70, 30, 3)], "20 H × 16 W × 16 D in (18.8 with e-box) · 183 lb", "3/8 in discharge, 3/4 in suction, 5/8 in seawater", 18],
+  ] as const).map(([model, btu, volts, dims, conn, gpm]): UnitModel => ({
+    id: `dometic-${model.toLowerCase()}`,
+    kind: "dx",
+    brand: "Dometic",
+    family: "Emerald Titanium condensing unit (DEGX / DEUX)",
+    model: `${model} condensing unit`,
+    btu,
+    voltages: volts.map((x) => ({ ...x })),
+    refrigerant: "410A",
+    metering: "txv",
+    compressor: btu >= 24000 ? "scroll" : "rotary",
+    controls: ["DGLC board", "VMD 2.6", "Elite", "Smart Touch", "Passport I/O"],
+    pumpGpm: gpm,
+    notes: [
+      `Current Emerald: DEGX 6–16K is dual frequency (115 V units run 100–120 V 50/60 Hz, 230 V units 200–240 V 50/60 Hz); DEUX 24–72K is 50 OR 60 Hz per the plate, never both. ${conn}, cupronickel seawater tube.`,
+      "Square chassis: reversing valve, pressure switches and service ports up top for access from any side; built-in liquid-line filter drier; electric box removes and mounts up to 5 ft away; composite drain pan with two large drains.",
+      "Model code: DEG12-410 2371 = 230 V 50/60 Hz 1Ø; DEU24-410 2361 = 230 V 60 Hz 1Ø, -2251 = 220–240 V 50 Hz. Feeds one or two evaporators (TVE, EBE, EBLE, EDLE) whose total matches the condenser.",
+      "TXV system: charge by the table (factory charge covers 15 ft of lineset: 6–10K 14 oz, 12–16K 17 oz, 24K 42 oz, 30K 46 oz, 36K 50 oz, 48K 64 oz) or by subcooling, 1–4 °F at the base valve. Never by superheat.",
+      btu >= 24000 ? "Scroll compressor: three-phase rotation must be right (reversed = noisy, no pumping, high amps). Single-phase 72K pulls 24 A in heat on 230 V; check breaker and wire before condemning anything." : "Rotary compressor, same LRA class as the GTX of the same size, so the SmartStart III bands apply.",
+    ],
+    source: "Dometic Emerald Titanium leaflet 2023 (specifications table) + MVAC split IOM 4445104464 INT24 2024-09",
+    verified: true,
+    visual: { layout: "dx-split", titanium: true, eboxRemote: true, compositePan: true },
+    dims,
+    photo: { src: "/training/degx.jpg", credit: "Dometic Emerald Titanium leaflet 2023" },
+  })),
 
   /* ---------------- chillers: MCGX / VARCX ---------------- */
   {

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { EDC_NOTES, PUMPS, PUMP_RULES, R454B_RULES, SOFT_STARTS, SOFT_START_RULES, softStartFor } from "@/lib/training/accessories";
 import type { UnitModel } from "@/lib/training/types";
+import { Gallery } from "./Gallery";
+import { PUMP_PAGES, partsPage } from "@/lib/training/parts";
 
 interface AccessoryPanelProps {
   unit: UnitModel;
@@ -89,6 +91,7 @@ function PumpsTab({ unit }: { unit: UnitModel }): React.ReactElement {
         </table>
       </div>
       <div className="mt-3"><Rules items={PUMP_RULES} /></div>
+      <div className="mt-3"><Gallery diagrams={PUMP_PAGES.flatMap((n) => partsPage(n)?.images ?? [])} title="2026 parts guide — pumps, pump packages, wear kits, thru-hulls" wide /></div>
       <figure className="mt-3 overflow-hidden rounded-xl border border-line-strong bg-white">
         {/* eslint-disable-next-line @next/next/no-img-element -- factory leaflet */}
         <img src="/training/magdrive.jpg" alt="Dometic MagDrive pump leaflet" className="mx-auto block max-h-64 object-contain" />
