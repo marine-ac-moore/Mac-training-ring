@@ -40,7 +40,7 @@ export const REFRIGERANTS: Record<RefKey, RefrigerantSpec> = {
     dOff: 0,
     pt: [[-40, 8.6], [-30, 15.1], [-20, 23], [-10, 32.4], [0, 43.5], [10, 56.5], [20, 71.6], [30, 89], [40, 108.9], [50, 131.5], [60, 157.1], [70, 185.8], [80, 217.9], [90, 253.6], [100, 293.1], [110, 336.7], [120, 384.6], [130, 437.1], [140, 494.5], [150, 557], [160, 625]],
     sw: { hpOpen: 575, hpClose: 425, lpOpen: 55, lpClose: 85, note: "R-454B runs a little below R-410A; switch settings typical, verify on the unit." },
-    info: "R-454B is an A2L (mildly flammable) refrigerant used in newer units such as the GVTX. Pressures run a little below R-410A. It has a small temperature glide, so charge it as liquid. Use A2L-rated recovery equipment and tools, and keep ignition sources away.",
+    info: "R-454B is the A2L (mildly flammable, GWP 466) refrigerant in Dometic's G-series: GT, GTX, GVTX and TX. Pressures run a little below R-410A and there is a small glide, so charge it as liquid, by weight from the plate. A2L-rated recovery machine and tank, electronic leak detector calibrated for A2L, no halide torch, no ignition sources, only factory-specified arcing parts. It is not a retrofit: an R-410A unit stays on R-410A.",
   },
   "32": {
     key: "32",

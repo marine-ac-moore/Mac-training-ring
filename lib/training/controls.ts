@@ -247,7 +247,7 @@ export const BOARDS: readonly Board[] = [
     maker: "Dometic",
     years: "2023 – present ('DOC' board, full launch Jan 2025)",
     parts: ["223100511 board", "223110203 network daughter board", "290342611 N2K adapter", "222000265 legacy-to-VMD cable kit"],
-    ports: [{ type: "rj45-8", label: "MA display (Passport I/O, Elite, Smart Touch, CapTouch)" }, { type: "rj45-8", label: "Temperature probe" }, { type: "rj45-8", label: "VMD2.5 (new cable)" }],
+    ports: [{ type: "rj45-8", label: "MA display (Passport I/O, Elite, Smart Touch, CapTouch)" }, { type: "rj45-8", label: "Temperature probe" }, { type: "rj45-8", label: "CAN jack: VMD2.5 / VMD2.6 (shielded CAT-6, new cable)" }],
     compressorSwitch: "onboard-relay",
     switchNote: "Relays on the board; expansion slot for the NMEA 2000 / Scheiber / AirNet network card.",
     pumpOutput: "Pump relay on the board",
@@ -260,6 +260,7 @@ export const BOARDS: readonly Board[] = [
       "Elite C39 (Aug 2019), Smart Touch A28, Passport I/O B30, CapTouch 47 (Oct 2021), VMD2.5 v1 (Mar 2023). VMD2.5 is required for network and Zoning over N2K.",
       "Expansion card: both jumpers on for 12 V DC to Scheiber / legacy AirNet, off for NMEA 2000 (it brings its own 12 V); termination jumper at the end of the bus; dip switches set the protocol.",
       "CapTouch and SMXII phased out Q4 2025. Elite and Smart Touch stay cable-compatible; moving to VMD2.5 means a cable change.",
+      "2025–2026: every GT and GTX ships on a DGLC (model suffix 'DGLC'), as do the AU air handlers. VMD2.6 (Oct 2026) plugs into the CAN jack and pairs over Bluetooth with the Dometic Marine Service app, which updates the display AND the board firmware in one go: unit off, power on, nothing unplugged until it finishes.",
     ],
     diagrams: [
       D("dglc-layout", "DGLC quick reference: jacks, jumpers, terminals"),
@@ -413,6 +414,29 @@ export const KEYPADS: readonly Keypad[] = [
     faultWords: FW_TOUCH, nativeBoards: ["dglc"], quirks: [{ boards: ["passportio", "unity"], effect: "nocomms", text: "VMD2.5 is built for the DGLC board and its own cable (298100100). It is not a drop-in on a Passport I/O or U-board." }],
     notes: ["Touch screen, ECO mode, scheduling, detailed status screens. Required for network / Zoning over N2K.", "Part 222000267. Converting from a legacy control uses the 222000265 cable kit (6-pin to VMD, 8-pin to VMD, 8-pin with sensor)."],
     diagrams: [D("vmd-connect", "VMD2.5 connection"), D("vmd-wiring", "VMD2.5 wiring"), D("dglc-adapters", "Legacy to VMD cable kit 222000265")], source: "VMD 2.5 manual, DGLC notice 2024-12-05" },
+  { id: "vmd26", photo: "/training/keypads/vmd26.jpg", name: "VMD2.6 display (Service App)", maker: "Dometic", years: "Oct 2026 – present", connector: "rj45-8", style: "vmd", buttons: ["touch"],
+    faultWords: { HPF: "High Discharge Pressure", LPF: "Low Suction Pressure", LAC: "AC Low Voltage", ASF: "Return Air Sensor Failure", FIL: "Filter", PLF: "Low Suction Pressure" }, nativeBoards: ["dglc"],
+    quirks: [{ boards: ["passportio", "unity"], effect: "nocomms", text: "VMD2.6 is for GVTX-series and DGLC units (GTX, GT, AU) only. It plugs into the CAN jack with a shielded CAT-6 RJ45 cable; a legacy MA or CA cable needs the adapter kit, and it is not a drop-in on a Passport I/O or U-board." }],
+    notes: [
+      "2.4 in touch LCD, part 9630002167, 12 V from the board, 75 ft max cable. Fits the VMD2.5 cutout (1.81 × 2.9 in), Vimar Eikon and Eikon Evo bezels. A 25 ft cable ships with GVTX units; everything else buys the cable.",
+      "Bluetooth to the Dometic Marine Service app (App Store / Play, dealer login): updates display + control firmware, commissioning data, performance logs. Do not run the unit, pull power or unplug a cable during an update.",
+      "Parameters techs touch: Set Point Differential 1–3 °F (default 1), Staging Delay 5–135 s (default 15, stagger multiple units by 5 s), Low Voltage Monitor 75–240 V (off by default), Pump Operate Mode continuous / cycled, Aux Electric Heat (replaces reverse cycle, not supplementary), Filter Hours, Memorize / Recall / Recall Defaults. GVTX only: Eco and Quiet modes, discharge / suction pressure offsets ±47 psi.",
+      "Troubleshoot menu: Fault History (only a tech can reset it) and System Status, which shows Limit Mode when the unit is slowing itself for high seawater temp or load; a Limit Mode alarm posts after an hour.",
+      "Clear-text faults: High Discharge Pressure, Low Suction Pressure, Compressor Start Failure, Low Superheat, Low Suction Temperature, Clock Board, AC Low / High Voltage, Communication Loss (add a ferrite, keep the cable away from power wires), Overcurrent, High VFD Temperature (clear the heatsink airflow), Fan Fault, Low Refrigerant, Return Air / Suction Temp Sensor, Discharge Pressure Transducer.",
+      "Networking (NMEA 2000 / CAN digital switching) needs the DGLC network daughter board; GVTX has it standard. Up to 64 zone/areas: units in a zone share set point, mode and power, and the shown return air is the median. Auto Instance on by default; duplicate instance numbers = comm errors.",
+      "Lock Setting puts a 4-digit PIN on System, Parameter and Scheduler. Screen can show the logo, a plain temperature or black; the button-cell battery keeps the clock.",
+    ],
+    diagrams: [D("vmd-connect", "VMD2.5 / 2.6 connection (same cutout and CAN jack)"), D("dglc-adapters", "Legacy to VMD cable kit 222000265")], source: "Dometic VMD2.6 IOM 4445105349 MARINE24 2026-10 + VMD 2.6 leaflet (NAS: Manuals/Dometic website Dec 2026)" },
+  { id: "smarttouch-eikon", photo: "/training/keypads/smarttouch-eikon.jpg", name: "Smart Touch Eikon cabin control", maker: "Dometic", years: "2025 – present (Vimar Eikon frame)", connector: "rj45-8", style: "smarttouch", buttons: ["touch"],
+    faultWords: FW_TOUCH, nativeBoards: ["passportio", "unity", "dglc"], quirks: [{ boards: ["dglc"], effect: "nocomms", text: "DGLC needs Smart Touch firmware A28 or newer; the Eikon version ships A29+." }],
+    notes: [
+      "Same Smart Touch electronics in the Vimar Eikon bezel (SKU 9600003187, 109 × 73 × 35 mm): icon-and-menu interface, personalized home screen, interactive start-up / troubleshooting / help screens. 2025 IOM: 22 programmable parameters, DX and chilled-water modes (CW needs the water-inlet sensor), dehumidification mode, de-icing, CAN-bus, no battery to lose settings.",
+      "Failsafe levels: firmware A29 and newer has two (Faults Not Detected, which auto-reverts to full detection after 5 min for a fresh start-up, and Faults Detected and Displayed with Lockout). Lockout comes after four consecutive HP, LP or high-condenser-water faults; clear it with the power icon off then on.",
+      "Low Voltage Monitor (off by default): 95–120 V on a 115 V supply, 195–240 V on 230 V. Below the setting it shows LO AC and will not start the compressor; five minutes below it while running shuts the unit down until the voltage comes back.",
+      "Troubleshooting from the 2025 manual: '999' or '---' = display-cable contact or an incompatible board (older boards vs newer displays and the reverse); factory reset = power off, unplug display, power on 20 s, off, plug in, on (parameters go back to default). Temperature off by more than 50 °F = JP5 jumper for the sensor type (RJ11 4-pin 3K vs RJ12 6-pin 10K), under 50 °F = calibration parameter 4.",
+      "Optional sensors: outside air, inside air, room temp / RH combo, seawater low-limit (DX), pump sentry water sensor (DX), water inlet (required for CW). Display and sensor cables max 75 ft.",
+    ],
+    diagrams: [D("controls-overview", "Digital cabin controls overview: Passport I/O, Elite, CapTouch, Smart Touch")], source: "Dometic Smart Touch IOM 4445104356 GLOBAL24 2025-02 + Smart Touch leaflet + dometic.com Eikon listing (NAS: Manuals/Dometic website Dec 2026)" },
   { id: "idea", photo: "/training/diagrams/idea-board.jpg", name: "IDEA touchscreen (TBS7/TBS8)", maker: "Condaria", years: "2018 – present", connector: "idea-bus", style: "idea", buttons: ["touch"],
     faultWords: FW_IDEA, nativeBoards: ["idea"], quirks: [],
     notes: ["Condaria fan-coil touchscreen on its own bus; only the IDEA master board speaks to it. Parameters P02–P24; alarms PE2/PE4/SE2/SE4."],
@@ -426,7 +450,7 @@ export const KEYPADS: readonly Keypad[] = [
 
 export const ADAPTERS: readonly Adapter[] = [
   { id: "easycruise", name: "Micro Air EasyCruise adapter", from: "rj11-6", to: "rj45-8", boards: ["dglc"], note: "Plugs into the Marine Air 8-pin port on a DGLC; the Cruisair RJ11 6-pin display cable plugs into it, and the keypad runs the unit. About $325 in our history." },
-  { id: "vmdkit", name: "Dometic 222000265 legacy-to-VMD cable kit", from: "rj11-6", to: "rj45-8", boards: ["dglc"], note: "Keeps the existing 6-pin or 8-pin cable in the wall and ends it at a VMD2.5 display (not at the old keypad)." },
+  { id: "vmdkit", name: "Dometic 222000265 legacy-to-VMD cable kit", from: "rj11-6", to: "rj45-8", boards: ["dglc"], note: "Keeps the existing 6-pin or 8-pin cable in the wall and ends it at a VMD2.5 or VMD2.6 display (not at the old keypad). The 2.6 manual calls these the legacy MA / CA adapter kits." },
   { id: "cxpmod", name: "CXP cable modification (Carduff SMXir)", from: "rj11-6", to: "rj11-6", boards: ["unity"], note: "Strip the CXP cable, solder the blue wire to the bare drain wire, tape it. Makes a 2002–2005 Carduff SMXir talk to a U-board." },
 ];
 
@@ -499,7 +523,8 @@ export const keypadsFor = (kind: UnitKind): Keypad[] => KEYPADS.filter((k) => (k
 
 /** A sensible default control box for a catalog unit (`controls` = the unit's listed control systems). */
 export function defaultControls(brand: string, kind: string, controls: readonly string[] = []): { board: string; keypad: string } {
-  if (brand === "Condaria / SeaStar") return { board: "idea", keypad: "idea" };
+  if (brand === "Condaria / SeaStar" || controls.some((c) => /IDEA/i.test(c))) return { board: "idea", keypad: "idea" };
+  if (controls.some((c) => /VMD 2\.6/i.test(c))) return { board: "dglc", keypad: "vmd26" };
   if (kind === "chiller" && (controls.some((c) => /TWLC/i.test(c)) || brand === "Cruisair")) return { board: "twlc", keypad: "twlc" };
   if (brand === "Cruisair") return { board: "a288", keypad: "smxir" };
   if (brand === "Marine Air") return { board: "passportio", keypad: "passportio" };

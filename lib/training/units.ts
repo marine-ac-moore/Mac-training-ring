@@ -5,6 +5,7 @@
  * Everything else is a typical figure and the plate wins on the boat.
  */
 import type { Brand, SystemKind, SystemType, UnitModel, VoltageSpec } from "./types";
+import { DOMETIC_2026_UNITS } from "./units-dometic";
 
 export const SYSTEM_TYPES: readonly SystemType[] = [
   {
@@ -34,7 +35,7 @@ export const SYSTEM_TYPES: readonly SystemType[] = [
 ];
 
 export const BRANDS: readonly Brand[] = [
-  { id: "dometic", name: "Dometic", blurb: "Current Dometic Marine lines (Turbo, GVTX, EnviroComfort, Emerald, DuraSea, VARC, MCG, AT/ABL)." },
+  { id: "dometic", name: "Dometic", blurb: "Current Dometic Marine lines: GT / GTX (R-454B), GVTX, Turbo DTU, ECD, DLU, Emerald / DEGX / DEUX splits with EBE / EBLE / EDLE / TVE evaporators, VARCX / MCGX chillers, AT / ATL / ATV / ABL / AU air handlers, Fan Coil AP." },
   { id: "marineair", name: "Marine Air", blurb: "Legacy Marine Air Systems names — same hardware as today's Dometic lines." },
   { id: "cruisair", name: "Cruisair", blurb: "Legacy Cruisair names (Stowaway, R-series, MTC chillers, SMX / Q-Logic controls)." },
   { id: "webasto", name: "Webasto", blurb: "FCF Platinum self-contained units. Specs here are typical; use the plate." },
@@ -298,6 +299,7 @@ export const UNITS: readonly UnitModel[] = [
       "Factory charge covers the condenser plus 15 ft of lineset: 17 oz, add 0.23 oz per extra foot of 1/4 in liquid / 3/8 in suction line.",
       "Charge by subcooling: 1–4 °F at the condensing-unit base valve, or 5–10 °F just upstream of the evaporator TXV.",
       "Pairs with a TurboVap / EBE evaporator in the cabin (EBE18: 540 cfm, 1.15 A at 230 V).",
+      "Current catalog: Emerald Titanium DEGX condensers 6–16K and DEUX 24–72K. 2024 split IOM factory charge: 6–10K 14 oz, 12K and 16K 17 oz, 24K 42 oz, 30K 46 oz, 36K 50 oz, 48K 64 oz (each covers 15 ft of lineset).",
     ],
     source: "Emerald DEU manual L-2805 + Marine Air lit book LB02-2015",
     verified: true,
@@ -413,7 +415,7 @@ export const UNITS: readonly UnitModel[] = [
     kind: "chiller",
     brand: "Dometic",
     family: "VARC variable-capacity chiller",
-    model: "VARC48 / VARCX48 (4 ton)",
+    model: "VARC48 / VARCX48E (4 ton)",
     btu: 48000,
     voltages: [{ v: 230, hz: 60, phase: 1, fla: 15.9, flaHeat: 17, breaker: 30 }],
     refrigerant: "410A",
@@ -427,6 +429,7 @@ export const UNITS: readonly UnitModel[] = [
       "Flow switch must be closed before a stage starts; flow lost for 10 s = Chilled Water Flow fault and the stage drops out.",
       "FLA 15.9 A cool / 17.0 A heat at full speed on 230 V. Seawater 7/8 in OD tube, chilled water 1 in NPT, 12 GPM design flow.",
       "Antifreeze is mandatory in the loop (FN 301-F10). FN 013-2023: VARCX48 electrical box update.",
+      "2025 spec sheet VARCX48E: 12,000–48,000 BTU/h modulating, 208–230 V 1Ø, FLA 14.6 cool / 17.5 heat, 1 in seawater and chilled-water FPT, 108 lb. Bigger VARCX60 / 72 / 120 are separate entries.",
     ],
     source: "Dometic VARC IOM L-3499 + Marine Air lit book LB02-2015",
     verified: true,
@@ -452,6 +455,7 @@ export const UNITS: readonly UnitModel[] = [
       "Small chiller module for 45–70 ft boats; modules multiplex for more capacity.",
       "4 GPM seawater and 4 GPM chilled water design flow; 5/8 in hose barbs both sides.",
       "Freeze control, high-limit, high and low aquastats protect the brazed plate. Low loop flow is what freezes it.",
+      "Still sold by Dometic as the CHCG CW Module: 24,000 BTU/h, 230 V, R-410A (9108850289 / 9108844415).",
     ],
     source: "Marine Air lit book LB02-2015 (CHCG)",
     verified: true,
@@ -766,6 +770,8 @@ export const UNITS: readonly UnitModel[] = [
     verified: false,
     visual: { layout: "cwah" },
   },
+
+  ...DOMETIC_2026_UNITS,
 ];
 
 export function unitsForKind(kind: SystemKind): UnitModel[] {
