@@ -235,3 +235,50 @@
 .kp-twlc .kp-row { gap: 10px; padding: 0 6px; }
 .kp-twlc .kp-btn { background: linear-gradient(#262a2e, #0e0f11); color: #e8e8e8; border-color: #000; font-size: 11px; padding: 11px 0; border-radius: 6px; }
 .kp-twlc-hint { margin: 8px 0 0; font-size: 10px; line-height: 1.35; color: #ffb3b3; }
+
+/* ---- electrical: board-centric schematic ---- */
+.trig #elecHost svg * { pointer-events: none; }
+.trig #elecHost .net { pointer-events: all; cursor: pointer; }
+.trig #elecHost .net * { pointer-events: all; }
+.trig .netdot { fill: var(--brass); stroke: var(--ink); stroke-width: 1.2; transition: r .1s; }
+.trig .net:hover .netdot, .trig .net:focus-visible .netdot { r: 9; }
+.trig .net:focus-visible { outline: none; }
+.trig .probe circle { fill: var(--panel); stroke-width: 2.5; }
+.trig .probe .pa { stroke: var(--crit); } .trig .probe .pb { stroke: var(--ink); }
+.trig .probe text { font-family: var(--f-mono); font-size: 12px; font-weight: 700; fill: var(--ink); }
+.trig .board { fill: color-mix(in srgb, oklch(45% 0.12 150) 55%, var(--panel2)); stroke: var(--line); }
+.trig .screw { fill: var(--ink); opacity: .85; } .trig .screwhead { fill: oklch(75% 0.02 80); stroke: var(--ink); stroke-width: 1; }
+.trig .hdr, .trig .jack { fill: var(--panel2); stroke: var(--line); }
+.trig .led { fill: var(--muted); } .trig .led.on { fill: var(--ok); } .trig .led.fault { fill: var(--crit); }
+.trig .relay { fill: var(--panel2); stroke: var(--line); } .trig .relay.on { fill: var(--hot); }
+.trig .mov { fill: var(--panel2); stroke: var(--ink); } .trig .mov.burnt { fill: var(--crit); }
+.trig .jp { fill: var(--brass); stroke: var(--ink); } .trig .jp.cut { fill: var(--crit); }
+.trig .disp { fill: var(--lcd); stroke: var(--ink); stroke-width: 2; } .trig .disptxt { font-family: var(--f-mono); font-size: 15px; font-weight: 700; fill: var(--lcd-ink); }
+.trig .box, .trig .part { fill: var(--panel2); stroke: var(--line); } .trig .lever { fill: var(--brass); }
+.trig .comp, .trig .pump, .trig .fan { fill: var(--panel2); stroke: var(--ink); stroke-width: 1.5; }
+.trig .cap { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
+.trig .fanblade { fill: var(--muted); }
+.trig .wire { fill: none; stroke: var(--pipe); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.trig .wire.dc { stroke-dasharray: 4 4; }
+.trig .spark path { fill: none; stroke: var(--brass); stroke-width: 2; }
+.trig .lbl { font-family: var(--f-body); font-size: 12px; fill: var(--ink); } .trig .lbl.small { font-size: 11px; fill: var(--muted); } .trig .lbl.tiny { font-size: 9px; fill: var(--muted); }
+.trig .mprobes { font-size: 12px; color: var(--muted); margin: 8px 0 4px; min-height: 1.4em; }
+.trig .probesel { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.trig .probesel label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.trig .probesel select { flex: 1; min-width: 0; font: inherit; font-size: 12px; padding: 5px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.trig .toolh { margin: 12px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.trig .findings { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
+.trig .findings li { font-size: 13px; padding: 6px 9px; border-radius: 6px; background: var(--panel2); border-left: 3px solid var(--brass); }
+.trig .procs { display: grid; gap: 6px; }
+.trig .proc { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--panel2); }
+.trig .proc summary { cursor: pointer; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.trig .proc .procmeta { font-size: 12px; color: var(--muted); }
+.trig .proc ol { margin: 8px 0 4px; padding-left: 22px; font-size: 13px; display: grid; gap: 4px; }
+.trig .proc li.done { color: var(--ok); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ok) 50%, transparent); }
+.trig .proc li.done::marker { color: var(--ok); }
+.trig .parts .choice.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, var(--panel2)); }
+.trig .parts .choice.wrong { border-color: var(--crit); opacity: .55; }
+
+.trig .grid-elec { grid-template-areas: "schem read" "tools ctrl" "procs explain"; }
+.trig .a-tools { grid-area: tools; } .trig .a-procs { grid-area: procs; }
+@media (max-width: 920px) { .trig .grid-elec { grid-template-areas: "schem" "read" "tools" "ctrl" "procs" "explain"; } }

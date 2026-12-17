@@ -143,118 +143,6 @@ const REF_TALL = `<svg id="refSvg" viewBox="0 0 400 735" role="img" aria-label="
 <text class="lbl-s" x="230" y="704" id="pumpTxt">4.5 GPM</text>
 </svg>`;
 
-const ELEC_WIDE = `<svg id="elecSvg" viewBox="0 0 760 400" role="img" aria-label="Wiring from shore power through breaker and control board to compressor, pump and fan">
-<circle cx="62" cy="90" r="28" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/>
-<circle cx="52" cy="82" r="4" fill="var(--ink)"/><circle cx="72" cy="82" r="4" fill="var(--ink)"/><circle cx="62" cy="102" r="4" fill="var(--ok)"/>
-<text class="lbl" x="20" y="44">Shore inlet</text>
-<circle id="polLed" cx="62" cy="150" r="8" fill="var(--panel2)" stroke="var(--ink)"/>
-<text class="lbl-s" x="20" y="176">Reverse polarity</text>
-<path id="w1" class="wire" d="M90 90 H140"/>
-<path id="w2" class="wire" d="M200 90 H245"/>
-<path id="w3" class="wire" d="M295 90 H340"/>
-<path id="w4" class="wire" d="M380 90 H410"/>
-<path id="w5" class="wire" d="M540 130 H602"/>
-<path id="wCap" class="wire" d="M632 56 V86 M668 56 V86"/>
-<path id="w6" class="wire" d="M540 180 H580 V250 H614"/>
-<path id="w7" class="wire" d="M540 230 H560 V330 H614"/>
-<rect class="box" x="140" y="60" width="60" height="60" rx="5"/>
-<text class="lbl-s" x="150" y="84">MAIN</text><text class="lbl-s" x="152" y="100">ELCI</text>
-<circle id="elciLed" cx="170" cy="136" r="7" fill="var(--panel2)" stroke="var(--ink)"/>
-<text class="lbl-s" x="136" y="44">Main / ELCI</text>
-<rect class="box" x="245" y="60" width="50" height="60" rx="5"/>
-<rect id="brkLever" data-y0="66" x="262" y="66" width="16" height="22" rx="3" fill="var(--ink)"/>
-<text class="lbl-s" x="236" y="44">A/C breaker</text>
-<text class="lbl-s" x="252" y="136" id="brkTxt">ON</text>
-<rect class="box" x="340" y="70" width="40" height="40" rx="4"/>
-<circle cx="352" cy="90" r="4" fill="var(--ink)"/><circle cx="368" cy="90" r="4" fill="var(--ink)"/>
-<text class="lbl-s" x="322" y="62">Term. block</text>
-<rect class="box" x="410" y="60" width="130" height="200" rx="6"/>
-<rect x="422" y="70" width="106" height="28" rx="3" fill="var(--lcd)" stroke="var(--ink)"/>
-<text id="boardDisp" x="475" y="90" text-anchor="middle" style="font-family:var(--f-mono);font-size:15px;font-weight:600;fill:var(--lcd-ink)">COOL</text>
-<text class="lbl-s" x="420" y="276">Control board</text>
-<g><rect x="440" y="118" width="70" height="24" rx="3" fill="var(--panel)" stroke="var(--muted)"/><text class="lbl-s" x="447" y="135">K1 COMP</text><circle id="k1" cx="502" cy="130" r="4" fill="var(--muted)"/></g>
-<g><rect x="440" y="168" width="70" height="24" rx="3" fill="var(--panel)" stroke="var(--muted)"/><text class="lbl-s" x="447" y="185">K2 PUMP</text><circle id="k2" cx="502" cy="180" r="4" fill="var(--muted)"/></g>
-<g><rect x="440" y="218" width="70" height="24" rx="3" fill="var(--panel)" stroke="var(--muted)"/><text class="lbl-s" x="447" y="235">FAN OUT</text><circle id="k3" cx="502" cy="230" r="4" fill="var(--muted)"/></g>
-<rect id="capBody" x="615" y="26" width="70" height="30" rx="8" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
-<text class="lbl-s" x="622" y="46" id="capTxt">RUN CAP</text>
-<g id="ecomp"><circle id="ecompBody" cx="650" cy="130" r="46" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/>
-<text class="lbl" x="650" y="120" text-anchor="middle">C</text><text class="lbl" x="630" y="150" text-anchor="middle">R</text><text class="lbl" x="670" y="150" text-anchor="middle">S</text></g>
-<text class="lbl-s" x="650" y="192" text-anchor="middle" id="ecompTxt">Compressor</text>
-<circle cx="640" cy="250" r="24" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
-<g id="epump" class="spin"><path d="M640 250 L640 233 M640 250 L655 258 M640 250 L625 258" stroke="var(--water)" stroke-width="4" stroke-linecap="round"/></g>
-<text class="lbl-s" x="672" y="254">Pump</text>
-<circle cx="640" cy="330" r="24" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
-<g id="efan" class="spin"><path d="M640 330 L640 312 M640 330 L656 339 M640 330 L624 339" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g>
-<text class="lbl-s" x="672" y="334">%BLOWER%</text>
-<path class="gnd" d="M62 118 V375 H720 V130 H696 M360 110 V375"/>
-<text class="lbl-s" x="72" y="392">Bonding / ground</text>
-<g id="spark" opacity="0"><path d="M700 150 l8 8 l-6 2 l8 10" fill="none" stroke="var(--crit)" stroke-width="2.5"/><text x="712" y="186" font-size="12" font-weight="700" fill="var(--crit)">Short to case</text></g>
-<g class="tp"><circle cx="114" cy="110" r="9"/><text x="114" y="114">1</text></g>
-<g class="tp"><circle cx="318" cy="110" r="9"/><text x="318" y="114">2</text></g>
-<g class="tp"><circle cx="390" cy="122" r="9"/><text x="390" y="126">3</text></g>
-<g class="tp"><circle cx="604" cy="96" r="9"/><text x="604" y="100">4</text></g>
-<g class="tp"><circle cx="700" cy="20" r="9"/><text x="700" y="24">5</text></g>
-<g class="tp"><circle cx="572" cy="148" r="9"/><text x="572" y="152">6</text></g>
-<g class="tp"><circle cx="602" cy="350" r="9"/><text x="602" y="354">7</text></g>
-<g class="tp"><circle cx="602" cy="270" r="9"/><text x="602" y="274">8</text></g>
-</svg>`;
-
-const ELEC_TALL = `<svg id="elecSvg" viewBox="0 0 400 660" role="img" aria-label="Wiring from shore power through breaker and control board to compressor, pump and blower">
-<circle cx="60" cy="60" r="28" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/>
-<circle cx="50" cy="52" r="4" fill="var(--ink)"/><circle cx="70" cy="52" r="4" fill="var(--ink)"/><circle cx="60" cy="72" r="4" fill="var(--ok)"/>
-<text class="lbl" x="20" y="20">Shore inlet</text>
-<circle id="polLed" cx="60" cy="112" r="8" fill="var(--panel2)" stroke="var(--ink)"/>
-<text class="lbl-s" x="74" y="116">Reverse polarity</text>
-<path id="w1" class="wire" d="M88 60 H140"/>
-<path id="w2" class="wire" d="M200 60 H245"/>
-<path id="w3" class="wire" d="M295 60 H340 V150"/>
-<path id="w4" class="wire" d="M340 190 V230"/>
-<path id="w5" class="wire" d="M225 302 H136"/>
-<path id="wCap" class="wire" d="M72 235 V258 M108 235 V258"/>
-<path id="w6" class="wire" d="M225 352 H170 V450 H114"/>
-<path id="w7" class="wire" d="M225 402 H190 V540 H114"/>
-<rect class="box" x="140" y="30" width="60" height="60" rx="5"/>
-<text class="lbl-s" x="150" y="54">MAIN</text><text class="lbl-s" x="152" y="70">ELCI</text>
-<circle id="elciLed" cx="170" cy="106" r="7" fill="var(--panel2)" stroke="var(--ink)"/>
-<text class="lbl-s" x="136" y="20">Main / ELCI</text>
-<rect class="box" x="245" y="30" width="50" height="60" rx="5"/>
-<rect id="brkLever" data-y0="36" x="262" y="36" width="16" height="22" rx="3" fill="var(--ink)"/>
-<text class="lbl-s" x="240" y="20">A/C breaker</text>
-<text class="lbl-s" x="252" y="106" id="brkTxt">ON</text>
-<rect class="box" x="320" y="150" width="40" height="40" rx="4"/>
-<circle cx="332" cy="170" r="4" fill="var(--ink)"/><circle cx="348" cy="170" r="4" fill="var(--ink)"/>
-<text class="lbl-s" x="244" y="174">Term. block</text>
-<rect class="box" x="200" y="230" width="170" height="190" rx="6"/>
-<rect x="212" y="240" width="146" height="28" rx="3" fill="var(--lcd)" stroke="var(--ink)"/>
-<text id="boardDisp" x="285" y="260" text-anchor="middle" style="font-family:var(--f-mono);font-size:15px;font-weight:600;fill:var(--lcd-ink)">COOL</text>
-<text class="lbl-s" x="200" y="438">Control board</text>
-<g><rect x="225" y="290" width="80" height="24" rx="3" fill="var(--panel)" stroke="var(--muted)"/><text class="lbl-s" x="232" y="307">K1 COMP</text><circle id="k1" cx="296" cy="302" r="4" fill="var(--muted)"/></g>
-<g><rect x="225" y="340" width="80" height="24" rx="3" fill="var(--panel)" stroke="var(--muted)"/><text class="lbl-s" x="232" y="357">K2 PUMP</text><circle id="k2" cx="296" cy="352" r="4" fill="var(--muted)"/></g>
-<g><rect x="225" y="390" width="80" height="24" rx="3" fill="var(--panel)" stroke="var(--muted)"/><text class="lbl-s" x="232" y="407">FAN OUT</text><circle id="k3" cx="296" cy="402" r="4" fill="var(--muted)"/></g>
-<rect id="capBody" x="55" y="205" width="70" height="30" rx="8" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
-<text class="lbl-s" x="62" y="225" id="capTxt">RUN CAP</text>
-<g id="ecomp"><circle id="ecompBody" cx="90" cy="300" r="46" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/>
-<text class="lbl" x="90" y="292" text-anchor="middle">C</text><text class="lbl" x="72" y="320" text-anchor="middle">R</text><text class="lbl" x="108" y="320" text-anchor="middle">S</text></g>
-<text class="lbl-s" x="90" y="364" text-anchor="middle" id="ecompTxt">Compressor</text>
-<circle cx="90" cy="450" r="24" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
-<g id="epump" class="spin"><path d="M90 450 L90 433 M90 450 L105 458 M90 450 L75 458" stroke="var(--water)" stroke-width="4" stroke-linecap="round"/></g>
-<text class="lbl-s" x="90" y="492" text-anchor="middle">Seawater pump</text>
-<circle cx="90" cy="540" r="24" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
-<g id="efan" class="spin"><path d="M90 540 L90 522 M90 540 L106 549 M90 540 L74 549" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g>
-<text class="lbl-s" x="90" y="582" text-anchor="middle">%BLOWER%</text>
-<path class="gnd" d="M60 88 V96 M48 112 H14 V620 H370 V420 M14 300 H44"/>
-<text class="lbl-s" x="22" y="640">Bonding / ground</text>
-<g id="spark" opacity="0"><path d="M36 318 l-8 8 l6 2 l-8 10" fill="none" stroke="var(--crit)" stroke-width="2.5"/><text x="4" y="196" font-size="12" font-weight="700" fill="var(--crit)">Short to case</text></g>
-<g class="tp"><circle cx="114" cy="80" r="9"/><text x="114" y="84">1</text></g>
-<g class="tp"><circle cx="318" cy="80" r="9"/><text x="318" y="84">2</text></g>
-<g class="tp"><circle cx="382" cy="170" r="9"/><text x="382" y="174">3</text></g>
-<g class="tp"><circle cx="150" cy="320" r="9"/><text x="150" y="324">4</text></g>
-<g class="tp"><circle cx="140" cy="212" r="9"/><text x="140" y="216">5</text></g>
-<g class="tp"><circle cx="195" cy="288" r="9"/><text x="195" y="292">6</text></g>
-<g class="tp"><circle cx="150" cy="556" r="9"/><text x="150" y="560">7</text></g>
-<g class="tp"><circle cx="150" cy="466" r="9"/><text x="150" y="470">8</text></g>
-</svg>`;
-
 const CWAH_SVG = `<svg id="cwSvg" viewBox="0 0 760 360" role="img" aria-label="Chilled-water air handler: loop water in and out, coil, valve, blower">
 <rect x="10" y="20" width="740" height="320" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="6 5"/>
 <text class="lbl-s" x="18" y="12">AIR HANDLER · in the cabin, fed by the chiller loop</text>
@@ -313,11 +201,6 @@ function fill(tpl: string, w: Words): string {
 export function refSvg(kind: SystemKind, metering: Metering): { wide: string; tall: string } {
   const w = words(kind, metering);
   return { wide: fill(REF_WIDE, w), tall: fill(REF_TALL, w) };
-}
-
-export function elecSvg(kind: SystemKind): { wide: string; tall: string } {
-  const w = words(kind, "captube");
-  return { wide: fill(ELEC_WIDE, w), tall: fill(ELEC_TALL, w) };
 }
 
 export const cwahSvg = (): string => CWAH_SVG;

@@ -66,11 +66,11 @@ export const RIG_MARKUP = `
   <div class="viewhead">
     <div>
       <h2>Electrical</h2>
-      <p class="sub">Shore power to compressor, fan and pump. Use the meter like you would on the boat: verify dead before you touch, discharge the cap before you test it.</p>
+      <p class="sub">The electric box the way Dometic teaches it: breaker, board terminal strip, outputs, compressor, blower, pump. Put two probes on the drawing, jump what the deck says to jump, condemn the part.</p>
     </div>
-    <div class="seg" id="elecModeSeg"><button type="button" data-m="practice" aria-pressed="true">Practice</button><button type="button" data-m="quiz" aria-pressed="false">Mystery fault</button></div>
+    <div class="seg" id="elecModeSeg"><button type="button" data-m="practice" aria-pressed="true">Practice</button><button type="button" data-m="quiz" aria-pressed="false">Service call</button></div>
   </div>
-  <div class="grid">
+  <div class="grid grid-elec">
     <div class="card a-schem schem">
       <div class="statusbar">
         <div class="chips" id="eChips" style="margin:0"></div>
@@ -79,39 +79,51 @@ export const RIG_MARKUP = `
         <div class="seg" id="elecSpeed"><button type="button" data-s="1" aria-pressed="false">1×</button><button type="button" data-s="10" aria-pressed="true">10×</button><button type="button" data-s="30" aria-pressed="false">30×</button></div>
       </div>
       <div id="elecHost" class="svghost"></div>
-      <div class="legend"><span><i style="background:var(--hot)"></i>Energized</span><span><i style="background:var(--pipe)"></i>Dead</span><span><i style="background:var(--brass)"></i>Numbered test points</span></div>
+      <div class="legend"><span><i style="background:var(--hot)"></i>Energized</span><span><i style="background:var(--pipe)"></i>Dead</span><span><i style="background:var(--brass)"></i>Probe point (click)</span></div>
     </div>
     <div class="card a-read">
       <h3>Meter</h3>
       <div class="meter">
-        <div class="lcd"><span class="fn" id="mFn">VAC</span><span><span class="big" id="mVal">---</span> <span class="unit" id="mUnit"></span></span></div>
-        <select id="mSel" aria-label="Test point"></select>
-        <div class="row"><button type="button" class="btn ghost" id="mDis">Discharge capacitor</button></div>
+        <div class="lcd"><span class="fn" id="mFn">V~</span><span><span class="big" id="mVal">---</span> <span class="unit" id="mUnit"></span></span></div>
+        <div class="seg" id="mFnSeg" style="margin-top:8px"><button type="button" data-s="VAC" aria-pressed="true">V~</button><button type="button" data-s="VDC" aria-pressed="false">V⎓</button><button type="button" data-s="Ω" aria-pressed="false">Ω</button><button type="button" data-s="µF" aria-pressed="false">µF</button><button type="button" data-s="A" aria-pressed="false">Clamp</button></div>
+        <p class="mprobes" id="mProbes"></p>
+        <div class="probesel"><label>A <select id="mA" aria-label="Probe A"></select></label><label>B <select id="mB" aria-label="Probe B"></select></label></div>
+        <div class="row"><button type="button" class="btn ghost" id="mDis">Discharge run cap (20 kΩ resistor)</button></div>
         <div class="mwarn" id="mWarn" hidden></div>
         <div class="strikes">Safety strikes this session: <b id="mStrikes">0</b></div>
         <div class="plate" id="plate"></div>
       </div>
       <div class="readings" id="eReadings"></div>
     </div>
+    <div class="card a-tools">
+      <h3>Tools</h3>
+      <div class="groups" id="elecTools"></div>
+      <h4 class="toolh">Look at it</h4>
+      <div class="presets" id="elecInspect"></div>
+      <ul class="findings" id="elecFindings"></ul>
+      <div class="row"><button type="button" class="btn ghost" id="elecReset">Reset breaker &amp; ELCI</button></div>
+    </div>
     <div class="card a-ctrl" id="elecCtrlCard">
-      <h3>Set up the circuit</h3>
+      <h3>Set up the fault</h3>
       <div class="presets" id="elecPresets"></div>
       <div class="groups" id="elecControls"></div>
-      <div class="row"><button type="button" class="btn" id="elecReset">Reset breaker &amp; ELCI</button></div>
     </div>
     <div class="card a-ctrl" id="elecQuizCard" hidden>
       <div class="row" style="justify-content:space-between"><h3 style="margin:0">Service call</h3><button type="button" class="btn" id="elecNewQ">New call</button></div>
       <p class="complaint" id="elecComplaint"></p>
-      <p class="sub">Use the meter. Lock out the breaker before any resistance or capacitor test, and discharge the cap first.</p>
-      <div class="groups" id="elecQuizCtrls" style="margin-top:10px"></div>
+      <p class="sub">Breaker off and discharge the cap before any Ω or µF test. Parts cannon: <b id="elecCannon">0</b></p>
       <div class="row"><button type="button" class="btn ghost" id="elecQReset">Reset breaker &amp; ELCI</button></div>
-      <div class="choices" id="elecChoices"></div>
+      <div class="choices parts" id="elecParts"></div>
       <div class="result" id="elecResult" hidden></div>
+    </div>
+    <div class="card a-procs">
+      <h3>Dometic procedures</h3>
+      <div id="elecProcs" class="procs"></div>
     </div>
     <div class="card a-explain explain" id="elecExplainCard">
       <h3>What's happening</h3>
       <ul id="eExplain"></ul>
-      <p class="note">Values are teaching approximations. Always follow the data plate, wiring diagram and ABYC practice on the actual boat.</p>
+      <p class="note">Plate amps are the unit's; cap µF, winding ohms and pump amps are typical. Follow the wiring diagram in the box on the real boat.</p>
     </div>
   </div>
 </section>

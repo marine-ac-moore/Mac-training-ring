@@ -128,9 +128,9 @@ export const REF_CASES: readonly Fault<RefParams>[] = [
     fix: "Cleaned filters, checked drains, re-tested. No refrigerant added.",
   },
   {
-    id: "c-duct-detached", kinds: SC_DX, set: { filter: 70 }, ans: "Duct detached / vents closed", accept: ["Dirty filter / blocked return air"], jobs: 120,
+    id: "c-duct-detached", kinds: SC_DX, set: { filter: 70 }, ans: "Dirty filter / blocked return air", jobs: 120,
     c: "Cabin unit runs cold at the unit but the room never cools, and it keeps freezing.",
-    teach: "Airflow problems are not always the filter: a fallen duct, a damper above the stove, or a closed vent starves the coil the same way.",
+    teach: "Low airflow across the coil: suction and superheat drop until it freezes, and the cabin never sees the cold air. On the gauges a detached duct or closed vents read exactly like a blocked filter or return; the rig can only show you the airflow, so the call is airflow. On the boat you walk the duct run next.",
     found: ["Found duct work detached in the forward stateroom", "Reattached and checked for leaks", "Found damper in the galley duct restricting airflow"],
     fix: "Re-hung the duct, opened the damper, verified supply air temperature.",
   },
@@ -212,7 +212,7 @@ export const REF_CASES: readonly Fault<RefParams>[] = [
     fix: "Quoted a replacement module; isolated chiller 2.",
   },
   {
-    id: "c-chiller-sensor", kinds: ["chiller"], set: { hpSwitch: "bad" }, ans: "High-pressure switch / connection bad", accept: ["Bad sensor / control fault"], jobs: 90,
+    id: "c-chiller-sensor", kinds: ["chiller"], set: { hpSwitch: "bad" }, ans: "High-pressure switch / connection bad", jobs: 90,
     c: "VARC chiller faulting out. Display shows a supply temperature that can't be right.",
     teach: "When the control's own numbers are impossible, trust the gauges and the thermometer, then replace the sensor the board is reading.",
     found: ["Found chiller 1 supply sensor reading 118 °F", "Sensor bad", "Removed access and replaced sensor with new"],
@@ -327,7 +327,7 @@ export const CWAH_CASES: readonly Fault<CwahParams>[] = [
     fix: "Replaced the motorized valve.",
   },
   {
-    id: "w-sensor-valve", kinds: ["cwah"], set: { valve: "closed" }, ans: "Water valve stuck closed", accept: ["Water temperature sensor bad"], jobs: 60,
+    id: "w-sensor-valve", kinds: ["cwah"], set: { valve: "closed" }, ans: "Water valve stuck closed", jobs: 60,
     c: "Master stateroom never cools. Valve clicks but nothing changes.",
     teach: "The valve won't open if the board's water sensor tells it the water isn't cold. Check the sensor reading before condemning the valve.",
     found: ["Bled air handlers", "Found master stateroom water sensor bad, valves not opening", "Replaced sensor"],

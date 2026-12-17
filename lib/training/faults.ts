@@ -1,7 +1,6 @@
 /** Mystery-fault scenarios for the quiz mode, filtered by system kind. */
 import type { SystemKind } from "./types";
 import type { RefParams } from "./ref-model";
-import type { ElecParams } from "./elec-model";
 import type { CwahParams } from "./cwah-model";
 
 export interface Fault<P> {
@@ -55,18 +54,6 @@ export const REF_FAULTS: readonly Fault<RefParams>[] = [
   { id: "loop", set: { blower: 0 }, ans: "Chilled-water pump not running", c: "Chiller display shows a FLOW fault every time it tries to start. Seawater is pouring out the overboard.", teach: "Seawater is fine; the loop isn't moving. The flow switch stays open, so the compressor never gets a start. Check the circ pump, its relay and breaker.", kinds: ["chiller"] },
   { id: "loopair", set: { filter: 70 }, ans: "Air / closed valves in the chilled-water loop", c: "Chiller runs but the forward cabins never cool. Loop supply temperature swings up and down.", teach: "Loop flow is well below design with the pump running: air in the loop or isolation valves left closed. Low flow also freezes the brazed plate.", kinds: ["chiller"] },
   { id: "freeze", set: { blower: 35, cabin: 46 }, ans: "Low loop flow freezing the evaporator", c: "Chiller trips on freeze protection after a few minutes, then runs again once it warms up.", teach: "Loop return is already cold and the flow is low, so leaving water drops toward freezing and the freeze stat opens. Fix the flow, not the stat.", kinds: ["chiller"] },
-];
-
-export const ELEC_FAULTS: readonly Fault<ElecParams>[] = [
-  { id: "capopen", set: { cap: "open" }, ans: "Run capacitor failed open", c: "Compressor hums and clicks off every few seconds. Blower runs.", teach: "Locked-rotor amps with good voltage. Breaker off, discharge, test the cap: it reads OL.", kinds: REF_ALL },
-  { id: "capweak", set: { cap: "weak" }, ans: "Weak run capacitor", c: "Unit runs, but the compressor shell gets very hot and it cuts out after about 5 minutes.", teach: "Amps above RLA with good voltage, and the cap tests well below its rating. Replace with the same µF and voltage.", kinds: REF_ALL },
-  { id: "start", set: { startOpen: true }, ans: "Open start winding", c: "Compressor hums and won't start. A new capacitor didn't fix it.", teach: "C to S reads open while C to R reads normal. Make sure the shell is cool first so you're not reading a hot overload.", kinds: REF_ALL },
-  { id: "ground", set: { grounded: true }, ans: "Winding shorted to case", c: "The ELCI trips the moment the thermostat calls for cooling. Blower alone runs fine.", teach: "C to ground reads near zero ohms instead of OL. The compressor needs replacing.", kinds: REF_ALL },
-  { id: "relay", set: { relay: "open" }, ans: "Compressor relay not closing", c: "Blower runs, display says cooling, but the compressor never starts. No hum.", teach: "No voltage at C to R while the board is calling. Windings and cap test fine.", kinds: REF_ALL },
-  { id: "lowv", set: { vPct: 79 }, ans: "Low dock voltage", c: "Boat is at the end of a long dock. Compressor struggles and cuts out, worse in the afternoon.", teach: "Voltage at the unit is well under 90% of nameplate even at the shore inlet. The problem is the dock supply, not the boat.", kinds: REF_ALL },
-  { id: "loose", set: { loose: true }, ans: "Loose / high-resistance connection", c: "Lights dim when the compressor starts, and there's a burnt smell near the panel.", teach: "Inlet voltage is fine but it drops a lot under load by the time it reaches the unit. Find the hot connection.", kinds: REF_ALL },
-  { id: "revpol", set: { revPol: true }, ans: "Reverse polarity at shore power", c: "Owner says a red light on the panel is on. AC seems to work.", teach: "Neutral to ground reads 120 V at the inlet. Hot and neutral are swapped. Single-pole breakers then switch the wrong conductor.", kinds: REF_ALL },
-  { id: "pump", set: { pumpRelay: true }, ans: "Pump not getting power (relay)", c: "Compressor runs about a minute, then the board shows HPF. No water comes out the overboard.", teach: "No voltage at the pump while the compressor runs. The pump relay output is dead, so the HPF is a symptom, not the cause.", kinds: REF_ALL },
 ];
 
 export const CWAH_FAULTS: readonly Fault<CwahParams>[] = [
