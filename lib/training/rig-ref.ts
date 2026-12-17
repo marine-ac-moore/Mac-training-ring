@@ -80,8 +80,8 @@ function presets(kind: SystemKind): Preset[] {
   return [...common, ["Blower off", { blower: 0 }], ["Dirty filter", { filter: 70 }], ["Heat + dirty filter", { mode: "heat", filter: 70, sw: 68, cabin: 64 }], ["Heat + cold water", { mode: "heat", sw: 48, cabin: 62 }], ["Stuck reversing valve", { mode: "heat", rvStuck: true, sw: 68, cabin: 64 }]];
 }
 
-const ROWS: [string, string][] = [["sst", "Evaporator sat. temp (LOW gauge)"], ["slt", "Suction line temp"], ["sh", "Superheat = SLT − SST"], ["sct", "Condensing sat. temp (HIGH gauge)"], ["llt", "Liquid line temp"], ["sc", "Subcooling = SCT − LLT"], ["dt", "Discharge line temp"], ["amps", "Compressor amps"], ["air", "Supply air"], ["water", "Seawater"], ["ice", "Indoor coil ice"]];
-const ROW_AIR = 8, ROW_ICE = 10;
+const ROWS: [string, string][] = [["sst", "Evaporator sat. temp (LOW gauge)"], ["slt", "Suction line temp"], ["sh", "Superheat = SLT − SST"], ["sct", "Condensing sat. temp (HIGH gauge)"], ["llt", "Liquid line temp"], ["sc", "Subcooling = SCT − LLT"], ["dt", "Discharge line temp"], ["amps", "Compressor amps"], ["air", "Supply air"], ["ret", "Return air"], ["water", "Seawater"], ["ice", "Indoor coil ice"]];
+const ROW_AIR = 8, ROW_RET = 9, ROW_ICE = 11;
 
 export function createRefSection(ctx: SectionCtx): RefSection {
   const { $ } = ctx;
@@ -129,7 +129,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     rs = initialRefState(rp, eng);
     $("#refSub").textContent = w.sub;
     $("#refAirLegend").textContent = w.airLegend;
-    (ROWS[ROW_AIR] = ["air", w.supplyLbl]); (ROWS[ROW_ICE] = ["ice", w.iceLbl]);
+    (ROWS[ROW_AIR] = ["air", w.supplyLbl]); (ROWS[ROW_RET] = ["ret", w.returnLbl]); (ROWS[ROW_ICE] = ["ice", w.iceLbl]);
     readingsRows($("#rReadings"), ROWS, "rr-");
     const tpl = refSvg(kind, u.metering);
     svgMount?.dispose();
@@ -213,8 +213,11 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     setRow($, "rr-amps", `${f1(d.amps)} A`, `RLA ${f1(RLA)} A${eng.spec.variable ? " at full speed" : ""}`, !run ? "" : d.amps > RLA * 1.25 ? "crit" : d.amps > RLA * 1.08 ? "warn" : d.amps < RLA * 0.75 ? "warn" : "good");
     const dT = d.supply - rp.cabin, noAir = m.airEff < 0.03 && rp.power;
     const coolOk = kind === "chiller" ? -dT >= 6 : -dT >= 12;
-    setRow($, "rr-air", noAir ? `No ${w.air}` : `${f0(d.supply)} °F`, `${kind === "chiller" ? "Return" : "Return"} ${rp.cabin} °F · ΔT ${dT > 0 ? "+" : ""}${f0(dT)} °F`,
-      !run ? "" : noAir ? "crit" : m.eff === "cool" && rp.mode === "cool" ? (coolOk ? "good" : "warn") : rp.mode === "heat" ? (dT < 12 ? "warn" : "good") : "good");
+    const airState = !run ? "" : noAir ? "crit" : m.eff === "cool" && rp.mode === "cool" ? (coolOk ? "good" : "warn") : rp.mode === "heat" ? (dT < 12 ? "warn" : "good") : "good";
+    const dTxt = `ΔT ${dT > 0 ? "+" : ""}${f0(dT)} °F`;
+    const target = kind === "chiller" ? (rp.mode === "cool" ? "−6 to −10" : "+6 to +10") : rp.mode === "cool" ? "−12 to −20" : "+12 to +20";
+    setRow($, "rr-air", noAir ? `No ${w.air}` : `${f0(d.supply)} °F`, kind === "chiller" ? "Leaving the chiller" : "Probe in the supply grille", airState);
+    setRow($, "rr-ret", `${f0(rp.cabin)} °F`, noAir ? (kind === "chiller" ? "No loop flow to compare" : "No airflow to compare") : `${dTxt} supply minus return · target ${target}`, airState);
     const flowing = run && m.water > 0.02;
     setRow($, "rr-water", `${run ? f1(m.gpm) : "0.0"} GPM`, flowing ? `In ${rp.sw} °F · Out ${f0(d.waterOut)} °F` : run ? "No flow at overboard" : "Pump off", !run ? "" : m.water < 0.4 ? "crit" : m.water < 0.75 ? "warn" : "good");
     setRow($, "rr-ice", `${f0(rs.ice * 100)}%`, rs.ice > 0.05 ? (kind === "chiller" ? "Water freezing in the plate" : "Ice blocking airflow") : "Coil clear", rs.ice > 0.4 ? "crit" : rs.ice > 0.1 ? "warn" : run ? "good" : "");
@@ -279,6 +282,7 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     sc.set(af, "animationPlayState", aOn ? "running" : "paused");
     const noAir = m.airEff < 0.03 && rp.power;
     $("#supplyTxt").textContent = noAir ? `${w.supplyLbl}: none` : `${w.supplyLbl} ${f0(d.supply)}°F`;
+    $("#returnTxt").textContent = `${f0(rp.cabin)}°F`;
     const bl = $("#blades"), speed = (rp.blower / 100) * (rp.fan / 100), bOn = rp.power && speed > 0;
     sc.set(bl, "animationPlayState", bOn ? "running" : "paused");
     sc.set(bl, "animationDuration", `${(0.5 / Math.max(speed, 0.05)).toFixed(2)}s`);

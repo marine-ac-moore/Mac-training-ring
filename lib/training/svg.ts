@@ -15,7 +15,7 @@ const REF_WIDE = `<svg id="refSvg" viewBox="0 0 760 440" role="img" aria-label="
 <rect id="filterFill" data-b="190" data-h="140" x="698" y="190" width="14" height="0" rx="3" fill="var(--muck)" opacity=".9"/>
 <text class="lbl-s" x="694" y="206">%FILTER%</text>
 <text class="lbl" x="614" y="30" id="supplyTxt">Supply 59°F</text>
-<rect x="506" y="40" width="246" height="268" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="6 5"/><text class="lbl-s" x="512" y="326">%INDOOR%</text><rect x="532" y="194" width="146" height="8" rx="2" fill="var(--panel2)" stroke="var(--muted)"/><text class="lbl-s" x="532" y="216">%PAN%</text><path class="airp" d="M748 120 H714 M605 224 V196 M605 50 V20"/><path class="aird" id="airFlow" d="M748 120 H714 M605 224 V196 M605 50 V20"/><text class="lbl-s" x="716" y="142">%RETURN%</text>
+<rect x="506" y="40" width="246" height="268" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="6 5"/><text class="lbl-s" x="512" y="326">%INDOOR%</text><rect x="532" y="194" width="146" height="8" rx="2" fill="var(--panel2)" stroke="var(--muted)"/><text class="lbl-s" x="532" y="216">%PAN%</text><path class="airp" d="M748 120 H714 M605 224 V196 M605 50 V20"/><path class="aird" id="airFlow" d="M748 120 H714 M605 224 V196 M605 50 V20"/><text class="lbl-s" x="716" y="142">%RETURN%</text><text class="lbl" x="716" y="158" id="returnTxt">78°F</text>
 <circle cx="605" cy="260" r="36" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
 <g id="blades" class="spin"><path d="M605 260 L605 230 M605 260 L631 275 M605 260 L579 275" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="605" cy="260" r="6" fill="var(--ink)"/></g>
 <text class="lbl-s" x="648" y="264" id="blowerTxt">%BLOWER%</text>
@@ -75,6 +75,7 @@ const REF_TALL = `<svg id="refSvg" viewBox="0 0 400 735" role="img" aria-label="
 <rect x="2" y="36" width="396" height="176" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="6 5"/>
 <text class="lbl-s" x="8" y="26">%INDOOR%</text>
 <text class="lbl" x="250" y="26" id="supplyTxt">Supply 59°F</text>
+<text class="lbl-s" x="8" y="54">%RETURN%</text><text class="lbl" x="92" y="54" id="returnTxt">78°F</text>
 <rect x="22" y="60" width="12" height="120" rx="3" fill="var(--panel2)" stroke="var(--muted)"/>
 <rect id="filterFill" data-b="180" data-h="120" x="22" y="180" width="12" height="0" rx="3" fill="var(--muck)" opacity=".9"/>
 <text class="lbl-s" x="8" y="200">%FILTER%</text>
@@ -158,7 +159,7 @@ const CWAH_SVG = `<svg id="cwSvg" viewBox="0 0 760 360" role="img" aria-label="C
 <rect id="cwPan" x="111" y="244" width="158" height="0" fill="var(--water)" opacity=".7"/>
 <text class="lbl-s" x="110" y="262">Drain pan</text>
 <path class="airp" d="M20 155 H56 M292 155 H340 M380 115 V60"/><path class="aird" id="cwAir" d="M20 155 H56 M292 155 H340 M380 115 V60"/>
-<text class="lbl-s" x="14" y="142">Return</text>
+<text class="lbl-s" x="14" y="142">Return</text><text class="lbl" x="14" y="128" id="cwReturnTxt">78°F</text>
 <text class="lbl" x="400" y="48" id="cwSupplyTxt">Supply 58°F</text>
 <circle cx="380" cy="155" r="38" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/>
 <g id="cwBlades" class="spin"><path d="M380 155 L380 125 M380 155 L406 170 M380 155 L354 170" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="380" cy="155" r="6" fill="var(--ink)"/></g>

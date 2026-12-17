@@ -35,7 +35,7 @@ const GROUPS: ControlGroup[] = [
 
 const PRESETS: Preset[] = [["Normal", {}], ["Valve stuck closed", { valve: "closed" }], ["Air in coil", { airBound: true }], ["Dirty filter", { filter: 80 }], ["Warm loop", { cwIn: 58 }], ["Low flow", { flow: 35 }], ["Blower off", { blower: 0 }], ["Drain blocked", { drainClog: 90 }], ["Heat mode", { mode: "heat", cwIn: 105, cabin: 64 }]];
 
-const ROWS: [string, string][] = [["sa", "Supply air"], ["wi", "Water in"], ["wo", "Water out"], ["gpm", "Loop flow here"], ["cfm", "Airflow"], ["cond", "Condensate"]];
+const ROWS: [string, string][] = [["sa", "Supply air"], ["ra", "Return air"], ["wi", "Water in"], ["wo", "Water out"], ["gpm", "Loop flow here"], ["cfm", "Airflow"], ["cond", "Condensate"]];
 
 export function createCwahSection(ctx: SectionCtx): CwahSection {
   const { $ } = ctx;
@@ -71,7 +71,9 @@ export function createCwahSection(ctx: SectionCtx): CwahSection {
     const d = cs.d, on = cp.power, cool = cp.mode === "cool";
     const dT = d.supply - cp.cabin;
     const noAir = on && m.airEff < 0.03;
-    setRow($, "cw-sa", noAir ? "No airflow" : `${f0(d.supply)} °F`, `Return ${cp.cabin} °F · ΔT ${dT > 0 ? "+" : ""}${f0(dT)} °F`, !on ? "" : noAir ? "crit" : cool ? (-dT >= 15 ? "good" : -dT >= 8 ? "warn" : "crit") : dT >= 12 ? "good" : "warn");
+    const saState = !on ? "" : noAir ? "crit" : cool ? (-dT >= 15 ? "good" : -dT >= 8 ? "warn" : "crit") : dT >= 12 ? "good" : "warn";
+    setRow($, "cw-sa", noAir ? "No airflow" : `${f0(d.supply)} °F`, "Probe in the supply grille", saState);
+    setRow($, "cw-ra", `${cp.cabin} °F`, noAir ? "No airflow to compare" : `ΔT ${dT > 0 ? "+" : ""}${f0(dT)} °F supply minus return · target ${cool ? "−15 to −20" : "+12 to +20"}`, saState);
     setRow($, "cw-wi", `${cp.cwIn} °F`, cool ? (cp.cwIn > 50 ? "Warm for a chilled loop (design 42–48 °F)" : "Loop supply") : "Heated loop", !on ? "" : cool && cp.cwIn > 50 ? "warn" : "good");
     const wdT = d.waterOut - cp.cwIn;
     setRow($, "cw-wo", m.flowEff > 0.02 ? `${f0(d.waterOut)} °F` : "—", m.flowEff > 0.02 ? `Water ΔT ${wdT > 0 ? "+" : ""}${f0(wdT)} °F (design about 8–10)` : "No flow through coil", !on ? "" : m.flowEff < 0.02 ? "crit" : Math.abs(wdT) > 16 ? "warn" : "good");
@@ -116,6 +118,7 @@ export function createCwahSection(ctx: SectionCtx): CwahSection {
     $("#cwOutTxt").textContent = wOn ? `Out ${f0(d.waterOut)}°F` : "Out —";
     $("#cwGpmTxt").textContent = `${f1(m.gpm)} GPM`;
     $("#cwSupplyTxt").textContent = on && m.airEff > 0.03 ? `Supply ${f0(d.supply)}°F` : "Supply: no airflow";
+    $("#cwReturnTxt").textContent = `${cp.cabin}°F`;
     $("#cwCoilRole").textContent = cp.mode === "cool" ? "Chilled-water coil" : "Heated-water coil";
   }
 
