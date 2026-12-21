@@ -19,7 +19,13 @@ const LETTERS = ["A", "B", "C", "D", "E"];
 function seeded(qs: Question[], seed: string): Question[] {
   let h = 0;
   for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return [...qs].sort((a, b) => ((h ^ hash(a.id)) >>> 0) - ((h ^ hash(b.id)) >>> 0));
+  return [...qs].sort((a, b) => ((h ^ hash(a.id)) >>> 0) - ((h ^ hash(b.id)) >>> 0)).map((q) => shuffleChoices(q, h));
+}
+
+/** Choices move too, so the right answer is not always in the same slot. Deterministic per tech + question. */
+function shuffleChoices(q: Question, seed: number): Question {
+  const order = q.choices.map((_, i) => i).sort((a, b) => ((seed ^ hash(`${q.id}:${a}`)) >>> 0) - ((seed ^ hash(`${q.id}:${b}`)) >>> 0));
+  return { ...q, choices: order.map((i) => q.choices[i]), answer: order.indexOf(q.answer) };
 }
 function hash(s: string): number {
   let h = 7;

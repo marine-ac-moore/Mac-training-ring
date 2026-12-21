@@ -17,8 +17,8 @@ export const MONTH_1_SESSIONS: Session[] = [
     ],
     tasks: [
       { id: "m1s1t1", kind: "read", text: "Read the Safety page start to finish, then the Troubleshooting guides under No cooling and Water side. Note every place water flow comes up.", min: 30, href: "/safety" },
-      { id: "m1s1t2", kind: "rig", text: "Open the Training Rig on a Dometic 16K self-contained unit. Run the Water side sim: close the seacock, clog the strainer, wear the impeller and air-lock the pump one at a time. Watch what happens to the seawater GPM tags, the water-out temperature, head pressure and the fault word.", min: 45, href: "/tech/training" },
-      { id: "m1s1t3", kind: "rig", text: "Run five Mystery faults on the Water side sim with your name entered so they show on the Progress tab.", min: 30, href: "/tech/training" },
+      { id: "m1s1t2", kind: "rig", text: "Open the Training Rig on a Dometic 16K self-contained unit. On the Refrigeration tab use the presets to close the seacock, clog the strainer, wear the impeller and air-lock the pump one at a time. Watch what happens to the seawater GPM tags, the water-out temperature, head pressure and the fault word.", min: 45, href: "/tech/training" },
+      { id: "m1s1t3", kind: "rig", text: "Switch the Refrigeration tab to Service call mode and work five calls with your name entered so they show on the Progress tab.", min: 30, href: "/tech/training" },
       {
         id: "m1s1t4",
         kind: "write",
@@ -51,7 +51,7 @@ export const MONTH_1_SESSIONS: Session[] = [
     tasks: [
       { id: "m1s2t1", kind: "study", text: "Study the EPA 608 Core and Type II material. Free study guides and practice tests are published by ESCO Group and by HVAC school sites; the Tech Assistant can quiz you on any 608 topic. Aim to sit the Universal exam by the end of month 3.", min: 60, href: "/tech/assistant" },
       { id: "m1s2t2", kind: "read", text: "Read the Fault Codes page and find the fault that each of these would produce on a Dometic unit: closed seacock, dirty filter, low voltage at the dock.", min: 20, href: "/fault-codes" },
-      { id: "m1s2t3", kind: "rig", text: "Open the Electrical sim on the Training Rig. Measure line voltage, compressor amps and winding ohms on a healthy unit. Then run three Mystery faults on the Electrical sim.", min: 40, href: "/tech/training" },
+      { id: "m1s2t3", kind: "rig", text: "Open the Electrical sim on the Training Rig. Measure line voltage, compressor amps and winding ohms on a healthy unit. Then switch to Service call mode and work three calls on the Electrical tab.", min: 40, href: "/tech/training" },
       {
         id: "m1s2t4",
         kind: "write",

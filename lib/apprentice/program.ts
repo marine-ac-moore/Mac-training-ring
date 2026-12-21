@@ -1,7 +1,18 @@
 import { MONTH_1_SESSIONS, MONTH_1_TEST } from "./month-01";
+import { MONTH_2_SESSIONS, MONTH_2_TEST } from "./month-02";
+import { MONTH_3_SESSIONS, MONTH_3_TEST } from "./month-03";
+import { MONTH_4_SESSIONS, MONTH_4_TEST } from "./month-04";
+import { MONTH_5_SESSIONS, MONTH_5_TEST } from "./month-05";
+import { MONTH_6_SESSIONS, MONTH_6_TEST } from "./month-06";
+import { MONTH_7_SESSIONS, MONTH_7_TEST } from "./month-07";
+import { MONTH_8_SESSIONS, MONTH_8_TEST } from "./month-08";
+import { MONTH_9_SESSIONS, MONTH_9_TEST } from "./month-09";
+import { MONTH_10_SESSIONS, MONTH_10_TEST } from "./month-10";
+import { MONTH_11_SESSIONS, MONTH_11_TEST } from "./month-11";
+import { MONTH_12_SESSIONS, MONTH_12_TEST } from "./month-12";
 import type { Month } from "./types";
 
-/** The 12-month apprentice program. Months without `sessions` show their outline until written. */
+/** The 12-month apprentice program: every month has two written weekend sessions and a test. */
 export const PROGRAM: Month[] = [
   {
     n: 1,
@@ -36,6 +47,8 @@ export const PROGRAM: Month[] = [
       ["Thru-hulls, seacocks, scoop direction, bonding", "Strainer types and cleaning", "Condensate pans, drains, overboard vs sump", "Water-side sim: every fault"],
     ],
     testTopics: ["Pump sizing", "Relay wiring and triggers", "Hose routing rules", "Condensate drainage", "Thru-hull installation"],
+    sessions: MONTH_2_SESSIONS,
+    test: MONTH_2_TEST,
   },
   {
     n: 3,
@@ -49,9 +62,11 @@ export const PROGRAM: Month[] = [
     ],
     outline: [
       ["Pressure-temperature relationship", "Saturation, superheat, subcooling", "Gauge set, hoses, scale, vacuum pump", "Rig: Refrigeration sim readings row by row"],
-      ["Charging by superheat vs subcooling", "Metering devices: cap tube, TXV, EEV, CPV", "Evacuation and leak checking", "Rig: 10 Mystery faults on refrigeration"],
+      ["Charging by superheat vs subcooling", "Metering devices: cap tube, TXV, EEV, CPV", "Evacuation and leak checking", "Rig: 10 Service calls on the Refrigeration tab"],
     ],
     testTopics: ["P-T chart", "Superheat and subcool", "Charge diagnosis", "Metering devices", "Evacuation"],
+    sessions: MONTH_3_SESSIONS,
+    test: MONTH_3_TEST,
   },
   {
     n: 4,
@@ -65,9 +80,11 @@ export const PROGRAM: Month[] = [
     ],
     outline: [
       ["Unit anatomy by brand", "Control boards, keypads, parameters", "Blowers, speeds, duct static", "Rig: unit catalog walk-through"],
-      ["Fault codes by brand", "Compressor diagnosis: windings, start gear", "Reversing valves and heat mode", "Rig: Mystery faults on three brands"],
+      ["Fault codes by brand", "Compressor diagnosis: windings, start gear", "Reversing valves and heat mode", "Rig: Service calls on three brands"],
     ],
     testTopics: ["Component ID", "Keypad programming", "Fault codes", "Compressor checks", "Reversing valve"],
+    sessions: MONTH_4_SESSIONS,
+    test: MONTH_4_TEST,
   },
   {
     n: 5,
@@ -84,6 +101,8 @@ export const PROGRAM: Month[] = [
       ["Evaporators, TXVs, blowers in remote boxes", "Condensing-unit controls", "Oil return and long lines", "Rig: DX units and faults"],
     ],
     testTopics: ["Split layout", "Brazing and nitrogen", "Evacuation targets", "Line-set rules", "Remote evaporator faults"],
+    sessions: MONTH_5_SESSIONS,
+    test: MONTH_5_TEST,
   },
   {
     n: 6,
@@ -100,6 +119,8 @@ export const PROGRAM: Month[] = [
       ["Mounting, vibration, access", "Commissioning checklist", "Customer walk-through", "Estimate and paperwork"],
     ],
     testTopics: ["Sizing", "Duct and return air", "Wire and breaker sizing", "Commissioning readings", "Paperwork"],
+    sessions: MONTH_6_SESSIONS,
+    test: MONTH_6_TEST,
   },
   {
     n: 7,
@@ -116,6 +137,8 @@ export const PROGRAM: Month[] = [
       ["Air handler controls and keypads", "Coil freezing and condensate", "Loop flow balancing", "Rig: Chilled-water sim faults"],
     ],
     testTopics: ["Loop basics", "Air handler parts", "Valve operation", "Bleeding and balancing", "CW sim faults"],
+    sessions: MONTH_7_SESSIONS,
+    test: MONTH_7_TEST,
   },
   {
     n: 8,
@@ -132,6 +155,8 @@ export const PROGRAM: Month[] = [
       ["Set points and staging logic", "Fault words: HPF, LPF, FLOW, FRZ", "Loop and seawater readings", "Rig: TWLC emulator drills"],
     ],
     testTopics: ["Staging", "TWLC menus and unlock", "Fault words", "Pump control", "Loop readings"],
+    sessions: MONTH_8_SESSIONS,
+    test: MONTH_8_TEST,
   },
   {
     n: 9,
@@ -148,6 +173,8 @@ export const PROGRAM: Month[] = [
       ["Brazed-plate and coaxial evaporators", "Compressor replacement on a stage", "Recommissioning and staging test", "Case studies from our calls"],
     ],
     testTopics: ["Stage diagnosis", "Switch points", "Freeze and flow protection", "Evaporator cleaning", "Compressor replacement"],
+    sessions: MONTH_9_SESSIONS,
+    test: MONTH_9_TEST,
   },
   {
     n: 10,
@@ -164,6 +191,8 @@ export const PROGRAM: Month[] = [
       ["Chiller and pump electrical", "Air handler placement", "Commissioning and balancing", "Estimate and paperwork"],
     ],
     testTopics: ["Load calc", "Pipe and pump sizing", "Expansion and fill", "Electrical", "Commissioning"],
+    sessions: MONTH_10_SESSIONS,
+    test: MONTH_10_TEST,
   },
   {
     n: 11,
@@ -180,6 +209,8 @@ export const PROGRAM: Month[] = [
       ["Shore power systems, ELCI, isolation transformers", "Generators, inverters, 3-phase", "Voltage drop and connections", "Control boards and relays"],
     ],
     testTopics: ["Diagrams", "Motor and compressor tests", "Shore power systems", "Voltage drop", "Boards and relays"],
+    sessions: MONTH_11_SESSIONS,
+    test: MONTH_11_TEST,
   },
   {
     n: 12,
@@ -191,10 +222,12 @@ export const PROGRAM: Month[] = [
       "Present one refit design from survey to commissioning",
     ],
     outline: [
-      ["Water side, refrigeration, self-contained review", "DX and installation review", "Rig: timed Mystery faults, all sims"],
+      ["Water side, refrigeration, self-contained review", "DX and installation review", "Rig: timed Service calls, all three tabs"],
       ["Chilled water, chillers, electrical review", "Final exam", "Hands-on graded day at the shop"],
     ],
     testTopics: ["Everything from months 1 to 11"],
+    sessions: MONTH_12_SESSIONS,
+    test: MONTH_12_TEST,
   },
 ];
 
