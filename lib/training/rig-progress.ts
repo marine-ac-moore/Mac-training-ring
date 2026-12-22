@@ -1,4 +1,5 @@
 /** Quiz result logging: shop server first, this browser as a fallback. */
+import { normalizeTech } from "../tech-name";
 import { esc, store, type Q } from "./rig-ui";
 
 export interface LogEntry {
@@ -48,7 +49,8 @@ interface TechTotals { n: number; ok: number; rn: number; rok: number; en: numbe
 function totals(log: LogEntry[]): [string, TechTotals][] {
   const by = new Map<string, TechTotals>();
   for (const r of log) {
-    const t = by.get(r.tech) ?? { n: 0, ok: 0, rn: 0, rok: 0, en: 0, eok: 0, wn: 0, wok: 0, st: 0, last: 0 };
+    const tech = normalizeTech(r.tech) || r.tech;
+    const t = by.get(tech) ?? { n: 0, ok: 0, rn: 0, rok: 0, en: 0, eok: 0, wn: 0, wok: 0, st: 0, last: 0 };
     t.n++;
     t.ok += r.ok ? 1 : 0;
     if (r.sim === "Refrigeration") { t.rn++; t.rok += r.ok ? 1 : 0; }
@@ -56,7 +58,7 @@ function totals(log: LogEntry[]): [string, TechTotals][] {
     else { t.wn++; t.wok += r.ok ? 1 : 0; }
     t.st += r.strikes || 0;
     t.last = Math.max(t.last, r.at);
-    by.set(r.tech, t);
+    by.set(tech, t);
   }
   return [...by.entries()].sort((a, b) => b[1].last - a[1].last);
 }
@@ -66,14 +68,14 @@ const pct = (a: number, b: number): string => (b ? `${Math.round((a / b) * 100)}
 export async function renderProgress($: Q): Promise<void> {
   const { rows, fromServer } = await loadResults();
   $("#progSub").textContent = fromServer
-    ? "Mystery-fault results for every tech, saved on the shop server."
+    ? "Service-call results for every tech, saved on the shop server."
     : "Server not reachable — showing results stored in this browser only.";
   const techs = totals(rows);
   $("#techTbl").innerHTML = techs.length
     ? `<thead><tr><th>Tech</th><th>Calls</th><th>Score</th><th>Refrig.</th><th>Electrical</th><th>Water</th><th>Safety strikes</th><th>Last trained</th></tr></thead><tbody>${techs
         .map(([n, t]) => `<tr><td>${esc(n)}</td><td class="num">${t.n}</td><td class="num">${pct(t.ok, t.n)}</td><td class="num">${t.rok}/${t.rn}</td><td class="num">${t.eok}/${t.en}</td><td class="num">${t.wok}/${t.wn}</td><td class="num">${t.st}</td><td>${new Date(t.last).toLocaleDateString()}</td></tr>`)
         .join("")}</tbody>`
-    : `<tbody><tr><td class="empty">No results yet. Put your name in at the top, then run a Mystery fault on any tab.</td></tr></tbody>`;
+    : `<tbody><tr><td class="empty">No results yet. Put your name in at the top, then work a Service call on any tab.</td></tr></tbody>`;
   const rec = rows.slice(-25).reverse();
   $("#logTbl").innerHTML = rec.length
     ? `<thead><tr><th>When</th><th>Tech</th><th>Unit</th><th>Sim</th><th>Fault</th><th>Result</th><th>Strikes</th></tr></thead><tbody>${rec

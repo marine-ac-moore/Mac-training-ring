@@ -1,6 +1,7 @@
 /** Server-side store for training-rig quiz results (data/training-log.json, atomic writes). */
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { normalizeTech } from "./tech-name";
 
 export const SIMS = ["Refrigeration", "Electrical", "Water side"] as const;
 export type Sim = (typeof SIMS)[number];
@@ -26,7 +27,8 @@ const MAX_RESULTS = 5000;
 export async function loadTrainingLog(): Promise<LogFile> {
   try {
     const parsed = JSON.parse(await readFile(FILE, "utf-8")) as Partial<LogFile>;
-    return { results: Array.isArray(parsed.results) ? parsed.results : [] };
+    const rows = Array.isArray(parsed.results) ? parsed.results : [];
+    return { results: rows.map((r) => ({ ...r, tech: normalizeTech(r.tech) || r.tech })) };
   } catch {
     return { results: [] };
   }
@@ -45,7 +47,7 @@ const str = (v: unknown, max: number): string | null => (typeof v === "string" &
 export function parseResult(body: unknown): { result: TrainingResult } | { error: string } {
   if (!body || typeof body !== "object") return { error: "Bad request" };
   const b = body as Record<string, unknown>;
-  const tech = str(b.tech, 40) ?? "Unnamed";
+  const tech = normalizeTech(str(b.tech, 40)) || "Unnamed";
   const sim = SIMS.find((s) => s === b.sim);
   if (!sim) return { error: "Unknown sim" };
   const unit = str(b.unit, 80);

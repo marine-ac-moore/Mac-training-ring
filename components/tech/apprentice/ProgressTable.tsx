@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { PROGRAM } from "@/lib/apprentice/program";
 import { PASS_PCT } from "@/lib/apprentice/types";
+import { normalizeTech } from "@/lib/tech-name";
 import { fmtDate, type Submission } from "./store";
 
 interface ProgressTableProps {
@@ -18,14 +19,15 @@ interface Cell {
 function cells(rows: Submission[]): Map<string, Cell[]> {
   const by = new Map<string, Cell[]>();
   for (const r of rows) {
-    const list = by.get(r.tech) ?? PROGRAM.map(() => ({ worksheet: null, best: null }));
+    const tech = normalizeTech(r.tech) || r.tech;
+    const list = by.get(tech) ?? PROGRAM.map(() => ({ worksheet: null, best: null }));
     const c = list[r.month - 1];
     if (!c) continue;
     const next: Cell =
       r.kind === "worksheet"
         ? { ...c, worksheet: !c.worksheet || r.at > c.worksheet.at ? r : c.worksheet }
         : { ...c, best: !c.best || (r.score ?? 0) / (r.total || 1) >= (c.best.score ?? 0) / (c.best.total || 1) ? r : c.best };
-    by.set(r.tech, list.map((x, i) => (i === r.month - 1 ? next : x)));
+    by.set(tech, list.map((x, i) => (i === r.month - 1 ? next : x)));
   }
   return by;
 }

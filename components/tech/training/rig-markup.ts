@@ -177,7 +177,7 @@ export const RIG_MARKUP = `
   <div class="viewhead">
     <div>
       <h2>Progress</h2>
-      <p class="sub" id="progSub">Mystery-fault results for every tech, saved on the shop server.</p>
+      <p class="sub" id="progSub">Service-call results for every tech, saved on the shop server.</p>
     </div>
   </div>
   <div class="card" style="margin-bottom:14px">

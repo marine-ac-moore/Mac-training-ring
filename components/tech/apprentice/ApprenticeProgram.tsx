@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PROGRAM } from "@/lib/apprentice/program";
 import { HOURS_PER_SESSION, PASS_PCT, SESSIONS_PER_MONTH } from "@/lib/apprentice/types";
+import { normalizeTech } from "@/lib/tech-name";
 import { MonthTest } from "./MonthTest";
 import { ProgressTable } from "./ProgressTable";
 import { chip, KEY_TECH, loadSubmissions, readLocal, writeLocal, type Submission } from "./store";
@@ -24,7 +25,7 @@ export function ApprenticeProgram(): React.ReactElement {
   useEffect(refresh, [refresh]);
 
   const month = PROGRAM.find((m) => m.n === n) ?? PROGRAM[0];
-  const mine = useMemo(() => rows.filter((r) => r.tech.toLowerCase() === tech.trim().toLowerCase()), [rows, tech]);
+  const mine = useMemo(() => rows.filter((r) => normalizeTech(r.tech) === normalizeTech(tech)), [rows, tech]);
   const bestFor = (m: number): { score: number; total: number; at: number } | null =>
     mine
       .filter((r) => r.kind === "test" && r.month === m && r.total)

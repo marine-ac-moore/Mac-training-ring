@@ -2,6 +2,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { PROGRAM } from "./apprentice/program";
+import { normalizeTech } from "./tech-name";
 
 export type SubmissionKind = "worksheet" | "test";
 
@@ -32,7 +33,8 @@ const MAX_ANSWER_LEN = 4000;
 export async function loadSubmissions(): Promise<StoreFile> {
   try {
     const parsed = JSON.parse(await readFile(FILE, "utf-8")) as Partial<StoreFile>;
-    return { submissions: Array.isArray(parsed.submissions) ? parsed.submissions : [] };
+    const rows = Array.isArray(parsed.submissions) ? parsed.submissions : [];
+    return { submissions: rows.map((r) => ({ ...r, tech: normalizeTech(r.tech) || r.tech })) };
   } catch {
     return { submissions: [] };
   }
@@ -63,7 +65,7 @@ function parseAnswers(v: unknown): Record<string, string> | null {
 export function parseSubmission(body: unknown): { submission: Submission } | { error: string } {
   if (!body || typeof body !== "object") return { error: "Bad request" };
   const b = body as Record<string, unknown>;
-  const tech = str(b.tech, 40);
+  const tech = normalizeTech(str(b.tech, 40));
   if (!tech) return { error: "Put your name in first" };
   const month = typeof b.month === "number" ? Math.round(b.month) : NaN;
   if (!PROGRAM.some((m) => m.n === month)) return { error: "Unknown month" };
