@@ -44,7 +44,7 @@ const EN: Dict = {
   starter4: "16K Dometic trips the breaker on start on a 115 V boat.",
   gateEyebrow: "Technician portal",
   gateTitle: "Technician sign-in",
-  gateIntro: "This portal is for Marine A/C & Moore technicians. Review the service procedure and the standing rules below, enter your name, and sign in. You will be asked once per device.",
+  gateIntro: "This portal is for Marine A/C & Moore technicians. Review the service procedure and the standing rules below, enter your name, and sign in. You will be asked each time the portal is opened.",
   gateProcedure: "Service procedure",
   gateStep1: "Switch off the unit's own breaker before opening the electrical box.",
   gateStep2: "Verify the terminal block is dead: L1 to L2, L1 to neutral, L1 to ground.",

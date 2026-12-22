@@ -5,8 +5,9 @@ import { getTech, setTech, subscribeTech, track } from "@/lib/tech-identity";
 import { normalizeTech } from "@/lib/tech-name";
 import { useT } from "./LangProvider";
 
-// Bump the version when the gate wording changes: every device then signs in again.
-const ACK_KEY = "macm_rules_ack_v2";
+// Session storage: the sign-in comes back every time the portal is opened fresh (new tab after closing, app relaunched).
+// The name itself stays on the device so it is prefilled and one tap confirms it.
+const ACK_KEY = "macm_rules_ack_session";
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void): (() => void) => {
   listeners.add(fn);
@@ -16,10 +17,10 @@ const subscribe = (fn: () => void): (() => void) => {
     off();
   };
 };
-// Signed in only when this device has both the acknowledgement and a tech name.
+// Signed in only when this browser session has the acknowledgement and the device has a tech name.
 const readAck = (): boolean => {
   try {
-    return localStorage.getItem(ACK_KEY) === "1" && getTech() !== "";
+    return sessionStorage.getItem(ACK_KEY) === "1" && getTech() !== "";
   } catch {
     return false;
   }
@@ -42,7 +43,7 @@ export function SafetyGate(): React.ReactElement | null {
     if (!ready) return;
     const clean = setTech(name);
     try {
-      localStorage.setItem(ACK_KEY, "1");
+      sessionStorage.setItem(ACK_KEY, "1");
     } catch {
       /* private window: shows again next load */
     }
