@@ -2,6 +2,7 @@
  * Training rig orchestrator: mounts the three section controllers into the
  * static markup, runs the simulation loop, routes tabs, and swaps units.
  */
+import { track } from "../tech-identity";
 import { createRefSection, type RefSection } from "./rig-ref";
 import { createElecSection, type ElecSection } from "./rig-elec";
 import { createCwahSection, type CwahSection } from "./rig-cwah";
@@ -36,6 +37,7 @@ export function mountRig(opts: RigOptions): RigHandle {
     unitLabel: () => `${unit.brand} ${unit.model}`,
     log: (sim, fault, ok, strikes) => {
       const entry: LogEntry = { tech: opts.techName().trim() || "Unnamed", sim, unit: `${unit.brand} ${unit.model}`, fault, ok, strikes, at: Date.now() };
+      track("service-call", `${sim} · ${entry.unit} · ${fault} · ${ok ? "correct" : "missed"}${strikes ? ` · ${strikes} strike${strikes === 1 ? "" : "s"}` : ""}`);
       void saveResult(entry).then(() => { if (cur === "progress") void renderProgress($); });
     },
   };

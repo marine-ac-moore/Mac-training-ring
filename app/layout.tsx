@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo_Black, Fraunces, Geist } from "next/font/google";
 import "./globals.css";
 import { SafetyGate } from "@/components/SafetyGate";
+import { ActivityTracker } from "@/components/ActivityTracker";
 import { SiteNav } from "@/components/SiteNav";
 import { CallButton } from "@/components/CallButton";
 import { Footer } from "@/components/Footer";
@@ -56,6 +57,7 @@ export default function RootLayout({
         <LangProvider>
           {/* Safety acknowledgement pop-up — shows on entry to the app */}
           <SafetyGate />
+          <ActivityTracker />
           <SiteNav
             business={meta.business}
             phone={meta.phone}

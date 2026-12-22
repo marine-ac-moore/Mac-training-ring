@@ -46,3 +46,5 @@ data/training-log.json
 data/training-log.json.tmp
 data/apprentice.json
 data/apprentice.json.tmp
+data/activity.json
+data/activity.json.tmp

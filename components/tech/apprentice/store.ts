@@ -1,5 +1,6 @@
 /** Browser-side helpers for the apprentice program: tech name, local drafts, shop-server submissions. */
 import type { Submission } from "@/lib/apprentice-store";
+import { track } from "@/lib/tech-identity";
 
 export type { Submission };
 
@@ -47,6 +48,7 @@ export async function submit(body: Omit<Submission, "at">): Promise<{ ok: true }
     const res = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     const data = (await res.json().catch(() => ({}))) as { success?: boolean; error?: string };
     if (!res.ok || !data.success) return { ok: false, error: data.error ?? `HTTP ${res.status}` };
+    track(`apprentice-${body.kind}`, body.kind === "test" ? `Month ${body.month}: ${body.score ?? 0} of ${body.total ?? 0}` : `Month ${body.month} worksheet turned in`);
     return { ok: true };
   } catch (err: unknown) {
     return { ok: false, error: err instanceof Error ? err.message : "Could not reach the shop server" };

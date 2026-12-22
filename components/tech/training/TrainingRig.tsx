@@ -13,10 +13,10 @@ import { boardsFor, defaultControls, findBoard, findKeypad, keypadsFor } from "@
 import { mountRig, type RigHandle } from "@/lib/training/rig";
 import { DEFAULT_UNIT_ID, UNITS, brandsForKind, findUnit, unitsFor } from "@/lib/training/units";
 import type { SystemKind, UnitModel } from "@/lib/training/types";
+import { getTech, setTech, subscribeTech, track } from "@/lib/tech-identity";
 
 const KEY_UNIT = "macm_training_unit";
 const KEY_VOLT = "macm_training_volt";
-const KEY_TECH = "macm_tech_name";
 const KEY_BOARD = "macm_training_board";
 const KEY_KEYPAD = "macm_training_keypad";
 
@@ -52,7 +52,8 @@ export function TrainingRig(): React.ReactElement {
     const vi = Number(readLocal(KEY_VOLT, "0"));
     return Number.isFinite(vi) && vi >= 0 ? vi : 0;
   });
-  const [techName, setTechName] = useState(() => readLocal(KEY_TECH, ""));
+  const [techName, setTechName] = useState(() => getTech());
+  useEffect(() => subscribeTech(() => setTechName(getTech())), []);
   const [boardId, setBoardId] = useState(() => {
     const u = unitInit(), saved = findBoard(readLocal(KEY_BOARD, ""));
     return saved && boardsFor(u.kind).includes(saved) ? saved.id : defaultControls(u.brand, u.kind, u.controls).board;
@@ -80,6 +81,7 @@ export function TrainingRig(): React.ReactElement {
       rigRef.current.setUnit(unit, v);
     }
     writeLocal(KEY_UNIT, unit.id);
+    track("rig-unit", `${unit.brand} ${unit.model}`);
     writeLocal(KEY_VOLT, String(voltageIndex));
   }, [unit, voltageIndex]);
 
@@ -104,7 +106,7 @@ export function TrainingRig(): React.ReactElement {
 
   const onBrand = useCallback((brand: string) => pick(unitsFor(unit.kind, brand)[0]), [pick, unit.kind]);
   const onUnit = useCallback((id: string) => pick(findUnit(id)), [pick]);
-  const onTech = useCallback((name: string) => { setTechName(name); writeLocal(KEY_TECH, name.trim()); }, []);
+  const onTech = useCallback((name: string) => { setTechName(name); setTech(name); }, []);
 
   return (
     <div className="flex flex-col gap-5">

@@ -4,16 +4,18 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { PROGRAM } from "@/lib/apprentice/program";
 import { HOURS_PER_SESSION, PASS_PCT, SESSIONS_PER_MONTH } from "@/lib/apprentice/types";
 import { normalizeTech } from "@/lib/tech-name";
+import { getTech, setTech as saveTech, subscribeTech } from "@/lib/tech-identity";
 import { MonthTest } from "./MonthTest";
 import { ProgressTable } from "./ProgressTable";
-import { chip, KEY_TECH, loadSubmissions, readLocal, writeLocal, type Submission } from "./store";
+import { chip, loadSubmissions, readLocal, writeLocal, type Submission } from "./store";
 import { Worksheet } from "./Worksheet";
 
 type Tab = "worksheet" | "test" | "progress";
 const KEY_MONTH = "macm_apprentice_month";
 
 export function ApprenticeProgram(): React.ReactElement {
-  const [tech, setTech] = useState(() => readLocal(KEY_TECH, ""));
+  const [tech, setTech] = useState(() => getTech());
+  useEffect(() => subscribeTech(() => setTech(getTech())), []);
   const [n, setN] = useState<number>(() => readLocal(KEY_MONTH, 1));
   const [tab, setTab] = useState<Tab>("worksheet");
   const [rows, setRows] = useState<Submission[]>([]);
@@ -34,7 +36,7 @@ export function ApprenticeProgram(): React.ReactElement {
   const worksheetAt = (m: number): number | null => mine.filter((r) => r.kind === "worksheet" && r.month === m).map((r) => r.at).sort((a, b) => b - a)[0] ?? null;
 
   const pickMonth = (m: number): void => { setN(m); writeLocal(KEY_MONTH, m); setTab("worksheet"); };
-  const onTech = (v: string): void => { setTech(v); writeLocal(KEY_TECH, v.trim()); };
+  const onTech = (v: string): void => { setTech(v); saveTech(v); };
 
   return (
     <div className="space-y-6">

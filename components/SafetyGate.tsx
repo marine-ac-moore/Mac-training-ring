@@ -1,18 +1,25 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { getSafetyFor } from "@/lib/knowledge";
+import { getTech, setTech, subscribeTech, track } from "@/lib/tech-identity";
+import { normalizeTech } from "@/lib/tech-name";
 import { useLang, useT } from "./LangProvider";
 
 const ACK_KEY = "macm_rules_ack";
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void): (() => void) => {
   listeners.add(fn);
-  return () => listeners.delete(fn);
+  const off = subscribeTech(fn);
+  return () => {
+    listeners.delete(fn);
+    off();
+  };
 };
+// Accepted only when this device has both the acknowledgement and a tech name.
 const readAck = (): boolean => {
   try {
-    return localStorage.getItem(ACK_KEY) === "1";
+    return localStorage.getItem(ACK_KEY) === "1" && getTech() !== "";
   } catch {
     return false;
   }
@@ -26,12 +33,17 @@ export function SafetyGate(): React.ReactElement | null {
   // Techs see the shop rules once per device; the full page stays under Shop rules.
   // Server renders the gate, the client hides it once this device has accepted.
   const accepted = useSyncExternalStore(subscribe, readAck, () => false);
+  const [name, setName] = useState("");
+  const ready = normalizeTech(name).length >= 2;
   const accept = (): void => {
+    if (!ready) return;
+    const clean = setTech(name);
     try {
       localStorage.setItem(ACK_KEY, "1");
     } catch {
       /* private window: shows again next load */
     }
+    track("gate-accept", clean);
     listeners.forEach((fn) => fn());
   };
 
@@ -100,10 +112,27 @@ export function SafetyGate(): React.ReactElement | null {
             {safety.acknowledgement}
           </p>
 
+          <label className="mt-6 block">
+            <span className="text-xs font-semibold uppercase tracking-wide text-aqua">{t("gateName")}</span>
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") accept();
+              }}
+              maxLength={40}
+              autoComplete="name"
+              placeholder={t("gateNamePh")}
+              className="mt-1.5 w-full rounded-xl border border-[var(--hair)] bg-[var(--ovr-1)] px-4 py-3 text-base text-ink outline-none focus:border-aqua"
+            />
+            <span className="mt-1.5 block text-[11px] text-ice/60">{t("gateNameHint")}</span>
+          </label>
+
           <button
             type="button"
             onClick={accept}
-            className="mt-6 w-full rounded-full bg-signal px-6 py-3.5 text-sm font-bold text-onaccent transition hover:brightness-105"
+            disabled={!ready}
+            className="mt-4 w-full rounded-full bg-signal px-6 py-3.5 text-sm font-bold text-onaccent transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {t("gateAccept")}
           </button>

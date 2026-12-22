@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/tech-identity";
 import { useEffect, useRef, useState } from "react";
 import { useLang, useT } from "./LangProvider";
 
@@ -63,6 +64,7 @@ export function AiChat({
   async function send(text: string): Promise<void> {
     const question = text.trim();
     if (!question || loading) return;
+    track("assistant", question);
 
     const next: ChatMessage[] = [
       ...messages,
