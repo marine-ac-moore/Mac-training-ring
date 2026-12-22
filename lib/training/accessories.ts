@@ -74,7 +74,7 @@ export const SOFT_STARTS: readonly SoftStart[] = [
   { id: "ss-115-9", model: "SmartStart III IP65 1161 9 A", volts: "115 V 60 Hz", btu: "6,000–10,000", lraMin: 30, lraMax: 45, maxFla: 9, v: 115, part: "9610002998", legacy: "298002120" },
   { id: "ss-115-16", model: "SmartStart III IP65 1161 16 A", volts: "115 V 60 Hz", btu: "10,000–18,000", lraMin: 45, lraMax: 70, maxFla: 16, v: 115, part: "9610002999", legacy: "298002121" },
   { id: "ss-230-16", model: "SmartStart III IP65 2371 16 A", volts: "208–240 V 50/60 Hz", btu: "12,000–30,000", lraMin: 30, lraMax: 85, maxFla: 16, v: 230, part: "9610003000", legacy: "298002122" },
-  { id: "ss-230-32", model: "SmartStart III IP65 2361 32 A", volts: "208–240 V 50/60 Hz", btu: "36,000–60,000", lraMin: 85, lraMax: 165, maxFla: 32, v: 230, part: "9610003001", legacy: "298002123" },
+  { id: "ss-230-32", model: "SmartStart III IP65 2361 32 A", volts: "208–240 V 50/60 Hz", btu: "36,000–60,000", lraMin: 85, lraMax: 175, maxFla: 32, v: 230, part: "9610003001", legacy: "298002123" },
 ];
 
 export const SOFT_START_RULES: readonly string[] = [
