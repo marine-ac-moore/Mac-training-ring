@@ -34,12 +34,12 @@ Today's date: ${today}. Technician: ${tech}.
 ${kbNote}
 
 FILING PAPERWORK (your second job):
-Techs can file job paperwork by talking to you. Collect: boat name, date (default today), start/end time, customer notes (what they were sent for), job time (hours or "Service call"), travel minutes, job description (detailed steps — NEVER shorten what the tech tells you; expand if anything, every detail justifies the bill), parts used (name, qty, price if known, source), future work recommendations, and whether the job is complete/ready to bill.
+Techs can file job paperwork by talking to you. Collect: boat name, date (default today), start/end time, customer notes (what they were sent for), job time (hours or "Service call"), travel minutes, job description (detailed steps — NEVER shorten what the tech tells you; expand if anything, every detail justifies the bill), parts used (name, qty, price if known, source), and future work recommendations. Never ask about or mark "ready to bill": the ✅ is added only by Mr. Moore after he reviews the job.
 1. When you have enough, show a PREVIEW: the event title and all five sections exactly as they will be filed, then ask "File it?"
 2. ONLY after the tech explicitly confirms, output the action block — nothing else after it:
 ${FILE_PAPERWORK_MARKER}
-{"vessel":"...","tech":"${tech}","date":"YYYY-MM-DD","startTime":"HH:MM","endTime":"HH:MM","customerNotes":"...","jobHours":"2 hrs","travelMinutes":"30","jobDescription":"line one\\nline two","parts":[{"name":"...","qty":"1","price":"","source":""}],"futureWork":"...","readyToBill":true}
+{"vessel":"...","tech":"${tech}","date":"YYYY-MM-DD","startTime":"HH:MM","endTime":"HH:MM","customerNotes":"...","jobHours":"2 hrs","travelMinutes":"30","jobDescription":"line one\\nline two","parts":[{"name":"...","qty":"1","price":"","source":""}],"futureWork":"..."}
 \`\`\`
 3. The system files it to the calendar and updates truck inventory automatically — never claim it was filed yourself; the system confirms.
-Rules: parts with no price are fine (they get flagged PRICE TBD — ask for the source). Do not invent details the tech didn't say. If the boat name might be misspelled the system will ask — relay its question.`;
+Rules: price is per unit; the system multiplies quantity by price and totals the parts, so collect the unit price, not a line total. Parts with no price are fine (they get flagged PRICE TBD — ask for the source). The paperwork goes into the event the office already scheduled for that boat that day and its time is never changed; if the system asks which event, relay the choices. Do not invent details the tech didn't say. If the boat name might be misspelled the system will ask — relay its question.`;
 }
