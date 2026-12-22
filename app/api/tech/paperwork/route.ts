@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
-import { createCalendarEvent } from "@/lib/gcal";
+import { decide, matchEvents, officeNotes, type DayEvent, type MatchedEvent } from "@/lib/calendar-match";
+import { createCalendarEvent, listEventsOn, patchCalendarEvent } from "@/lib/gcal";
 import { deductFromTruck } from "@/lib/inventory";
 import { nasGuard, resolveVessel, savePhotos, type TechSubfolder } from "@/lib/nas";
 import {
   buildDescription,
   eventTitle,
+  markTitle,
   TECH_COLOR,
   type Paperwork,
 } from "@/lib/paperwork";
@@ -15,6 +17,38 @@ export const maxDuration = 120;
 
 const MAX_PHOTOS = 20;
 const MAX_PHOTO_BYTES = 25 * 1024 * 1024;
+
+const NEW_EVENT_MINUTES = 60;
+
+/** Only the fields the tech may see; descriptions stay on the server. */
+function publicEvent(m: MatchedEvent): { id: string; summary: string; start: string; end: string; match: MatchedEvent["match"]; alreadyFiled: boolean } {
+  return { id: m.id, summary: m.summary, start: m.start, end: m.end, match: m.match, alreadyFiled: m.alreadyFiled };
+}
+
+/** Paperwork into the scheduled event: title keeps its name (plus ✅ when ready to bill), body gets the template, time untouched. */
+async function attachToEvent(ev: DayEvent, p: Paperwork): Promise<{ id: string }> {
+  const color = TECH_COLOR[p.tech];
+  return patchCalendarEvent(ev.id, {
+    summary: markTitle(ev.summary, p.readyToBill),
+    description: buildDescription(p, officeNotes(ev.description)),
+    // An uncolored (upcoming) event takes the tech's color; any color the office chose stays.
+    ...(ev.colorId || !color ? {} : { colorId: color }),
+  });
+}
+
+/** No scheduled event for this boat today: a one-hour block at the tech's start time, so it does not swallow the day view. */
+async function createNewEvent(p: Paperwork): Promise<{ id: string }> {
+  const [h, m] = p.startTime.split(":").map(Number);
+  const endMin = Math.min(h * 60 + m + NEW_EVENT_MINUTES, 23 * 60 + 59);
+  const endTime = `${String(Math.floor(endMin / 60)).padStart(2, "0")}:${String(endMin % 60).padStart(2, "0")}`;
+  return createCalendarEvent({
+    title: eventTitle(p),
+    description: buildDescription(p),
+    startISO: `${p.date}T${p.startTime}:00`,
+    endISO: `${p.date}T${endTime}:00`,
+    colorId: TECH_COLOR[p.tech],
+  });
+}
 
 function bad(message: string, status = 400): NextResponse {
   return NextResponse.json({ ok: false, error: message }, { status });
@@ -71,18 +105,39 @@ export async function POST(req: Request): Promise<NextResponse> {
   }
 
   // --- 1. Calendar event (the system of record) ---
+  // The office schedules the job; the tech's paperwork goes INTO that event. Its start and end are never changed.
+  // If the day holds a near-miss name, two candidates, or paperwork already filed, the tech is asked before anything is touched.
+  const eventChoice = String(form.get("eventChoice") ?? "");
   let eventId: string;
+  let filed: "attached" | "created";
   try {
-    const created = await createCalendarEvent({
-      title: eventTitle(paperwork),
-      description: buildDescription(paperwork),
-      startISO: `${paperwork.date}T${paperwork.startTime}:00`,
-      endISO: `${paperwork.date}T${paperwork.endTime}:00`,
-      colorId: TECH_COLOR[paperwork.tech],
-    });
-    eventId = created.id;
+    if (eventChoice && eventChoice !== "new") {
+      const chosen = (await listEventsOn(paperwork.date)).find((e) => e.id === eventChoice);
+      if (!chosen) return bad("That calendar event is no longer on that day. Reload and file again.", 409);
+      eventId = (await attachToEvent(chosen, paperwork)).id;
+      filed = "attached";
+    } else if (eventChoice === "new") {
+      eventId = (await createNewEvent(paperwork)).id;
+      filed = "created";
+    } else {
+      const matches = matchEvents(paperwork.vessel, await listEventsOn(paperwork.date));
+      const plan = decide(matches);
+      if (plan.action === "ask") {
+        return NextResponse.json(
+          { ok: false, needsEventChoice: true, typed: paperwork.vessel, date: paperwork.date, events: matches.map(publicEvent) },
+          { status: 409 },
+        );
+      }
+      if (plan.action === "attach") {
+        eventId = (await attachToEvent(plan.event, paperwork)).id;
+        filed = "attached";
+      } else {
+        eventId = (await createNewEvent(paperwork)).id;
+        filed = "created";
+      }
+    }
   } catch (e) {
-    console.error("paperwork: calendar create failed", e);
+    console.error("paperwork: calendar write failed", e);
     return bad("Couldn't save to the calendar — paperwork NOT filed. Try again or call the office.", 502);
   }
 
@@ -127,5 +182,5 @@ export async function POST(req: Request): Promise<NextResponse> {
     console.error("paperwork: inventory deduct failed", e);
   }
 
-  return NextResponse.json({ ok: true, eventId, photos: photoResult, deducted });
+  return NextResponse.json({ ok: true, eventId, filed, photos: photoResult, deducted });
 }

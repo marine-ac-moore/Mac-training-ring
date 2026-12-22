@@ -41,35 +41,73 @@ function bullets(text: string, empty = "- "): string {
   return lines.length ? lines.join("\n") : empty;
 }
 
-function partLine(p: PartLine): string {
-  const qty = p.qty?.trim() ? `${p.qty.trim()}x ` : "";
-  const src = p.source?.trim() ? ` (source: ${p.source.trim()})` : "";
-  const price = p.price?.trim()
-    ? ` — $${p.price.trim().replace(/^\$/, "")}`
-    : ` — (PRICE TBD — source: ${p.source?.trim() || "ASK"})`;
-  return p.price?.trim()
-    ? `- ${qty}${p.name.trim()}${price}${src}`
-    : `- ${qty}${p.name.trim()}${price}`;
+/** "$12.50", "12.5", "12,50" → 12.5; anything else → null (price to be determined). */
+export function parseMoney(v: string | undefined): number | null {
+  if (!v) return null;
+  const n = Number(v.replace(/[$,\s]/g, ""));
+  return Number.isFinite(n) && n >= 0 ? n : null;
 }
 
-export function buildDescription(p: Paperwork): string {
-  const jobTime = p.travelMinutes?.trim()
-    ? `${p.jobHours.trim()} (travel: ${p.travelMinutes.trim()} min)`
-    : p.jobHours.trim();
+/** Quantity defaults to 1 when blank; "8", "8x", "8 ea" all read as 8. */
+export function parseQty(v: string | undefined): number {
+  const n = Number((v ?? "").replace(/[^0-9.]/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : 1;
+}
 
+export const money = (n: number): string => `$${n.toFixed(2)}`;
+
+export interface PartsTotal {
+  total: number;
+  /** Lines with no price: the total is incomplete until they are priced. */
+  tbd: number;
+}
+
+/** The math the office used to do by hand: quantity times unit price, summed. */
+export function partsTotal(parts: PartLine[]): PartsTotal {
+  return parts
+    .filter((p) => p.name.trim())
+    .reduce<PartsTotal>(
+      (acc, p) => {
+        const price = parseMoney(p.price);
+        return price === null ? { ...acc, tbd: acc.tbd + 1 } : { ...acc, total: acc.total + price * parseQty(p.qty) };
+      },
+      { total: 0, tbd: 0 },
+    );
+}
+
+function partLine(p: PartLine): string {
+  const qty = parseQty(p.qty);
+  const price = parseMoney(p.price);
+  const src = p.source?.trim() ? ` (source: ${p.source.trim()})` : "";
+  const name = `${qty}x ${p.name.trim()}`;
+  if (price === null) return `- ${name} — (PRICE TBD — source: ${p.source?.trim() || "ASK"})`;
+  return qty === 1 ? `- ${name} — ${money(price)}${src}` : `- ${name} — ${money(price)} each = ${money(price * qty)}${src}`;
+}
+
+function partsSection(parts: PartLine[]): string {
+  if (!parts.length) return "- ";
+  const t = partsTotal(parts);
+  const note = t.tbd ? ` (+ ${t.tbd} line${t.tbd === 1 ? "" : "s"} PRICE TBD)` : "";
+  return [...parts.map(partLine), `Parts total: ${money(t.total)}${note}`].join("\n");
+}
+
+export function buildDescription(p: Paperwork, officeNotes: string[] = []): string {
+  const travel = p.travelMinutes?.trim() ? `${p.travelMinutes.trim().replace(/[^0-9.]/g, "") || p.travelMinutes.trim()} min` : "none";
   const parts = p.parts.filter((x) => x.name.trim());
+  const notes = [...officeNotes.map((l) => `- ${l}`), bullets(p.customerNotes, "")].filter(Boolean).join("\n") || "- N/A";
 
   return [
     "Customer notes to tech:",
-    bullets(p.customerNotes, "- N/A"),
+    notes,
     "",
-    `Job time: ${jobTime}`,
+    `Job time: ${p.jobHours.trim()}`,
+    `Travel time: ${travel}`,
     "",
     "Job description:",
     bullets(p.jobDescription),
     "",
     "Parts:",
-    parts.length ? parts.map(partLine).join("\n") : "- ",
+    partsSection(parts),
     "",
     "Future work/estimates/recommendations:",
     bullets(p.futureWork),
@@ -79,4 +117,9 @@ export function buildDescription(p: Paperwork): string {
 export function eventTitle(p: Paperwork): string {
   const base = p.vessel.trim();
   return p.readyToBill ? `${base} ✅` : base;
+}
+
+/** An existing event keeps its title; the only change allowed is adding the ready-to-bill mark. */
+export function markTitle(existing: string, readyToBill: boolean): string {
+  return readyToBill && !existing.includes("✅") ? `${existing.trim()} ✅` : existing;
 }

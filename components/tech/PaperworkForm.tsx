@@ -1,7 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { PartLine } from "@/lib/paperwork";
+import { money, parseMoney, parseQty, partsTotal, type PartLine } from "@/lib/paperwork";
+
+interface DayEventChoice {
+  id: string;
+  summary: string;
+  start: string;
+  end: string;
+  match: "exact" | "close" | "other";
+  alreadyFiled: boolean;
+}
+
+const MATCH_LABEL: Record<DayEventChoice["match"], string> = { exact: "Same name", close: "Close name", other: "" };
+
+function eventTime(iso: string): string {
+  if (!iso.includes("T")) return "All day";
+  return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
 
 const TECHS = [
   { id: "edgar", label: "Edgar" },
@@ -50,6 +66,9 @@ export function PaperworkForm(): React.ReactElement {
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const [resolution, setResolution] = useState<{ typed: string; suggestions: string[] } | null>(null);
   const [createNew, setCreateNew] = useState(false);
+  const [eventChoice, setEventChoice] = useState<string>("");
+  const [dayEvents, setDayEvents] = useState<{ typed: string; date: string; events: DayEventChoice[] } | null>(null);
+  const totals = partsTotal(parts);
 
   useEffect(() => {
     fetch("/api/tech/vessels")
@@ -70,8 +89,9 @@ export function PaperworkForm(): React.ReactElement {
     setParts((prev) => prev.map((p, j) => (j === i ? { ...p, ...patch } : p)));
   }
 
-  async function submit(): Promise<void> {
+  async function submit(choice: string = eventChoice): Promise<void> {
     setResult(null);
+    setDayEvents(null);
     if (!vessel.trim()) return setResult({ ok: false, text: "Boat name is required." });
     if (!jobDescription.trim())
       return setResult({ ok: false, text: "Job description is required." });
@@ -91,12 +111,17 @@ export function PaperworkForm(): React.ReactElement {
       fd.set("photoFolder", photoFolder);
       fd.set("photoFolderName", photoFolderName);
       fd.set("createNew", String(createNew));
+      fd.set("eventChoice", choice);
       for (const f of Array.from(fileRef.current?.files ?? [])) fd.append("photos", f);
 
       const resp = await fetch("/api/tech/paperwork", { method: "POST", body: fd });
       const data = await resp.json();
       if (data.needsResolution) {
         setResolution({ typed: data.typed, suggestions: data.suggestions ?? [] });
+        return;
+      }
+      if (data.needsEventChoice) {
+        setDayEvents({ typed: data.typed, date: data.date, events: data.events ?? [] });
         return;
       }
       if (!data.ok) {
@@ -112,7 +137,9 @@ export function PaperworkForm(): React.ReactElement {
               .map((d: { name: string; qty: number; nowOnHand: number }) => `${d.qty}x ${d.name} (${d.nowOnHand} left)`)
               .join(", ")}.`
           : "";
-        setResult({ ok: true, text: `Paperwork filed to the calendar.${photoNote}${invNote}` });
+        const where = data.filed === "attached" ? "Paperwork added to the scheduled calendar event; its time was left as is." : "New one-hour calendar event created for this job.";
+        setResult({ ok: true, text: `${where}${photoNote}${invNote}` });
+        setEventChoice("");
         setCustomerNotes(""); setJobHours(""); setTravelMinutes("");
         setJobDescription(""); setFutureWork(""); setReadyToBill(false);
         setParts([{ name: "", qty: "", price: "", source: "" }]);
@@ -149,7 +176,7 @@ export function PaperworkForm(): React.ReactElement {
       <div>
         <span className={label}>Boat name</span>
         <input list="macm-vessels" className={field} value={vessel} placeholder="e.g. Skull Duggary"
-          onChange={(e) => { setVessel(e.target.value); setCreateNew(false); setResolution(null); }} />
+          onChange={(e) => { setVessel(e.target.value); setCreateNew(false); setResolution(null); setEventChoice(""); setDayEvents(null); }} />
         <datalist id="macm-vessels">
           {vessels.map((v) => <option key={v} value={v} />)}
         </datalist>
@@ -158,7 +185,7 @@ export function PaperworkForm(): React.ReactElement {
       <div className="grid grid-cols-3 gap-2">
         <div>
           <span className={label}>Date</span>
-          <input type="date" className={field} value={date} onChange={(e) => setDate(e.target.value)} />
+          <input type="date" className={field} value={date} onChange={(e) => { setDate(e.target.value); setEventChoice(""); setDayEvents(null); }} />
         </div>
         <div>
           <span className={label}>Start</span>
@@ -169,6 +196,8 @@ export function PaperworkForm(): React.ReactElement {
           <input type="time" className={field} value={endTime} onChange={(e) => setEndTime(e.target.value)} />
         </div>
       </div>
+
+      <p className="-mt-3 text-xs text-muted">Start and end only place a new event if the job is not on the calendar yet. A scheduled event keeps the time the office gave it.</p>
 
       <div>
         <span className={label}>Customer notes to tech (what were you sent for?)</span>
@@ -200,15 +229,18 @@ export function PaperworkForm(): React.ReactElement {
         <span className={label}>Parts used</span>
         <div className="flex flex-col gap-2">
           {parts.map((p, i) => (
-            <div key={i} className="grid grid-cols-[1fr_64px_84px_1fr] gap-1.5">
+            <div key={i} className="grid grid-cols-[1fr_56px_80px_1fr_78px] items-center gap-1.5">
               <input className={field} value={p.name} placeholder="Part"
                 onChange={(e) => setPart(i, { name: e.target.value })} />
               <input className={field} value={p.qty} placeholder="Qty" inputMode="numeric"
                 onChange={(e) => setPart(i, { qty: e.target.value })} />
-              <input className={field} value={p.price} placeholder="$ or blank" inputMode="decimal"
+              <input className={field} value={p.price} placeholder="$ each" inputMode="decimal"
                 onChange={(e) => setPart(i, { price: e.target.value })} />
               <input className={field} value={p.source} placeholder="Source (RDP…)"
                 onChange={(e) => setPart(i, { source: e.target.value })} />
+              <span className="text-right text-sm tabular-nums text-ink-soft">
+                {p.name.trim() ? (parseMoney(p.price) === null ? "TBD" : money(parseMoney(p.price)! * parseQty(p.qty))) : ""}
+              </span>
             </div>
           ))}
         </div>
@@ -216,7 +248,8 @@ export function PaperworkForm(): React.ReactElement {
           onClick={() => setParts((prev) => [...prev, { name: "", qty: "", price: "", source: "" }])}>
           + add part
         </button>
-        <p className="mt-1 text-xs text-muted">No price? Leave it blank — it gets flagged PRICE TBD with your source.</p>
+        <p className="mt-2 text-sm font-semibold text-ink">Parts total: {money(totals.total)}{totals.tbd ? ` + ${totals.tbd} line${totals.tbd === 1 ? "" : "s"} TBD` : ""}</p>
+        <p className="mt-1 text-xs text-muted">Price is per unit; the line total is quantity times price. No price? Leave it blank and it is flagged PRICE TBD with your source.</p>
       </div>
 
       <div>
@@ -290,7 +323,30 @@ export function PaperworkForm(): React.ReactElement {
           </div>
         </div>
       )}
-      <button type="button" disabled={busy} onClick={submit}
+      {dayEvents && (
+        <div className="rounded-xl border border-signal/40 bg-signal/5 p-3">
+          <p className="mb-1 text-sm font-semibold text-ink">
+            The calendar already has events on {dayEvents.date} that look like &ldquo;{dayEvents.typed}&rdquo;. Which one is this job?
+          </p>
+          <p className="mb-2 text-xs text-muted">Nothing has been changed yet. Attaching keeps the event&apos;s time exactly as scheduled.</p>
+          <div className="flex flex-col gap-1.5">
+            {dayEvents.events.filter((e) => e.match !== "other").map((e) => (
+              <button key={e.id} type="button" disabled={busy}
+                onClick={() => { setEventChoice(e.id); void submit(e.id); }}
+                className="rounded-lg border border-line bg-paper px-3 py-2 text-left text-sm text-ink">
+                <span className="font-semibold text-aqua">{e.summary}</span>
+                <span className="ml-2 text-xs text-muted">{eventTime(e.start)} · {MATCH_LABEL[e.match]}{e.alreadyFiled ? " · paperwork already on it (will be replaced)" : ""}</span>
+              </button>
+            ))}
+            <button type="button" disabled={busy}
+              onClick={() => { setEventChoice("new"); void submit("new"); }}
+              className="rounded-lg border border-dashed border-line px-3 py-2 text-left text-sm text-ink-soft">
+              None of these — create a new event for this job
+            </button>
+          </div>
+        </div>
+      )}
+      <button type="button" disabled={busy} onClick={() => void submit()}
         className="rounded-xl bg-signal py-3.5 text-base font-bold text-onaccent transition disabled:opacity-50">
         {busy ? "Filing…" : "File paperwork"}
       </button>
