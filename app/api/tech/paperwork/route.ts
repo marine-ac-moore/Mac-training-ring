@@ -6,7 +6,6 @@ import { nasGuard, resolveVessel, savePhotos, type TechSubfolder } from "@/lib/n
 import {
   buildDescription,
   eventTitle,
-  markTitle,
   TECH_COLOR,
   type Paperwork,
 } from "@/lib/paperwork";
@@ -25,11 +24,10 @@ function publicEvent(m: MatchedEvent): { id: string; summary: string; start: str
   return { id: m.id, summary: m.summary, start: m.start, end: m.end, match: m.match, alreadyFiled: m.alreadyFiled };
 }
 
-/** Paperwork into the scheduled event: title keeps its name (plus ✅ when ready to bill), body gets the template, time untouched. */
+/** Paperwork into the scheduled event: title untouched, body gets the template, time untouched. */
 async function attachToEvent(ev: DayEvent, p: Paperwork): Promise<{ id: string }> {
   const color = TECH_COLOR[p.tech];
   return patchCalendarEvent(ev.id, {
-    summary: markTitle(ev.summary, p.readyToBill),
     description: buildDescription(p, officeNotes(ev.description)),
     // An uncolored (upcoming) event takes the tech's color; any color the office chose stays.
     ...(ev.colorId || !color ? {} : { colorId: color }),

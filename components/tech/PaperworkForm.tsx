@@ -57,7 +57,6 @@ export function PaperworkForm(): React.ReactElement {
   const [jobDescription, setJobDescription] = useState("");
   const [parts, setParts] = useState<PartLine[]>([{ name: "", qty: "", price: "", source: "" }]);
   const [futureWork, setFutureWork] = useState("");
-  const [readyToBill, setReadyToBill] = useState(false);
   const [photoFolder, setPhotoFolder] = useState<"evidence" | "spec" | "job">("evidence");
   const [photoFolderName, setPhotoFolderName] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -105,7 +104,7 @@ export function PaperworkForm(): React.ReactElement {
         "paperwork",
         JSON.stringify({
           vessel, tech, date, startTime, endTime, customerNotes,
-          jobHours, travelMinutes, jobDescription, parts, futureWork, readyToBill,
+          jobHours, travelMinutes, jobDescription, parts, futureWork,
         }),
       );
       fd.set("photoFolder", photoFolder);
@@ -141,7 +140,7 @@ export function PaperworkForm(): React.ReactElement {
         setResult({ ok: true, text: `${where}${photoNote}${invNote}` });
         setEventChoice("");
         setCustomerNotes(""); setJobHours(""); setTravelMinutes("");
-        setJobDescription(""); setFutureWork(""); setReadyToBill(false);
+        setJobDescription(""); setFutureWork("");
         setParts([{ name: "", qty: "", price: "", source: "" }]);
         setPhotoCount(0);
         if (fileRef.current) fileRef.current.value = "";
@@ -286,13 +285,6 @@ export function PaperworkForm(): React.ReactElement {
         {photoCount > 0 && <p className="mt-1 text-xs text-muted">{photoCount} file(s) ready</p>}
       </div>
 
-      <label className="flex items-center gap-3 rounded-xl border border-line bg-paper p-3">
-        <input type="checkbox" checked={readyToBill} onChange={(e) => setReadyToBill(e.target.checked)}
-          className="size-5 accent-[#188038]" />
-        <span className="text-sm text-ink">
-          <strong>Job complete — ready to bill</strong> (adds the ✅)
-        </span>
-      </label>
 
       {result && (
         <p className={`rounded-lg p-3 text-sm font-medium ${

@@ -23,7 +23,6 @@ export interface Paperwork {
   jobDescription: string; // free text; lines become bullets
   parts: PartLine[];
   futureWork: string;
-  readyToBill: boolean;
 }
 
 export const TECH_COLOR: Record<string, string | undefined> = {
@@ -114,12 +113,7 @@ export function buildDescription(p: Paperwork, officeNotes: string[] = []): stri
   ].join("\n");
 }
 
+/** The boat name only. The ✅ ready-to-bill mark is Mr. Moore's to add after he reviews the job; the portal never writes it. */
 export function eventTitle(p: Paperwork): string {
-  const base = p.vessel.trim();
-  return p.readyToBill ? `${base} ✅` : base;
-}
-
-/** An existing event keeps its title; the only change allowed is adding the ready-to-bill mark. */
-export function markTitle(existing: string, readyToBill: boolean): string {
-  return readyToBill && !existing.includes("✅") ? `${existing.trim()} ✅` : existing;
+  return p.vessel.trim();
 }
