@@ -6,7 +6,8 @@ import { getTech, setTech, subscribeTech, track } from "@/lib/tech-identity";
 import { normalizeTech } from "@/lib/tech-name";
 import { useLang, useT } from "./LangProvider";
 
-const ACK_KEY = "macm_rules_ack";
+// Bump the version when the gate wording changes: every device then accepts again and re-enters its name.
+const ACK_KEY = "macm_rules_ack_v2";
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void): (() => void) => {
   listeners.add(fn);
@@ -33,7 +34,7 @@ export function SafetyGate(): React.ReactElement | null {
   // Techs see the shop rules once per device; the full page stays under Shop rules.
   // Server renders the gate, the client hides it once this device has accepted.
   const accepted = useSyncExternalStore(subscribe, readAck, () => false);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(() => getTech());
   const ready = normalizeTech(name).length >= 2;
   const accept = (): void => {
     if (!ready) return;
