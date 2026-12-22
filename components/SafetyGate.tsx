@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { getSafetyFor } from "@/lib/knowledge";
 import { getTech, setTech, subscribeTech, track } from "@/lib/tech-identity";
 import { normalizeTech } from "@/lib/tech-name";
-import { useLang, useT } from "./LangProvider";
+import { useT } from "./LangProvider";
 
-// Bump the version when the gate wording changes: every device then accepts again and re-enters its name.
+// Bump the version when the gate wording changes: every device then signs in again.
 const ACK_KEY = "macm_rules_ack_v2";
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void): (() => void) => {
@@ -17,7 +16,7 @@ const subscribe = (fn: () => void): (() => void) => {
     off();
   };
 };
-// Accepted only when this device has both the acknowledgement and a tech name.
+// Signed in only when this device has both the acknowledgement and a tech name.
 const readAck = (): boolean => {
   try {
     return localStorage.getItem(ACK_KEY) === "1" && getTech() !== "";
@@ -26,17 +25,20 @@ const readAck = (): boolean => {
   }
 };
 
-export function SafetyGate(): React.ReactElement | null {
-  const { lang } = useLang();
-  const t = useT();
-  const safety = getSafetyFor(lang);
+const field = "mt-1.5 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--surface-sunk)] px-4 py-3 text-base text-ink outline-none transition focus:border-aqua";
 
-  // Techs see the shop rules once per device; the full page stays under Shop rules.
-  // Server renders the gate, the client hides it once this device has accepted.
+export function SafetyGate(): React.ReactElement | null {
+  const t = useT();
+  const steps = [1, 2, 3, 4, 5].map((i) => t(`gateStep${i}`));
+  const rules = [1, 2, 3, 4, 5].map((i) => t(`gateRule${i}`));
+  const note = t("gateProcedureNote");
+
   const accepted = useSyncExternalStore(subscribe, readAck, () => false);
   const [name, setName] = useState(() => getTech());
-  const ready = normalizeTech(name).length >= 2;
-  const accept = (): void => {
+  const [agreed, setAgreed] = useState(false);
+  const ready = normalizeTech(name).length >= 2 && agreed;
+
+  const signIn = (): void => {
     if (!ready) return;
     const clean = setTech(name);
     try {
@@ -61,93 +63,75 @@ export function SafetyGate(): React.ReactElement | null {
   if (accepted) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="gate-title"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 backdrop-blur-sm sm:items-center"
-    >
-      <div className="bg-abyss max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[var(--hair)] text-ink shadow-[var(--shadow-float)]">
-        <div className="p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <span
-              className="flex size-11 items-center justify-center rounded-2xl bg-coral/20 text-2xl"
-              aria-hidden
-            >
-              ⚠️
-            </span>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-aqua">
-              {t("gateEyebrow")}
-            </p>
+    <div role="dialog" aria-modal="true" aria-labelledby="gate-title" className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg-deep)] text-ink">
+      <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col px-5 py-8 sm:px-8 sm:py-12">
+        <header className="flex items-baseline justify-between border-b border-[var(--hair)] pb-5">
+          <span className="font-[family-name:var(--font-brand)] text-sm uppercase tracking-wide text-ink sm:text-base">Marine A/C &amp; Moore</span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{t("gateEyebrow")}</span>
+        </header>
+
+        <h1 id="gate-title" className="mt-8 font-[family-name:var(--font-display)] text-3xl font-medium leading-tight sm:text-4xl">
+          {t("gateTitle")}
+        </h1>
+        <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">{t("gateIntro")}</p>
+
+        <section className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="rounded-xl border border-[var(--hair)] bg-[var(--paper)] p-5">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-aqua">{t("gateProcedure")}</h2>
+            <ol className="mt-3 space-y-2">
+              {steps.map((s, i) => (
+                <li key={i} className="flex gap-3 text-[13.5px] leading-snug text-ink-soft">
+                  <span className="w-5 shrink-0 font-[family-name:var(--font-display)] text-base leading-none text-aqua">{i + 1}</span>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ol>
+            {note && <p className="mt-4 border-t border-[var(--hair)] pt-3 text-xs leading-relaxed text-muted">{note}</p>}
           </div>
 
-          <h2
-            id="gate-title"
-            className="mt-4 font-[family-name:var(--font-display)] text-2xl leading-tight"
-          >
-            {t("gateTitle")}
-          </h2>
-
-          <p className="mt-3 text-sm leading-relaxed text-ice/85 text-pretty">
-            {safety.coreRule}
-          </p>
-
-          <div className="mt-5 rounded-2xl border border-[var(--hair)] bg-[var(--ovr-1)] p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-coral">
-              {t("gateNever")}
-            </p>
-            <ul className="mt-2 space-y-1.5">
-              {safety.doNotAttempt.slice(0, 4).map((item, i) => (
-                <li
-                  key={i}
-                  className="flex gap-2 text-[13px] leading-relaxed text-ice/85"
-                >
-                  <span className="mt-1.5 size-1 shrink-0 rounded-full bg-coral" />
-                  {item}
+          <div className="rounded-xl border border-[var(--hair)] bg-[var(--paper)] p-5">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-coral">{t("gateNever")}</h2>
+            <ul className="mt-3 space-y-2.5">
+              {rules.map((item, i) => (
+                <li key={i} className="flex gap-3 text-[13.5px] leading-snug text-ink-soft">
+                  <span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-coral" />
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
+        </section>
 
-          <p className="mt-5 text-[13px] leading-relaxed text-ice/75 text-pretty">
-            {safety.acknowledgement}
-          </p>
+        <form
+          className="mt-8 rounded-xl border border-[var(--line-strong)] bg-[var(--paper)] p-5 sm:p-6"
+          onSubmit={(e) => {
+            e.preventDefault();
+            signIn();
+          }}
+        >
+          <label className="block">
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">{t("gateName")}</span>
+            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} autoComplete="name" placeholder={t("gateNamePh")} className={field} />
+          </label>
 
-          <label className="mt-6 block">
-            <span className="text-xs font-semibold uppercase tracking-wide text-aqua">{t("gateName")}</span>
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") accept();
-              }}
-              maxLength={40}
-              autoComplete="name"
-              placeholder={t("gateNamePh")}
-              className="mt-1.5 w-full rounded-xl border border-[var(--hair)] bg-[var(--ovr-1)] px-4 py-3 text-base text-ink outline-none focus:border-aqua"
-            />
-            <span className="mt-1.5 block text-[11px] text-ice/60">{t("gateNameHint")}</span>
+          <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm leading-snug text-ink-soft">
+            <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-[var(--aqua)]" />
+            <span>{t("gateAck")}</span>
           </label>
 
           <button
-            type="button"
-            onClick={accept}
+            type="submit"
             disabled={!ready}
-            className="mt-4 w-full rounded-full bg-signal px-6 py-3.5 text-sm font-bold text-onaccent transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
+            className="mt-6 w-full rounded-lg bg-ink px-6 py-3 text-sm font-semibold text-[var(--bg-deep)] transition hover:bg-[var(--ice)] disabled:cursor-not-allowed disabled:opacity-35"
           >
             {t("gateAccept")}
           </button>
-          <a
-            href="https://www.google.com"
-            className="mt-3 block text-center text-xs text-ice/60 underline-offset-2 hover:underline"
-          >
-            {t("gateLeave")}
-          </a>
+        </form>
 
-          <p className="mt-5 border-t border-[var(--hair)] pt-4 text-[11px] leading-relaxed text-ice/50">
-            {t("gateAgree")}
-          </p>
-        </div>
+        <footer className="mt-6 flex flex-col gap-2 text-xs leading-relaxed text-muted sm:flex-row sm:items-start sm:justify-between">
+          <p className="max-w-prose">{t("gateAgree")}</p>
+          <a href="https://www.google.com" className="shrink-0 underline-offset-2 hover:text-ink hover:underline">{t("gateLeave")}</a>
+        </footer>
       </div>
     </div>
   );
