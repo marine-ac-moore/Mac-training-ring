@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { money, parseMoney, parseQty, partsTotal, type PartLine } from "@/lib/paperwork";
+import { summarizeGroups, type PhotoFolder } from "@/lib/photo-batch";
+import { PhotoQueue } from "@/components/tech/photos/PhotoQueue";
+import { appendPhotosToForm, type QueuedPhoto } from "@/components/tech/photos/queue";
 
 interface DayEventChoice {
   id: string;
@@ -34,6 +37,22 @@ function nowTime(offsetMin = 0): string {
   return d.toTimeString().slice(0, 5);
 }
 
+interface PhotoResult {
+  saved: number;
+  skipped: number;
+  folders: { folder: PhotoFolder; count: number }[];
+  error?: string;
+}
+
+/** One sentence for the confirmation line: how many pictures landed where, and what was skipped. */
+function photoSummary(r: PhotoResult | undefined): string {
+  if (!r) return "";
+  if (r.error) return ` ⚠️ ${r.error}`;
+  const skipped = r.skipped ? ` ${r.skipped} skipped — over the 25 MB limit.` : "";
+  if (!r.saved) return skipped;
+  return ` ${r.saved} photo${r.saved === 1 ? "" : "s"} filed (${summarizeGroups(r.folders)}).${skipped}`;
+}
+
 const field =
   "w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-[15px] text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-aqua/50";
 const label = "mb-1 block text-[13px] font-semibold text-ink-soft";
@@ -57,10 +76,7 @@ export function PaperworkForm(): React.ReactElement {
   const [jobDescription, setJobDescription] = useState("");
   const [parts, setParts] = useState<PartLine[]>([{ name: "", qty: "", price: "", source: "" }]);
   const [futureWork, setFutureWork] = useState("");
-  const [photoFolder, setPhotoFolder] = useState<"evidence" | "spec" | "job">("evidence");
-  const [photoFolderName, setPhotoFolderName] = useState("");
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [photoCount, setPhotoCount] = useState(0);
+  const [photos, setPhotos] = useState<QueuedPhoto[]>([]);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const [resolution, setResolution] = useState<{ typed: string; suggestions: string[] } | null>(null);
@@ -107,11 +123,9 @@ export function PaperworkForm(): React.ReactElement {
           jobHours, travelMinutes, jobDescription, parts, futureWork,
         }),
       );
-      fd.set("photoFolder", photoFolder);
-      fd.set("photoFolderName", photoFolderName);
       fd.set("createNew", String(createNew));
       fd.set("eventChoice", choice);
-      for (const f of Array.from(fileRef.current?.files ?? [])) fd.append("photos", f);
+      appendPhotosToForm(fd, photos);
 
       const resp = await fetch("/api/tech/paperwork", { method: "POST", body: fd });
       const data = await resp.json();
@@ -126,11 +140,7 @@ export function PaperworkForm(): React.ReactElement {
       if (!data.ok) {
         setResult({ ok: false, text: data.error || "Something went wrong — try again." });
       } else {
-        const photoNote = data.photos?.error
-          ? ` ⚠️ ${data.photos.error}`
-          : data.photos?.saved
-            ? ` ${data.photos.saved} photo(s) filed.`
-            : "";
+        const photoNote = photoSummary(data.photos);
         const invNote = data.deducted?.length
           ? ` Truck inventory updated: ${data.deducted
               .map((d: { name: string; qty: number; nowOnHand: number }) => `${d.qty}x ${d.name} (${d.nowOnHand} left)`)
@@ -142,8 +152,7 @@ export function PaperworkForm(): React.ReactElement {
         setCustomerNotes(""); setJobHours(""); setTravelMinutes("");
         setJobDescription(""); setFutureWork("");
         setParts([{ name: "", qty: "", price: "", source: "" }]);
-        setPhotoCount(0);
-        if (fileRef.current) fileRef.current.value = "";
+        setPhotos([]);
       }
     } catch {
       setResult({ ok: false, text: "Network problem — paperwork NOT saved. Try again." });
@@ -257,33 +266,7 @@ export function PaperworkForm(): React.ReactElement {
           placeholder="Recommend evaporator replacement…" onChange={(e) => setFutureWork(e.target.value)} />
       </div>
 
-      <div className="rounded-xl border border-line bg-paper p-3">
-        <span className={label}>Photos → boat folder</span>
-        <div className="mb-2 flex flex-wrap gap-2">
-          {(
-            [
-              ["evidence", "Evidence"],
-              ["spec", "Unit info / spec"],
-              ["job", "Job folder"],
-            ] as const
-          ).map(([id, lab]) => (
-            <button key={id} type="button" onClick={() => setPhotoFolder(id)}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-                photoFolder === id ? "bg-aqua text-onaccent" : "border border-line text-ink-soft"
-              }`}>
-              {lab}
-            </button>
-          ))}
-        </div>
-        {photoFolder !== "evidence" && (
-          <input className={`${field} mb-2`} value={photoFolderName}
-            placeholder={photoFolder === "spec" ? "Unit name (e.g. chiller, air handler)" : "Folder name (e.g. Flush hook up)"}
-            onChange={(e) => setPhotoFolderName(e.target.value)} />
-        )}
-        <input ref={fileRef} type="file" accept="image/*,video/*" multiple
-          className="text-sm text-ink-soft" onChange={(e) => setPhotoCount(e.target.files?.length ?? 0)} />
-        {photoCount > 0 && <p className="mt-1 text-xs text-muted">{photoCount} file(s) ready</p>}
-      </div>
+      <PhotoQueue items={photos} onChange={setPhotos} disabled={busy} />
 
 
       {result && (

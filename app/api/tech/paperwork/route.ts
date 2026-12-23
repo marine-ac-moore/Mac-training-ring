@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { decide, matchEvents, officeNotes, type DayEvent, type MatchedEvent } from "@/lib/calendar-match";
 import { createCalendarEvent, listEventsOn, patchCalendarEvent } from "@/lib/gcal";
 import { deductFromTruck } from "@/lib/inventory";
-import { nasGuard, resolveVessel, savePhotos, type TechSubfolder } from "@/lib/nas";
+import { nasGuard, resolveVessel } from "@/lib/nas";
+import { batchFiles, savePhotoBatch, type PhotoBatchResult } from "@/lib/photo-save";
 import {
   buildDescription,
   eventTitle,
@@ -14,7 +15,6 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
-const MAX_PHOTOS = 20;
 const MAX_PHOTO_BYTES = 25 * 1024 * 1024;
 
 const NEW_EVENT_MINUTES = 60;
@@ -140,33 +140,16 @@ export async function POST(req: Request): Promise<NextResponse> {
   }
 
   // --- 2. Photos → NAS (best-effort; calendar already saved) ---
-  const files = form
-    .getAll("photos")
-    .filter((f): f is File => f instanceof File && f.size > 0)
-    .slice(0, MAX_PHOTOS);
-
-  let photoResult: { saved: number; error?: string } = { saved: 0 };
+  // Each photo carries its own label and destination folder; see lib/photo-batch.ts.
+  const { files, skipped } = batchFiles(form, MAX_PHOTO_BYTES);
+  let photoResult: PhotoBatchResult = { saved: 0, skipped, folders: [] };
   if (files.length > 0) {
-    const subKind = String(form.get("photoFolder") ?? "evidence");
-    const subName = String(form.get("photoFolderName") ?? "");
-    const sub: TechSubfolder =
-      subKind === "spec"
-        ? { kind: "spec", unit: subName || "unit" }
-        : subKind === "job"
-          ? { kind: "job", name: subName || "Job photos" }
-          : { kind: "evidence" };
     try {
-      const buffers = [] as { name: string; data: Buffer }[];
-      for (const f of files) {
-        if (f.size > MAX_PHOTO_BYTES) continue;
-        buffers.push({ name: f.name, data: Buffer.from(await f.arrayBuffer()) });
-      }
-      const saved = await nasGuard(savePhotos(paperwork.vessel, sub, buffers, createNew));
-      photoResult = { saved: saved.saved.length };
+      photoResult = { ...photoResult, ...(await savePhotoBatch(paperwork.vessel, form, files, createNew)) };
     } catch (e) {
       console.error("paperwork: photo save failed", e);
       photoResult = {
-        saved: 0,
+        ...photoResult,
         error: "Paperwork saved, but photos couldn't reach the NAS — send them to the office chat.",
       };
     }

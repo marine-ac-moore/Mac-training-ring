@@ -1,18 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { summarizeGroups, type PhotoFolder } from "@/lib/photo-batch";
+import { PhotoQueue } from "@/components/tech/photos/PhotoQueue";
+import { appendPhotosToForm, type QueuedPhoto } from "@/components/tech/photos/queue";
 
 const field =
   "w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-[15px] text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-aqua/50";
 const label = "mb-1 block text-[13px] font-semibold text-ink-soft";
 
+interface UploadResponse {
+  ok: boolean;
+  error?: string;
+  needsResolution?: boolean;
+  typed?: string;
+  suggestions?: string[];
+  vessel?: string;
+  saved?: number;
+  skipped?: number;
+  folders?: { folder: PhotoFolder; count: number }[];
+}
+
 export function PhotoUpload(): React.ReactElement {
   const [vessels, setVessels] = useState<string[]>([]);
   const [vessel, setVessel] = useState("");
-  const [folder, setFolder] = useState<"evidence" | "spec" | "job">("evidence");
-  const [folderName, setFolderName] = useState("");
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [count, setCount] = useState(0);
+  const [photos, setPhotos] = useState<QueuedPhoto[]>([]);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const [resolution, setResolution] = useState<{ typed: string; suggestions: string[] } | null>(null);
@@ -28,27 +40,28 @@ export function PhotoUpload(): React.ReactElement {
   async function submit(): Promise<void> {
     setResult(null);
     if (!vessel.trim()) return setResult({ ok: false, text: "Boat name is required." });
-    if (!fileRef.current?.files?.length)
-      return setResult({ ok: false, text: "Pick at least one photo or video." });
+    if (photos.length === 0) return setResult({ ok: false, text: "Add at least one photo or video." });
 
     setBusy(true);
     try {
       const fd = new FormData();
       fd.set("vessel", vessel);
-      fd.set("photoFolder", folder);
-      fd.set("photoFolderName", folderName);
       fd.set("createNew", String(createNew));
-      for (const f of Array.from(fileRef.current.files)) fd.append("photos", f);
+      appendPhotosToForm(fd, photos);
       const resp = await fetch("/api/tech/photos", { method: "POST", body: fd });
-      const data = await resp.json();
+      const data = (await resp.json()) as UploadResponse;
       if (data.needsResolution) {
-        setResolution({ typed: data.typed, suggestions: data.suggestions ?? [] });
+        setResolution({ typed: data.typed ?? vessel, suggestions: data.suggestions ?? [] });
         return;
       }
       if (data.ok) {
-        setResult({ ok: true, text: `${data.saved} file(s) filed to ${vessel.trim()}.` });
-        setCount(0);
-        if (fileRef.current) fileRef.current.value = "";
+        const skipped = data.skipped ? ` ${data.skipped} skipped — over the 100 MB limit.` : "";
+        const n = data.saved ?? 0;
+        setResult({
+          ok: true,
+          text: `${n} file${n === 1 ? "" : "s"} filed to ${data.vessel ?? vessel.trim()}: ${summarizeGroups(data.folders ?? [])}.${skipped}`,
+        });
+        setPhotos([]);
       } else {
         setResult({ ok: false, text: data.error || "Upload failed — try again." });
       }
@@ -70,36 +83,7 @@ export function PhotoUpload(): React.ReactElement {
         </datalist>
       </div>
 
-      <div>
-        <span className={label}>Where do these go?</span>
-        <div className="mb-2 flex flex-wrap gap-2">
-          {(
-            [
-              ["evidence", "Evidence"],
-              ["spec", "Unit info / spec"],
-              ["job", "Job folder"],
-            ] as const
-          ).map(([id, lab]) => (
-            <button key={id} type="button" onClick={() => setFolder(id)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
-                folder === id ? "bg-aqua text-onaccent" : "border border-line text-ink-soft"
-              }`}>
-              {lab}
-            </button>
-          ))}
-        </div>
-        {folder !== "evidence" && (
-          <input className={field} value={folderName}
-            placeholder={folder === "spec" ? "Unit name (e.g. chiller, air handler)" : "Folder name (e.g. Flush hook up)"}
-            onChange={(e) => setFolderName(e.target.value)} />
-        )}
-      </div>
-
-      <div className="rounded-xl border border-line bg-paper p-3">
-        <input ref={fileRef} type="file" accept="image/*,video/*" multiple
-          className="text-sm text-ink-soft" onChange={(e) => setCount(e.target.files?.length ?? 0)} />
-        {count > 0 && <p className="mt-1 text-xs text-muted">{count} file(s) ready</p>}
-      </div>
+      <PhotoQueue items={photos} onChange={setPhotos} disabled={busy} />
 
       {result && (
         <p className={`rounded-lg p-3 text-sm font-medium ${
@@ -130,9 +114,9 @@ export function PhotoUpload(): React.ReactElement {
           </div>
         </div>
       )}
-      <button type="button" disabled={busy} onClick={submit}
+      <button type="button" disabled={busy} onClick={() => void submit()}
         className="rounded-xl bg-signal py-3.5 text-base font-bold text-onaccent transition disabled:opacity-50">
-        {busy ? "Uploading…" : "Upload to boat folder"}
+        {busy ? "Uploading…" : photos.length ? `Upload ${photos.length} to boat folder` : "Upload to boat folder"}
       </button>
     </div>
   );

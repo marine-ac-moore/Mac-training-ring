@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
-import { nasGuard, resolveVessel, savePhotos, type TechSubfolder } from "@/lib/nas";
+import { nasGuard, resolveVessel } from "@/lib/nas";
+import { batchFiles, savePhotoBatch } from "@/lib/photo-save";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
-const MAX_FILES = 30;
 const MAX_FILE_BYTES = 100 * 1024 * 1024; // videos allowed here
+
+const NAS_DOWN = "Couldn't reach the boat files right now — try again at the shop or send to office chat.";
 
 export async function POST(req: Request): Promise<NextResponse> {
   let form: FormData;
@@ -41,42 +43,21 @@ export async function POST(req: Request): Promise<NextResponse> {
       }
     } catch (e) {
       console.error("photos: vessel resolution failed", e);
-      return NextResponse.json(
-        { ok: false, error: "Couldn't reach the boat files right now — try again at the shop or send to office chat." },
-        { status: 502 },
-      );
+      return NextResponse.json({ ok: false, error: NAS_DOWN }, { status: 502 });
     }
   }
 
-  const subKind = String(form.get("photoFolder") ?? "evidence");
-  const subName = String(form.get("photoFolderName") ?? "");
-  const sub: TechSubfolder =
-    subKind === "spec"
-      ? { kind: "spec", unit: subName || "unit" }
-      : subKind === "job"
-        ? { kind: "job", name: subName || "Job photos" }
-        : { kind: "evidence" };
-
-  const files = form
-    .getAll("photos")
-    .filter((f): f is File => f instanceof File && f.size > 0 && f.size <= MAX_FILE_BYTES)
-    .slice(0, MAX_FILES);
+  // Each photo carries its own label and destination folder; see lib/photo-batch.ts.
+  const { files, skipped } = batchFiles(form, MAX_FILE_BYTES);
   if (files.length === 0) {
     return NextResponse.json({ ok: false, error: "No files attached" }, { status: 400 });
   }
 
   try {
-    const buffers = [] as { name: string; data: Buffer }[];
-    for (const f of files) {
-      buffers.push({ name: f.name, data: Buffer.from(await f.arrayBuffer()) });
-    }
-    const saved = await nasGuard(savePhotos(vessel, sub, buffers, createNew));
-    return NextResponse.json({ ok: true, saved: saved.saved.length, folder: saved.folder });
+    const result = await savePhotoBatch(vessel, form, files, createNew);
+    return NextResponse.json({ ok: true, vessel, skipped, ...result });
   } catch (e) {
     console.error("photos: NAS save failed", e);
-    return NextResponse.json(
-      { ok: false, error: "Couldn't reach the boat files right now — try again at the shop or send to office chat." },
-      { status: 502 },
-    );
+    return NextResponse.json({ ok: false, error: NAS_DOWN }, { status: 502 });
   }
 }

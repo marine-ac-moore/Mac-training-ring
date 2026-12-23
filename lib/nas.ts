@@ -1,5 +1,6 @@
 import { access, mkdir, readdir, writeFile, stat } from "node:fs/promises";
 import { join } from "node:path";
+import type { PhotoFolder } from "@/lib/photo-batch";
 
 /**
  * Write-only NAS access for the tech portal.
@@ -156,10 +157,8 @@ async function ensureVesselDir(vessel: string, allowCreate: boolean): Promise<st
   return dir;
 }
 
-export type TechSubfolder =
-  | { kind: "evidence" }
-  | { kind: "spec"; unit: string }
-  | { kind: "job"; name: string };
+/** Same shape the browser sends per photo; defined once in photo-batch.ts. */
+export type TechSubfolder = PhotoFolder;
 
 function subfolderName(sub: TechSubfolder): string {
   switch (sub.kind) {
@@ -185,16 +184,24 @@ export async function savePhotos(
 
   const saved: string[] = [];
   for (const f of files) {
-    let name = safeName(f.name || "photo.jpg");
-    if (await exists(join(dir, name))) {
-      const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-      const dot = name.lastIndexOf(".");
-      name = dot > 0 ? `${name.slice(0, dot)}_${stamp}${name.slice(dot)}` : `${name}_${stamp}`;
-    }
+    const name = await freeName(dir, safeName(f.name || "photo.jpg"));
     await writeFile(join(dir, name), f.data, { flag: "wx" });
     saved.push(name);
   }
   return { folder: dir, saved };
+}
+
+/** "Nameplate.jpg" already there → "Nameplate (2).jpg", "(3)" … — never overwrite, never a timestamp blob. */
+async function freeName(dir: string, name: string): Promise<string> {
+  if (!(await exists(join(dir, name)))) return name;
+  const dot = name.lastIndexOf(".");
+  const stem = dot > 0 ? name.slice(0, dot) : name;
+  const ext = dot > 0 ? name.slice(dot) : "";
+  for (let n = 2; n < 1000; n++) {
+    const candidate = `${stem} (${n})${ext}`;
+    if (!(await exists(join(dir, candidate)))) return candidate;
+  }
+  return `${stem} ${Date.now()}${ext}`;
 }
 
 async function exists(p: string): Promise<boolean> {
