@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EVIDENCE, folderKey, folderLabel, MAX_LABEL_CHARS, type PhotoFolder } from "@/lib/photo-batch";
+import { EVIDENCE, folderKey, folderLabel, MAX_LABEL_CHARS, STANDARD_FOLDERS, type PhotoFolder } from "@/lib/photo-batch";
 import { FolderSelect } from "./FolderSelect";
 import { PhotoViewer } from "./PhotoViewer";
 import { appendPhotos, isVideo, revokeDropped, type QueuedPhoto } from "./queue";
@@ -16,9 +16,9 @@ const chip = "rounded-full border border-line px-3 py-1.5 text-xs font-semibold 
 const smallField =
   "w-full rounded-md border border-line bg-paper px-2 py-1.5 text-[13px] text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-aqua/50";
 
-/** Evidence first, then the tech's folders, then anything a photo still points at (never lose an option). */
+/** The boat's standard folders first, then the tech's, then anything a photo still points at (never lose an option). */
 function allFolders(custom: PhotoFolder[], items: QueuedPhoto[]): PhotoFolder[] {
-  const out = new Map<string, PhotoFolder>([[folderKey(EVIDENCE), EVIDENCE]]);
+  const out = new Map<string, PhotoFolder>(STANDARD_FOLDERS.map((f) => [folderKey(f), f]));
   for (const f of [...custom, ...items.map((p) => p.folder)]) {
     const k = folderKey(f);
     if (!out.has(k)) out.set(k, f);

@@ -1,6 +1,6 @@
 import { access, mkdir, readdir, writeFile, stat } from "node:fs/promises";
 import { join } from "node:path";
-import type { PhotoFolder } from "@/lib/photo-batch";
+import { STANDARD_FOLDERS, type PhotoFolder } from "@/lib/photo-batch";
 
 /**
  * Write-only NAS access for the tech portal.
@@ -154,6 +154,8 @@ async function ensureVesselDir(vessel: string, allowCreate: boolean): Promise<st
   }
   const dir = join(root, want);
   await mkdir(dir, { recursive: true });
+  // A new boat gets the standard set so it looks like every other boat on the share.
+  for (const sub of STANDARD_FOLDERS) await mkdir(join(dir, subfolderName(sub)), { recursive: true });
   return dir;
 }
 

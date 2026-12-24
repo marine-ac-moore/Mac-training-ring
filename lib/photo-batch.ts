@@ -17,6 +17,18 @@ export interface PhotoMeta {
 
 export const EVIDENCE: PhotoFolder = { kind: "evidence" };
 
+/**
+ * Every boat folder starts with these (Mr. Moore, 2026-12-23), and every
+ * folder dropdown offers them. "Units Location - Spec" is the spelling most
+ * boats on the share already use. The NAS scaffold and the UI read this one list.
+ */
+export const STANDARD_FOLDERS: readonly PhotoFolder[] = [
+  EVIDENCE,
+  { kind: "job", name: "Units Location - Spec" },
+  { kind: "job", name: "Boat photos" },
+  { kind: "job", name: "Owners information - access instructions" },
+];
+
 export const MAX_LABEL_CHARS = 60;
 
 /** Stable identity for a folder — same key means same destination on the NAS. */
