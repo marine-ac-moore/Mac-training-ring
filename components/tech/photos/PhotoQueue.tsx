@@ -12,6 +12,7 @@ interface PhotoQueueProps {
 }
 
 const chip = "rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-ink-soft disabled:opacity-50";
+const activeChip = "rounded-full border border-aqua bg-aqua px-3 py-1.5 text-xs font-semibold text-onaccent disabled:opacity-50";
 const select = "min-w-0 rounded-md border border-line bg-paper px-2 py-1.5 text-xs text-ink";
 const smallField =
   "w-full rounded-md border border-line bg-paper px-2 py-1.5 text-[13px] text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-aqua/50";
@@ -145,16 +146,24 @@ export function PhotoQueue({ items, onChange, disabled = false }: PhotoQueueProp
         {folderSelect(target, setTarget, "Folder for new photos", `${select} flex-1 py-2 text-sm`)}
       </div>
       <div className="mb-2 flex flex-wrap gap-2">
-        <button type="button" className={chip} disabled={disabled} onClick={() => { setAdding("spec"); setNewName(""); }}>
+        <button type="button" aria-pressed={adding === "spec"} disabled={disabled}
+          className={adding === "spec" ? activeChip : chip}
+          onClick={() => { setAdding(adding === "spec" ? null : "spec"); setNewName(""); }}>
           + Unit spec folder
         </button>
-        <button type="button" className={chip} disabled={disabled} onClick={() => { setAdding("job"); setNewName(""); }}>
+        <button type="button" aria-pressed={adding === "job"} disabled={disabled}
+          className={adding === "job" ? activeChip : chip}
+          onClick={() => { setAdding(adding === "job" ? null : "job"); setNewName(""); }}>
           + Job folder
         </button>
       </div>
 
       {adding && (
-        <div className="mb-2 flex items-center gap-2">
+        <div className="mb-2 rounded-lg border border-aqua/50 bg-aqua/5 p-2">
+          <p className="mb-1 text-xs font-semibold text-aqua">
+            {adding === "spec" ? "New unit spec folder — type the unit, then Add" : "New job folder — type the name, then Add"}
+          </p>
+          <div className="flex items-center gap-2">
           <input
             autoFocus
             className={smallField}
@@ -174,6 +183,7 @@ export function PhotoQueue({ items, onChange, disabled = false }: PhotoQueueProp
           <button type="button" className={chip} onClick={() => setAdding(null)}>
             Cancel
           </button>
+          </div>
         </div>
       )}
 

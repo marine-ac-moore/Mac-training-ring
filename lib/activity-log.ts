@@ -31,9 +31,21 @@ export async function loadActivity(): Promise<LogFile> {
 
 async function save(log: LogFile): Promise<void> {
   await mkdir(DATA_DIR, { recursive: true });
-  const tmp = `${FILE}.tmp`;
+  const tmp = `${FILE}.${process.pid}.${Date.now()}.tmp`;
   await writeFile(tmp, JSON.stringify(log));
   await rename(tmp, FILE);
+}
+
+/**
+ * Writes run one after another. A page view and a sign-in arrive together;
+ * two concurrent read-modify-write cycles would lose one event and race on
+ * the same temp file (ENOENT on rename, seen 2026-12-23).
+ */
+let queue: Promise<void> = Promise.resolve();
+function serialized(op: () => Promise<void>): Promise<void> {
+  const next = queue.then(op, op);
+  queue = next.catch(() => undefined);
+  return next;
 }
 
 const str = (v: unknown, max: number): string => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -51,9 +63,11 @@ export function parseEvent(body: unknown): { event: ActivityEvent } | { error: s
   return { event: { tech, event, path, detail, at } };
 }
 
-export async function appendEvent(e: ActivityEvent): Promise<void> {
-  const log = await loadActivity();
-  await save({ events: [...log.events, e].slice(-MAX_EVENTS) });
+export function appendEvent(e: ActivityEvent): Promise<void> {
+  return serialized(async () => {
+    const log = await loadActivity();
+    await save({ events: [...log.events, e].slice(-MAX_EVENTS) });
+  });
 }
 
 /** True when the request carries the admin PIN from the environment. Never compare against a hardcoded value. */
