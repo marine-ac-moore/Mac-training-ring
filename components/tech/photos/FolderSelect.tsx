@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { folderKey, folderLabel, type PhotoFolder } from "@/lib/photo-batch";
 
 interface FolderSelectProps {
@@ -27,6 +27,8 @@ const NEW_JOB = "new:job";
 export function FolderSelect({ value, folders, onPick, onCreate, ariaLabel, className = "", tone = "light", disabled = false }: FolderSelectProps): React.ReactElement {
   const [naming, setNaming] = useState<"spec" | "job" | null>(null);
   const [name, setName] = useState("");
+  // Set on Cancel's pointer-down, which fires before the input's blur, so blur does not commit a name the tech is discarding.
+  const cancelling = useRef(false);
 
   const dark = tone === "dark";
   const selectCls = dark
@@ -41,6 +43,7 @@ export function FolderSelect({ value, folders, onPick, onCreate, ariaLabel, clas
     ? "rounded-full border border-white/25 px-3 py-1.5 text-xs font-semibold text-white"
     : "rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-ink-soft";
 
+  /** Make the folder from the typed name. Runs on Add, Enter, and when the box loses focus, so a typed name is never silently dropped. */
   function finish(): void {
     const clean = name.replace(/\s+/g, " ").trim();
     if (!naming || !clean) return;
@@ -91,6 +94,10 @@ export function FolderSelect({ value, folders, onPick, onCreate, ariaLabel, clas
               value={name}
               placeholder={naming === "spec" ? "e.g. chiller, air handler" : "e.g. Flush hook up"}
               onChange={(e) => setName(e.target.value)}
+              onBlur={() => {
+                if (cancelling.current) return;
+                if (name.trim()) finish();
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
@@ -101,7 +108,9 @@ export function FolderSelect({ value, folders, onPick, onCreate, ariaLabel, clas
             <button type="button" className="rounded-md bg-aqua px-3 py-1.5 text-xs font-semibold text-onaccent disabled:opacity-50" disabled={!name.trim()} onClick={finish}>
               Add
             </button>
-            <button type="button" className={cancelCls} onClick={() => { setNaming(null); setName(""); }}>
+            <button type="button" className={cancelCls}
+              onPointerDown={() => { cancelling.current = true; }}
+              onClick={() => { cancelling.current = false; setNaming(null); setName(""); }}>
               Cancel
             </button>
           </div>
