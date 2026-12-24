@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { folderKey, folderLabel, MAX_LABEL_CHARS, type PhotoFolder } from "@/lib/photo-batch";
+import { MAX_LABEL_CHARS, type PhotoFolder } from "@/lib/photo-batch";
+import { FolderSelect } from "./FolderSelect";
 import { isVideo, type QueuedPhoto } from "./queue";
 
 interface PhotoViewerProps {
@@ -10,6 +11,7 @@ interface PhotoViewerProps {
   folders: PhotoFolder[];
   onIndex: (i: number) => void;
   onPatch: (id: string, patch: Partial<Pick<QueuedPhoto, "label" | "folder">>) => void;
+  onCreateFolder: (folder: PhotoFolder) => void;
   onRemove: (id: string) => void;
   onClose: () => void;
 }
@@ -18,7 +20,7 @@ const navBtn =
   "rounded-full border border-white/25 bg-white/10 px-3 py-2 text-sm font-semibold text-white disabled:opacity-30";
 
 /** Full-screen look at one queued photo: confirm it is the right picture, label it, pick its folder. */
-export function PhotoViewer({ items, index, folders, onIndex, onPatch, onRemove, onClose }: PhotoViewerProps): React.ReactElement | null {
+export function PhotoViewer({ items, index, folders, onIndex, onPatch, onCreateFolder, onRemove, onClose }: PhotoViewerProps): React.ReactElement | null {
   const photo = items[index];
 
   useEffect(() => {
@@ -66,22 +68,16 @@ export function PhotoViewer({ items, index, folders, onIndex, onPatch, onRemove,
           onChange={(e) => onPatch(photo.id, { label: e.target.value })}
           className="w-full rounded-lg border border-white/25 bg-white/10 px-3 py-2.5 text-[15px] text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/40"
         />
-        <div className="flex items-center gap-2">
-          <select
-            aria-label="Folder for this photo"
-            value={folderKey(photo.folder)}
-            onChange={(e) => {
-              const next = folders.find((f) => folderKey(f) === e.target.value);
-              if (next) onPatch(photo.id, { folder: next });
-            }}
-            className="min-w-0 flex-1 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-sm text-white"
-          >
-            {folders.map((f) => (
-              <option key={folderKey(f)} value={folderKey(f)} className="text-black">
-                {folderLabel(f)}
-              </option>
-            ))}
-          </select>
+        <div className="flex items-start gap-2">
+          <FolderSelect
+            value={photo.folder}
+            folders={folders}
+            onPick={(f) => onPatch(photo.id, { folder: f })}
+            onCreate={onCreateFolder}
+            ariaLabel="Folder for this photo"
+            className="flex-1"
+            tone="dark"
+          />
           <button type="button" className={navBtn} disabled={index === 0} onClick={() => onIndex(index - 1)} aria-label="Previous photo">
             ‹
           </button>

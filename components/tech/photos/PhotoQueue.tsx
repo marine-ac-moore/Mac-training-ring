@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { EVIDENCE, folderKey, folderLabel, MAX_LABEL_CHARS, type PhotoFolder } from "@/lib/photo-batch";
+import { FolderSelect } from "./FolderSelect";
 import { PhotoViewer } from "./PhotoViewer";
 import { appendPhotos, isVideo, revokeDropped, type QueuedPhoto } from "./queue";
 
@@ -12,8 +13,6 @@ interface PhotoQueueProps {
 }
 
 const chip = "rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-ink-soft disabled:opacity-50";
-const activeChip = "rounded-full border border-aqua bg-aqua px-3 py-1.5 text-xs font-semibold text-onaccent disabled:opacity-50";
-const select = "min-w-0 rounded-md border border-line bg-paper px-2 py-1.5 text-xs text-ink";
 const smallField =
   "w-full rounded-md border border-line bg-paper px-2 py-1.5 text-[13px] text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-aqua/50";
 
@@ -31,12 +30,12 @@ function allFolders(custom: PhotoFolder[], items: QueuedPhoto[]): PhotoFolder[] 
  * The photo area of the paperwork and Boat Photos forms: add pictures in as
  * many picks as needed, see each one, label it, and send it to its own
  * folder on the boat's NAS share. Nothing uploads until the form is filed.
+ * Every folder choice is the same dropdown (FolderSelect): the "Adding to"
+ * default for the next pick, each photo's own folder, bulk move, the viewer.
  */
 export function PhotoQueue({ items, onChange, disabled = false }: PhotoQueueProps): React.ReactElement {
   const [custom, setCustom] = useState<PhotoFolder[]>([]);
   const [target, setTarget] = useState<PhotoFolder>(EVIDENCE);
-  const [adding, setAdding] = useState<"spec" | "job" | null>(null);
-  const [newName, setNewName] = useState("");
   const [selectMode, setSelectMode] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [viewing, setViewing] = useState<string | null>(null);
@@ -72,14 +71,9 @@ export function PhotoQueue({ items, onChange, disabled = false }: PhotoQueueProp
     onChange(appendPhotos(items, Array.from(list), target));
   }
 
-  function addFolder(): void {
-    const name = newName.replace(/\s+/g, " ").trim();
-    if (!adding || !name) return;
-    const folder: PhotoFolder = adding === "spec" ? { kind: "spec", unit: name } : { kind: "job", name };
-    if (!custom.some((f) => folderKey(f) === folderKey(folder))) setCustom([...custom, folder]);
-    setTarget(folder);
-    setAdding(null);
-    setNewName("");
+  /** A folder named anywhere (top dropdown, a tile, the viewer) becomes an option everywhere. */
+  function rememberFolder(folder: PhotoFolder): void {
+    setCustom((prev) => (prev.some((f) => folderKey(f) === folderKey(folder)) ? prev : [...prev, folder]));
   }
 
   function removeFolder(folder: PhotoFolder): void {
@@ -108,84 +102,26 @@ export function PhotoQueue({ items, onChange, disabled = false }: PhotoQueueProp
     setSelectMode(false);
   }
 
-  function folderSelect(value: PhotoFolder, onPick: (f: PhotoFolder) => void, ariaLabel: string, className = select): React.ReactElement {
-    return (
-      <select
-        aria-label={ariaLabel}
-        className={className}
-        value={folderKey(value)}
-        disabled={disabled}
-        onChange={(e) => {
-          const next = folders.find((f) => folderKey(f) === e.target.value);
-          if (next) onPick(next);
-        }}
-      >
-        {folders.map((f) => (
-          <option key={folderKey(f)} value={folderKey(f)}>
-            {folderLabel(f)}
-          </option>
-        ))}
-      </select>
-    );
-  }
-
   return (
     <section className="rounded-xl border border-line bg-paper p-3" aria-label="Photos">
       <div className="mb-2 flex items-baseline justify-between">
         <span className="text-[13px] font-semibold text-ink-soft">Photos → boat folder</span>
-        {items.length > 0 && (
-          <span className="text-xs text-muted">
-            {items.length} ready
-          </span>
-        )}
+        {items.length > 0 && <span className="text-xs text-muted">{items.length} ready</span>}
       </div>
 
       {/* Where the next pictures go. Pick a folder, add that group, pick another, add the next group. */}
-      <div className="mb-2 flex items-center gap-2">
-        <span className="shrink-0 text-xs text-muted">Adding to</span>
-        {folderSelect(target, setTarget, "Folder for new photos", `${select} flex-1 py-2 text-sm`)}
+      <div className="mb-2 flex items-start gap-2">
+        <span className="shrink-0 py-2 text-xs text-muted">Adding to</span>
+        <FolderSelect
+          value={target}
+          folders={folders}
+          onPick={setTarget}
+          onCreate={rememberFolder}
+          ariaLabel="Folder for new photos"
+          className="flex-1 [&>select]:py-2 [&>select]:text-sm"
+          disabled={disabled}
+        />
       </div>
-      <div className="mb-2 flex flex-wrap gap-2">
-        <button type="button" aria-pressed={adding === "spec"} disabled={disabled}
-          className={adding === "spec" ? activeChip : chip}
-          onClick={() => { setAdding(adding === "spec" ? null : "spec"); setNewName(""); }}>
-          + Unit spec folder
-        </button>
-        <button type="button" aria-pressed={adding === "job"} disabled={disabled}
-          className={adding === "job" ? activeChip : chip}
-          onClick={() => { setAdding(adding === "job" ? null : "job"); setNewName(""); }}>
-          + Job folder
-        </button>
-      </div>
-
-      {adding && (
-        <div className="mb-2 rounded-lg border border-aqua/50 bg-aqua/5 p-2">
-          <p className="mb-1 text-xs font-semibold text-aqua">
-            {adding === "spec" ? "New unit spec folder — type the unit, then Add" : "New job folder — type the name, then Add"}
-          </p>
-          <div className="flex items-center gap-2">
-          <input
-            autoFocus
-            className={smallField}
-            value={newName}
-            placeholder={adding === "spec" ? "Unit name (e.g. chiller, air handler)" : "Folder name (e.g. Flush hook up)"}
-            onChange={(e) => setNewName(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                addFolder();
-              }
-            }}
-          />
-          <button type="button" className="rounded-md bg-aqua px-3 py-1.5 text-xs font-semibold text-onaccent disabled:opacity-50" disabled={!newName.trim()} onClick={addFolder}>
-            Add
-          </button>
-          <button type="button" className={chip} onClick={() => setAdding(null)}>
-            Cancel
-          </button>
-          </div>
-        </div>
-      )}
 
       {custom.length > 0 && (
         <div className="mb-2 flex flex-wrap gap-1.5">
@@ -225,7 +161,14 @@ export function PhotoQueue({ items, onChange, disabled = false }: PhotoQueueProp
                 {selected.size > 0 && (
                   <>
                     <span className="text-xs text-muted">Move to</span>
-                    {folderSelect(items.find((p) => selected.has(p.id))?.folder ?? EVIDENCE, moveSelected, "Move selected photos to folder")}
+                    <FolderSelect
+                      value={items.find((p) => selected.has(p.id))?.folder ?? EVIDENCE}
+                      folders={folders}
+                      onPick={moveSelected}
+                      onCreate={rememberFolder}
+                      ariaLabel="Move selected photos to folder"
+                      className="min-w-[9rem] flex-1"
+                    />
                     <button type="button" className={`${chip} border-coral/50 text-coral`} onClick={removeSelected}>Remove</button>
                   </>
                 )}
@@ -278,8 +221,16 @@ export function PhotoQueue({ items, onChange, disabled = false }: PhotoQueueProp
                       disabled={disabled}
                       onChange={(e) => patch(p.id, { label: e.target.value })}
                     />
-                    <div className="flex items-center gap-1">
-                      {folderSelect(p.folder, (f) => patch(p.id, { folder: f }), `Folder for ${p.label || p.file.name}`, `${select} flex-1`)}
+                    <div className="flex items-start gap-1">
+                      <FolderSelect
+                        value={p.folder}
+                        folders={folders}
+                        onPick={(f) => patch(p.id, { folder: f })}
+                        onCreate={rememberFolder}
+                        ariaLabel={`Folder for ${p.label || p.file.name}`}
+                        className="flex-1"
+                        disabled={disabled}
+                      />
                       <button type="button" aria-label={`Remove ${p.label || p.file.name}`} disabled={disabled}
                         className="rounded-md border border-line px-2 py-1.5 text-xs text-ink-soft disabled:opacity-50"
                         onClick={() => remove(p.id)}>
@@ -305,6 +256,7 @@ export function PhotoQueue({ items, onChange, disabled = false }: PhotoQueueProp
           folders={folders}
           onIndex={(i) => setViewing(items[i]?.id ?? null)}
           onPatch={patch}
+          onCreateFolder={rememberFolder}
           onRemove={remove}
           onClose={() => setViewing(null)}
         />
