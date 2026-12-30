@@ -3,7 +3,6 @@
   --bg: transparent;
   --panel: var(--surface);
   --panel2: var(--surface-sunk);
-  --ink: var(--ink);
   --muted: color-mix(in srgb, var(--aqua) 45%, var(--text-muted));
   --line: var(--line-strong);
   --hot: var(--coral);
@@ -85,7 +84,7 @@
 .trig .gauge { margin: 0; text-align: center; }
 .trig .gauge svg { width: 100%; max-width: 220px; height: auto; }
 .trig .gauge .bezel { fill: var(--brass); }
-.trig .gauge .face { fill: var(--panel2); stroke: var(--line); }
+.trig .gauge .face { fill: var(--paper); stroke: var(--line); }
 .trig .gauge .tk { stroke: var(--muted); stroke-width: 1; }
 .trig .gauge .tk-maj { stroke: var(--ink); stroke-width: 2; }
 .trig .gauge .tk-l { font-family: var(--f-mono); font-size: 10px; text-anchor: middle; fill: var(--muted); }

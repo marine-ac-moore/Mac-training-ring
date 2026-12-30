@@ -152,7 +152,8 @@ export function createRefSection(ctx: SectionCtx): RefSection {
     if (!bus.controls) {
       rp.demand = true;
       rp.fan = 100;
-      if (bus.source === "keypad" && !bus.link.live) rp.power = false;
+      // A keypad that cannot talk to the board leaves the unit dead in Practice. On a service call the bench power switch runs it regardless.
+      if (bus.source === "keypad" && !bus.link.live && !bus.quiz) rp.power = false;
       return;
     }
     const d = bus.demand(rp.cabin);
@@ -328,6 +329,9 @@ export function createRefSection(ctx: SectionCtx): RefSection {
   }
 
   function render(dtReal: number): void {
+    const linkNote = $("#refQuizLink");
+    const showNote = quizMode && bus.source === "keypad" && !bus.link.live;
+    if (linkNote.hidden === showNote) linkNote.hidden = !showNote;
     const d = rs.d, m = rs.m ?? refModel(rp, rs.ice, eng), run = rs.running;
     gLow(d.suctP);
     gHigh(d.headP);

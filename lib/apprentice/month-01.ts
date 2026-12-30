@@ -48,7 +48,7 @@ export const MONTH_1_SESSIONS: Session[] = [
         min: 15,
         prompt: "Start at the compressor and end back at the compressor. Name every component the refrigerant passes through in order (compressor, condenser, metering device, evaporator, and the reversing valve if the unit heats), say what each one does, and why the seawater matters. Keep it to the words you would actually say on the boat.",
       },
-      { id: "m1s1t6", kind: "shop", text: "At the shop with Mr. Moore or a senior tech: trace a real seawater loop on a unit on the bench, pull and clean a strainer basket, and set up a bucket flush on a condenser. Take a photo of the setup and keep it for your records.", min: 45 },
+      { id: "m1s1t6", kind: "shop", text: "At the shop with Mr. Moore or a senior tech: trace a real refrigerant circuit from the compressor back to the compressor, naming the technical term for each part as you go. Then set up the bucket and show how to flush a condenser coil. Take a photo of the setup and keep it for your records.", min: 45 },
     ],
   },
   {

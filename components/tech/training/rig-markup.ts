@@ -17,7 +17,7 @@ export const RIG_MARKUP = `
       <h2>Refrigeration</h2>
       <p class="sub" id="refSub">Change one thing at a time and watch the gauges respond.</p>
     </div>
-    <div class="seg" id="refModeSeg"><button type="button" data-m="practice" aria-pressed="true">Practice</button><button type="button" data-m="quiz" aria-pressed="false">Mystery fault</button></div>
+    <div class="seg" id="refModeSeg"><button type="button" data-m="practice" aria-pressed="true">Practice</button><button type="button" data-m="quiz" aria-pressed="false">Service call</button></div>
   </div>
   <div class="grid">
     <div class="card a-schem schem">
@@ -50,6 +50,7 @@ export const RIG_MARKUP = `
       <div class="row" style="justify-content:space-between"><h3 style="margin:0">Service call</h3><span class="row"><button type="button" class="btn ghost" id="refQReset">Reset lockout</button><button type="button" class="btn" id="refNewQ">New call</button></span></div>
       <p class="complaint" id="refComplaint"></p>
       <p class="sub">Safeties are live here, like on the boat. Turn the unit on, watch the gauges, overboard stream and display. If it locks out, reset it and watch it again. Then pick the cause.</p>
+      <p class="mwarn" id="refQuizLink" hidden>The keypad picked in the Control box can't talk to this board, so the display stays dark. On a service call the Unit power switch below runs the unit anyway.</p>
       <div class="groups" id="refQuizCtrls" style="margin-top:10px"></div>
       <div class="choices" id="refChoices"></div>
       <div class="result" id="refResult" hidden></div>
@@ -134,7 +135,7 @@ export const RIG_MARKUP = `
       <h2>Water side</h2>
       <p class="sub">No refrigerant here. Cold water in, cold air out. If the water isn't cold, go look at the chiller.</p>
     </div>
-    <div class="seg" id="cwModeSeg"><button type="button" data-m="practice" aria-pressed="true">Practice</button><button type="button" data-m="quiz" aria-pressed="false">Mystery fault</button></div>
+    <div class="seg" id="cwModeSeg"><button type="button" data-m="practice" aria-pressed="true">Practice</button><button type="button" data-m="quiz" aria-pressed="false">Service call</button></div>
   </div>
   <div class="grid">
     <div class="card a-schem schem">
