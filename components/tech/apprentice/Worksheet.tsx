@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import type { Month, Task } from "@/lib/apprentice/types";
+import type { Month, Task, TaskLink } from "@/lib/apprentice/types";
 import { HOURS_PER_SESSION, TASK_LABEL } from "@/lib/apprentice/types";
 import { callsForTask, callsSummary, loadRigCalls, type RigCall } from "./rig-calls";
 import { RigCalls } from "./RigCalls";
@@ -23,6 +23,9 @@ const KIND_COLOR: Record<Task["kind"], string> = {
   write: "text-ocean-bright",
   study: "text-ice",
 };
+
+/** Older tasks carry one `href`; newer ones name every page they send the tech to. */
+const linksOf = (t: Task): TaskLink[] => t.links ?? (t.href ? [{ label: "Open", href: t.href }] : []);
 
 const sum = (tasks: Task[]): number => tasks.reduce((a, t) => a + t.min, 0);
 const hours = (min: number): string => `${Math.round((min / 60) * 10) / 10} h`;
@@ -120,14 +123,17 @@ export function Worksheet({ month, tech, submittedAt, onSubmitted }: WorksheetPr
                     <span className="flex-1 text-sm text-ink">
                       <span className={`mr-2 text-[11px] font-bold uppercase tracking-widest ${KIND_COLOR[t.kind]}`}>{TASK_LABEL[t.kind]} · {t.min} min</span>
                       {t.text}
-                      {t.href && (
-                        <>
-                          {" "}
-                          <Link href={t.href} className="font-semibold text-aqua underline-offset-2 hover:underline">Open →</Link>
-                        </>
-                      )}
                     </span>
                   </label>
+                  {linksOf(t).length > 0 && (
+                    <nav aria-label="Pages for this task" className="mt-2 flex flex-wrap gap-1.5 pl-7">
+                      {linksOf(t).map((l) => (
+                        <Link key={l.href + l.label} href={l.href} className="rounded-full border border-aqua/40 bg-aqua/10 px-2.5 py-1 text-[11px] font-semibold text-aqua transition hover:bg-aqua/20">
+                          {l.label} →
+                        </Link>
+                      ))}
+                    </nav>
+                  )}
                   {t.calls && <RigCalls need={t.calls} calls={callsOf(t)} tech={tech} fromServer={rig.fromServer} />}
                   {t.prompt && (
                     <div className="mt-3 pl-7">

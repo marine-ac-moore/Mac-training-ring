@@ -28,7 +28,8 @@ const TABS: Tab[] = ["refrigeration", "electrical", "water", "progress"];
 export function mountRig(opts: RigOptions): RigHandle {
   const $ = scopedQuery(opts.root);
   let unit = opts.unit;
-  let cur: Tab = unit.kind === "cwah" ? "water" : "refrigeration";
+  const wanted = new URLSearchParams(window.location.search).get("tab");
+  let cur: Tab = TABS.find((t) => t === wanted) ?? (unit.kind === "cwah" ? "water" : "refrigeration");
   let alive = true;
 
   const ctx: SectionCtx = {

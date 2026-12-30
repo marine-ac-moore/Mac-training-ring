@@ -61,7 +61,7 @@ export function SafetySection(): React.ReactElement {
         </div>
 
         {/* General rules */}
-        <div className="mt-10">
+        <div id="before-you-touch" className="mt-10 scroll-mt-20">
           <h3 className="mb-4 text-sm font-bold uppercase tracking-wide text-ink">
             Before you touch anything
           </h3>
@@ -86,7 +86,7 @@ export function SafetySection(): React.ReactElement {
         </div>
 
         {/* Hazard cards */}
-        <div className="mt-10">
+        <div id="hazards" className="mt-10 scroll-mt-20">
           <h3 className="mb-4 text-sm font-bold uppercase tracking-wide text-ink">
             Know the hazards
           </h3>

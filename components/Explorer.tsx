@@ -36,7 +36,16 @@ export function Explorer(): React.ReactElement {
   const categories = useMemo(() => getCategoriesFor(lang), [lang]);
   const symptoms = useMemo(() => getAllSymptomsFor(lang), [lang]);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    // A worksheet link can open one category (?category=water-flow) or a search (?q=chiller).
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get("category");
+    const q = params.get("q");
+    if (cat && categories.some((c) => c.id === cat)) setActiveCategory(cat);
+    if (q) setQuery(q);
+    if (cat || q) requestAnimationFrame(() => listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }, [categories]);
 
   const filtered = useMemo(() => {
     return symptoms.filter((s) => {

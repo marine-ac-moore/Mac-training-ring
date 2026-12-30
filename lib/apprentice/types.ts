@@ -11,6 +11,12 @@ export interface RigCalls {
   n: number;
 }
 
+/** A page, tab or panel the task sends the tech to */
+export interface TaskLink {
+  label: string;
+  href: string;
+}
+
 export interface Task {
   id: string;
   kind: TaskKind;
@@ -18,8 +24,10 @@ export interface Task {
   text: string;
   /** Minutes the task should take */
   min: number;
-  /** In-app link that goes with the task */
+  /** In-app link that goes with the task (older tasks); `links` wins when both are set */
   href?: string;
+  /** Every page, tab or panel the task names, in the order they come up */
+  links?: TaskLink[];
   /** A written answer is expected (shows a text box, saved with the worksheet) */
   prompt?: string;
   /** Service calls the task requires; the latest ones by this tech are shown and turned in with the worksheet */

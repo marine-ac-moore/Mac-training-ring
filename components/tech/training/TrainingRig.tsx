@@ -20,8 +20,17 @@ const KEY_VOLT = "macm_training_volt";
 const KEY_BOARD = "macm_training_board";
 const KEY_KEYPAD = "macm_training_keypad";
 
+/** A worksheet link may name the unit (?unit=dometic-gtx16); otherwise the last unit used on this device. */
 function unitInit(): UnitModel {
-  return findUnit(readLocal(KEY_UNIT, DEFAULT_UNIT_ID)) ?? UNITS[0];
+  const fromUrl = findUnit(new URLSearchParams(window.location.search).get("unit"));
+  return fromUrl ?? findUnit(readLocal(KEY_UNIT, DEFAULT_UNIT_ID)) ?? UNITS[0];
+}
+
+/** The rig mounts after load, so a #control-box / #accessories / #parts / #sim link scrolls once it exists. */
+function scrollToHash(): void {
+  const id = window.location.hash.slice(1);
+  if (!id) return;
+  requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
 }
 
 function readLocal(key: string, fallback: string): string {
@@ -47,7 +56,7 @@ const RigMount = memo(function RigMount({ rootRef }: { rootRef: React.RefObject<
 
 export function TrainingRig(): React.ReactElement {
   // Client-only component (loaded with ssr:false), so lazy initializers may read localStorage.
-  const [unit, setUnit] = useState<UnitModel>(() => findUnit(readLocal(KEY_UNIT, DEFAULT_UNIT_ID)) ?? UNITS[0]);
+  const [unit, setUnit] = useState<UnitModel>(unitInit);
   const [voltageIndex, setVoltageIndex] = useState(() => {
     const vi = Number(readLocal(KEY_VOLT, "0"));
     return Number.isFinite(vi) && vi >= 0 ? vi : 0;
@@ -86,6 +95,7 @@ export function TrainingRig(): React.ReactElement {
   }, [unit, voltageIndex]);
 
   useEffect(() => () => { rigRef.current?.destroy(); rigRef.current = null; }, []);
+  useEffect(scrollToHash, []);
 
   const pick = useCallback((u: UnitModel | undefined) => {
     if (!u) return;
@@ -116,16 +126,18 @@ export function TrainingRig(): React.ReactElement {
         <UnitVisual unit={unit} />
       </section>
       <SpecPlate unit={unit} voltageIndex={voltageIndex} />
-      <PartsBreakdown unit={unit} />
-      <section aria-label="Control box">
+      <div id="parts" className="scroll-mt-20">
+        <PartsBreakdown unit={unit} />
+      </div>
+      <section id="control-box" aria-label="Control box" className="scroll-mt-20">
         <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-aqua">Control box, keypad and pump relay</p>
         <ControlPanel kind={unit.kind} boardId={boardId} keypadId={keypadId} adapterId={adapterId} pumpRelayId={pumpRelayId} onBoard={onBoard} onKeypad={onKeypad} onAdapter={setAdapterId} onPumpRelay={setPumpRelayId} />
       </section>
-      <section aria-label="Pumps, soft starters and refrigerant rules">
+      <section id="accessories" aria-label="Pumps, soft starters and refrigerant rules" className="scroll-mt-20">
         <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-aqua">Pumps, SmartStart and R-454B</p>
         <AccessoryPanel unit={unit} voltageIndex={voltageIndex} />
       </section>
-      <section aria-label="Simulator">
+      <section id="sim" aria-label="Simulator" className="scroll-mt-20">
         <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-aqua">Hands on · {unit.brand} {unit.model}</p>
         <RigMount rootRef={rootRef} />
       </section>
