@@ -235,7 +235,8 @@
             "Seacock open, handle in line with the hose. Old gate valves: confirm it actually opens.",
             "Close the seacock, pull the strainer basket, clean the basket and the casing, check the lid gasket, then check water flow at the thru-hull. Clear it with a long screwdriver, a shop vac, or nitrogen if needed.",
             "Pump running? Listen, feel for vibration, clamp amps. A silent pump is electrical: go to 'The seawater pump isn't running'.",
-            "With the seacock open and the pump off, crack the sea strainer lid or the discharge hose at the pump until you get solid water, then reseal."
+            "With the seacock open and the pump off, crack the sea strainer lid or the discharge hose at the pump until you get solid water, then reseal.",
+            "Still nothing: inspect the pump head and check water flow out of the pump."
           ],
           "whatWeDo": [
             "Prime the system and confirm pump output.",
