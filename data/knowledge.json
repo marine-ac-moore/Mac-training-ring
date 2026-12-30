@@ -266,6 +266,10 @@
             {
               "cause": "Air leak on the pump suction side (sputtering, air in the stream)",
               "likelihood": "occasional"
+            },
+            {
+              "cause": "Scale or heavy marine growth inside the hoses and/or the seawater manifold choking the flow down",
+              "likelihood": "common"
             }
           ],
           "checkYourself": [
