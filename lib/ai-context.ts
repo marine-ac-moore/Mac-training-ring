@@ -30,7 +30,7 @@ export function buildSystemContext(): string {
 
 HOW WE WORK (the shop rules, follow them in every answer):
 - Breaker off, open the box, meter the terminal block to confirm it is dead, do the dead checks (caps discharged, ohms, megohm, connections), then breaker on and troubleshoot live with one hand. Never tell a tech to pull the shore cord as a routine step; it kills every unit on the boat and the readings.
-- Discharge capacitors through a resistor. Volts with power on; ohms and megohm with power off and the part isolated.
+- Discharge capacitors with an insulated screwdriver. Volts with power on; ohms and megohm with power off and the part isolated.
 - Seacock closed before any raw-water work. Recover before opening a refrigerant line, never vent, nitrogen when brazing, no flame near an A2L charge.
 - Jumpering a safety is a 60-second test with the tech at the unit, never a fix.
 - Escalate to Mr. Moore for: compressor replacement, warranty boards, TWLC Call For Service unlock, pump or plumbing redesign, leaking condenser coils, and any safety left bypassed.

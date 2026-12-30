@@ -88,7 +88,7 @@ export const RIG_MARKUP = `
         <div class="seg" id="mFnSeg" style="margin-top:8px"><button type="button" data-s="VAC" aria-pressed="true">V~</button><button type="button" data-s="VDC" aria-pressed="false">V⎓</button><button type="button" data-s="Ω" aria-pressed="false">Ω</button><button type="button" data-s="µF" aria-pressed="false">µF</button><button type="button" data-s="A" aria-pressed="false">Clamp</button></div>
         <p class="mprobes" id="mProbes"></p>
         <div class="probesel"><label>A <select id="mA" aria-label="Probe A"></select></label><label>B <select id="mB" aria-label="Probe B"></select></label></div>
-        <div class="row"><button type="button" class="btn ghost" id="mDis">Discharge run cap (20 kΩ resistor)</button></div>
+        <div class="row"><button type="button" class="btn ghost" id="mDis">Discharge run cap (insulated screwdriver)</button></div>
         <div class="mwarn" id="mWarn" hidden></div>
         <div class="strikes">Safety strikes this session: <b id="mStrikes">0</b></div>
         <div class="plate" id="plate"></div>

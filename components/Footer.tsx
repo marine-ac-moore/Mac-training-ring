@@ -61,7 +61,7 @@ export function Footer(): React.ReactElement {
             {meta.disclaimer}
           </p>
           <p className="mt-2 text-[11px] text-muted">
-            {totalSymptomCount()} guides · {meta.generatedFrom} · build LIVE-60
+            {totalSymptomCount()} guides · {meta.generatedFrom} · build LIVE-61
             (prod)
           </p>
         </div>

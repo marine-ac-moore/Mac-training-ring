@@ -15,14 +15,14 @@
     "intro": "This portal is for MACM technicians. You work on live equipment every day, so the rules here are the factory service procedures (Dometic, Cruisair, Marine Air, Webasto, Condaria, MABRU) plus what we have learned on 3,600 jobs. They are written so you can keep troubleshooting, not so you stop.",
     "coreRule": "Breaker off. Open the box. Meter the terminal block before you touch anything. Do your dead checks. Breaker back on and troubleshoot it live. That is the factory procedure and the only way to read a running unit. Never pull the shore cord as a routine step: it kills every unit on the boat, the chargers, and the readings you came for.",
     "generalRules": [
-      "Find the unit's own breaker at the panel and turn it off. Not sure which one it is? Open the box and meter first (step 3), then flip breakers until the block reads zero.",
+      "Find the unit's own breaker at the panel and turn it off. Not sure which one it is? Hold the non-contact voltage tester (dummy stick) on the power cables going into the box and flip the breakers labeled air-conditioning one at a time until the beeping stops.",
       "Open the box. Touch nothing yet.",
-      "Meter the terminal block: L1 to L2, L1 to neutral, L1 to ground. All zero. Still reading volts? Wrong breaker or a second feed (genset, inverter, second shore cord). Find it before you go further.",
-      "Discharge run and start capacitors through a 20 kΩ, 5 W resistor, never a screwdriver. Then the dead checks: ohm the compressor windings and megohm them to ground, check board connectors, terminal block torque and the ground.",
-      "Breaker on, hands out. Now the live checks: volts at the block under load, amps with the clamp on one conductor, board outputs to pump, fan and compressor. One hand in the box, insulated leads, dry feet.",
+      "Meter the terminal block: L1 to L2, L1 to ground, L2 to ground. All zero. Still reading volts? Wrong breaker (or a second feed: genset, inverter, second shore cord). Find it before you go further.",
+      "Discharge run and start capacitors with an insulated screwdriver. Then the dead checks: ohm the compressor windings and megohm them to ground, check board connectors, terminal block torque and the ground.",
+      "Breaker on, hands out. Now the live checks: volts at the block under load, amps with the clamp on one conductor, board outputs to pump, fan and compressor. Take every voltage reading L1 to L2, not to ground. One hand in the box, insulated leads, dry feet.",
       "Keypad OFF and breaker off again before you reach near a blower wheel or pump. The board starts them on its own, and a de-ice cycle can start the compressor while the display shows off.",
       "Walking away from an open box, or hands on compressor terminals: lock or tag the breaker.",
-      "Seacock closed before you open a strainer, pump or raw-water hose. Plug within reach. Reopen it and check the strainer lid seal before start-up.",
+      "All HVAC units and pumps off before any seacock is closed. Close the seacock, and make sure the overboard discharge is above the water level or its thru-hull is also shut, before you open a sea strainer or remove any hose. Have a plug within reach before removing any hose, in case the thru-hull did not shut properly. Reopen the thru-hulls and check everything you touched for leaks before turning the system back on.",
       "Refrigerant: recover before you open a line, gauges and hoses rated for the refrigerant (R-410A: 800 psi set), glasses and gloves, nitrogen flowing when you braze, no flame near an A2L charge. Vent nothing.",
       "Ventilate engine rooms and lazarettes before you work in them, never with a generator or main running, and tell someone where you are.",
       "Jumpering a safety (HP, LP, flow, freeze) is a 60-second test with you at the unit. Never a fix, never left in place. Call Mr. Moore before you leave a unit with any safety bypassed.",
@@ -32,7 +32,7 @@
       {
         "title": "Shock",
         "level": "danger",
-        "warning": "115 and 230 V in a wet space. Breaker off, open the box, meter the block, then work. Capacitors hold a charge after the power is off: discharge them through a resistor. Two hands in a live box makes you the path. Follow ABYC E-11: every AC circuit grounded, and a GFCI or ELCI trip is telling you something, find it instead of defeating it."
+        "warning": "115 and 230 V in a wet space. Breaker off, open the box, meter the block, then work. Capacitors hold a charge after the power is off: discharge them with an insulated screwdriver. Two hands in a live box makes you the path. Follow ABYC E-11: every AC circuit grounded, and a GFCI or ELCI trip is telling you something, find it instead of defeating it."
       },
       {
         "title": "Refrigerant under pressure",
@@ -42,7 +42,7 @@
       {
         "title": "Below the waterline",
         "level": "danger",
-        "warning": "Seacock closed before any raw-water work. An open strainer lid, pump housing or hose is a hole in the boat. Confirm the seacock actually closes (old gate valves often do not) before you trust it, keep a plug within reach, and reopen it and confirm discharge overboard before you start the unit."
+        "warning": "Seacock closed before any raw-water work. An open strainer lid, pump housing or hose is a hole in the boat. Confirm the seacock actually closes (old gate valves often do not shut properly) before you trust it, keep a plug within reach, and always confirm the overboard is above the water level, or its shut-off valve is shut if it is below the water level."
       },
       {
         "title": "Rotating and sharp parts",
@@ -57,7 +57,7 @@
       {
         "title": "Fire and fuel vapor",
         "level": "warning",
-        "warning": "Nitrogen, not refrigerant, when you braze. Torch and flux away from fuel lines and away from any A2L charge. A hot connection is a fire that has not happened yet: find it with the IR gun, fix the termination, torque the block."
+        "warning": "Nitrogen, not refrigerant, when you braze. Torch and flux away from fuel lines and away from any A2L charge. A hot electrical connection is a fire that has not happened yet: find it with the IR gun, fix the termination or torque the block properly."
       }
     ],
     "doNotAttempt": [

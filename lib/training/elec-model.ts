@@ -362,7 +362,7 @@ export interface MeterReading {
 
 const LIVE_OHMS = "This circuit is live. Never take resistance or capacitance readings with power on: you can blow the meter fuse, damage the meter and get hurt. Breaker off, verify dead, then test.";
 const REV_OHMS = "Breaker is OFF but this circuit is still live: reverse polarity means the single-pole breaker opened the neutral and the hot conductor still runs to the unit. Verify dead to ground before any resistance test.";
-const CAP_CHARGE = "The run capacitor can hold a charge after the breaker is off. Discharge it through a 20,000-ohm resistor before you test it.";
+const CAP_CHARGE = "The run capacitor can hold a charge after the breaker is off. Discharge it with an insulated screwdriver before you test it.";
 
 const f1 = (v: number): string => (Math.round(v * 10) / 10).toFixed(1);
 const f2 = (v: number): string => (Math.round(v * 100) / 100).toFixed(2);
