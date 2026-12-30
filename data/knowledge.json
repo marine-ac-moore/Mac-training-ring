@@ -153,7 +153,7 @@
         {
           "id": "cools-then-quits",
           "question": "It cools for a while, then blows warm or shuts off",
-          "summary": "If the fan keeps running but the air turns warm, this is usually the control or the compressor protecting itself — NOT a water-flow problem. The big three: the anti-ice / de-icing cycle briefly stopping the compressor (it even runs short Heat-Mode cycles to clear coil ice — so it literally blows warm mid-cycle), an inaccurate air-temperature sensor that makes the unit think it hit set point and shut the compressor, or the compressor's thermal overload opening when it overheats and resetting once it cools.",
+          "summary": "If the fan keeps running but the air turns warm, this is usually the control or the compressor protecting itself. The big three: the anti-ice / de-icing cycle briefly stopping the compressor (it even runs short Heat-Mode cycles to clear coil ice — so it literally blows warm mid-cycle), an inaccurate air-temperature sensor that makes the unit think it hit set point and shut the compressor, or the compressor's thermal overload opening when it overheats and resetting once it cools.",
           "likelyCauses": [
             {
               "cause": "Anti-ice / de-icing cycle — the control runs short compressor shutdowns and brief Heat-Mode cycles to clear coil ice; triggered by an unrealistically low set point, open hatches/doors, or a sensor that can't read the cabin accurately",
