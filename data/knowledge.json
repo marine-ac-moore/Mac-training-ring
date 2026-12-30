@@ -170,17 +170,17 @@
           ],
           "checkYourself": [
             "Fan running while the air goes warm means the compressor is off: de-ice cycle, air sensor satisfied, or compressor overload. Clamp the compressor common lead and watch it happen.",
-            "Keypad parameters: de-ice setting (P-7 on Elite) and the air-sensor calibration (P-4) against a thermometer in the return air.",
+            "Keypad parameters: find the de-icing setting and the air-sensor calibration in the display's parameter menu (the names differ by display, so use that display's manual) and check the calibration against a thermometer in the return air.",
             "Set point and doors: a 65 °F set point with hatches open ices the coil and runs de-ice all day. Set it realistic and tell the owner why.",
             "Overload: compressor hot, no amps, comes back in 10 to 30 minutes. Check the start capacitor (µF within ±6 percent of rating), the run capacitor, voltage under load (LAC territory) and condenser water flow.",
             "A sensor sitting in the supply stream or against the coil satisfies early. Move it into the return air."
           ],
           "whatWeDo": [
-            "Check the de-icing setting (P-7) and whether the coil is actually icing, and correct the trigger — set point, sensor, or airflow.",
-            "Test and calibrate the air sensor (P-4), or relocate/replace it — a sensor reading 5–7°F off will cycle the unit.",
-            "Test the compressor's thermal overload, start capacitor/relay, and supply voltage — overheating that opens the overload usually traces to a weak cap/relay or low voltage."
+            "Check whether the coil is actually icing and correct the trigger — set point, sensor, or airflow. Only some displays let you adjust the de-icing setting; Cruisair logic has no option to deactivate anti-ice, so the trigger has to be fixed, not the setting.",
+            "Test and calibrate the air sensor in the display's parameter menu, or relocate/replace it — a sensor reading 5–7°F off will cycle the unit.",
+            "Test the compressor's thermal overload, start capacitor/relay, and supply voltage — overheating that opens the overload usually traces to a weak cap/relay or low voltage. If the unit has a SmartStart, check it too: a SmartStart fault cuts the compressor without a fault on the display."
           ],
-          "whenToCall": "Call Mr. Moore if the overload opens with good voltage, good capacitors and good water. That is a compressor on its way out, and the owner needs that conversation before you leave the boat.",
+          "whenToCall": "",
           "relatedParts": [
             "Temperature sensor",
             "Capacitor",
@@ -235,7 +235,7 @@
             "Back-flush the intake and through-hull if blocked.",
             "Test or rebuild/replace the raw-water pump if it won't prime."
           ],
-          "whenToCall": "Call Mr. Moore if the thru-hull needs a diver or a haul-out, or if a rebuilt pump still will not prime: the pump may need to move below the waterline, and that is an estimate.",
+          "whenToCall": "",
           "relatedParts": [
             "Sea strainer",
             "Raw water pump",
@@ -272,7 +272,7 @@
             "Pressure-check the suction side for air leaks.",
             "Confirm flow rate meets the unit's spec."
           ],
-          "whenToCall": "Call Mr. Moore if the pump is undersized for the units on the manifold or the hose run has high loops. That is a plumbing fix and an estimate, not a flush.",
+          "whenToCall": "",
           "relatedParts": [
             "Raw water pump",
             "Sea strainer",
@@ -323,7 +323,7 @@
             "Re-seal or replace a cracked pan / drain fitting — hand-tight, since the line carries no pressure.",
             "Pressure-test the condenser coil if the water is salty."
           ],
-          "whenToCall": "Call Mr. Moore for a leaking condenser coil. That is a coil or unit replacement estimate.",
+          "whenToCall": "",
           "relatedParts": [
             "Hose / plumbing",
             "Condenser coil"
@@ -381,7 +381,7 @@
             "Inspect/replace the 8-pin display cable and test the display.",
             "Check the board's surge protection (a voltage spike can burn the MOV) and replace the board if it has failed."
           ],
-          "whenToCall": "Call Mr. Moore before you replace a board on a unit still under warranty. The claim needs the old board and your readings.",
+          "whenToCall": "",
           "relatedParts": [
             "Display / control head",
             "Display cable",
@@ -433,7 +433,7 @@
             "Fix what's behind it: restore seawater flow, leak-test and recharge, or replace a failed sensor or display cable.",
             "Clear the lockout properly and verify pressures and temperatures afterward."
           ],
-          "whenToCall": "Call Mr. Moore for a TWLC 'Call For Service' lock-out. That is the dealer unlock, and the recurring fault gets fixed first or it re-locks.",
+          "whenToCall": "",
           "relatedParts": [
             "Display / control head",
             "Temperature sensor",
@@ -480,7 +480,7 @@
             "Test the pump motor and replace if seized or burned out.",
             "Re-prime and confirm flow once power is restored."
           ],
-          "whenToCall": "Call Mr. Moore before replacing a pump on a manifold system. Pump size and relay set-up are a shop decision.",
+          "whenToCall": "",
           "relatedParts": [
             "Raw water pump",
             "Contactor / relay"
@@ -524,7 +524,7 @@
             "Locate the source and secure or isolate the loose component.",
             "Inspect the blower wheel for debris and the blower/pump bearings for wear."
           ],
-          "whenToCall": "Call Mr. Moore for a compressor that knocks or slugs. That is a replacement conversation with the owner.",
+          "whenToCall": "",
           "relatedParts": [
             "Raw water pump",
             "Blower wheel"
