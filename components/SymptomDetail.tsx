@@ -66,13 +66,15 @@ export function SymptomDetail({ symptom, hideHeader = false }: SymptomDetailProp
         <StepList items={symptom.whatWeDo} variant="repair" />
       </section>
 
-      <section className="mt-4 flex gap-3 rounded-2xl border border-signal/35 bg-signal/10 p-5">
-        <span className="text-xl leading-none" aria-hidden>📞</span>
-        <div>
-          <h3 className="text-sm font-bold text-signal-deep">When to call Mr. Moore</h3>
-          <p className="mt-1 text-sm leading-relaxed text-ink-soft text-pretty">{symptom.whenToCall}</p>
-        </div>
-      </section>
+      {symptom.whenToCall.trim() && (
+        <section className="mt-4 flex gap-3 rounded-2xl border border-signal/35 bg-signal/10 p-5">
+          <span className="text-xl leading-none" aria-hidden>📞</span>
+          <div>
+            <h3 className="text-sm font-bold text-signal-deep">When to call Mr. Moore</h3>
+            <p className="mt-1 text-sm leading-relaxed text-ink-soft text-pretty">{symptom.whenToCall}</p>
+          </div>
+        </section>
+      )}
 
       {symptom.relatedParts.length > 0 && (
         <section className="mt-6">

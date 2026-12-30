@@ -143,7 +143,7 @@
             "Inspect the evaporator coil for icing (low charge or low airflow).",
             "Confirm seawater flow and condenser condition only if the pressures point that way — a condenser coil too hot to touch indicates low water flow."
           ],
-          "whenToCall": "Call Mr. Moore before adding refrigerant to a unit you cannot find the leak on, if the compressor runs but the pressures equalize (valves), or if the reversing valve is bypassing (suction line warm in cool with a good charge).",
+          "whenToCall": "",
           "relatedParts": [
             "Refrigerant",
             "Return-air filter",
