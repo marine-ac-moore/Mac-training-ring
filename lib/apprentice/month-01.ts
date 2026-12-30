@@ -19,9 +19,9 @@ export const MONTH_1_SESSIONS: Session[] = [
       {
         id: "m1s1t1",
         kind: "read",
-        text: "Read the Shop rules page start to finish, then the Troubleshooting guides under No cooling and Water side. Note every place water flow comes up.",
+        text: "Read the Shop rules page start to finish, then the Troubleshooting guides under No cooling and Water side. Note five things that could cause damage to a boat during routine maintenance.",
         min: 30,
-        prompt: "Your notes: list every place water flow came up on the Shop rules page and the two guides, one line each, and what the page said to check there.", links: [{ label: "Shop rules", href: "/safety" }, { label: "Troubleshooting: Not cooling", href: "/troubleshooting?category=not-cooling" }, { label: "Troubleshooting: Seawater flow", href: "/troubleshooting?category=water-flow" }] },
+        prompt: "Your notes: five things from the Shop rules page and the two guides that could damage a boat during routine maintenance, one line each, and how you prevent each one.", links: [{ label: "Shop rules", href: "/safety" }, { label: "Troubleshooting: Not cooling", href: "/troubleshooting?category=not-cooling" }, { label: "Troubleshooting: Seawater flow", href: "/troubleshooting?category=water-flow" }] },
       {
         id: "m1s1t2",
         kind: "rig",
