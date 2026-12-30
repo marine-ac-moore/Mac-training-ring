@@ -85,4 +85,5 @@ export const EVENT_LABEL: Record<string, string> = {
   "apprentice-worksheet": "Worksheet turned in",
   "apprentice-test": "Test graded",
   assistant: "Asked the assistant",
+  "epa-practice": "EPA 608 practice graded",
 };
