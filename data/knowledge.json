@@ -221,6 +221,10 @@
             {
               "cause": "Failed raw-water pump",
               "likelihood": "occasional"
+            },
+            {
+              "cause": "Heavily clogged hoses — marine growth builds up inside the raw-water hose until the pump cannot move water through it; pull the hose and clear or replace it",
+              "likelihood": "common"
             }
           ],
           "checkYourself": [
