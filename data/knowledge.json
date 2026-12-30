@@ -156,7 +156,7 @@
           "summary": "If the fan keeps running but the air turns warm, this is usually the control or the compressor protecting itself. The big three: the anti-ice / de-icing cycle briefly stopping the compressor (it even runs short Heat-Mode cycles to clear coil ice — so it literally blows warm mid-cycle), an inaccurate air-temperature sensor that makes the unit think it hit set point and shut the compressor, or the compressor's thermal overload opening when it overheats and resetting once it cools.",
           "likelyCauses": [
             {
-              "cause": "Anti-ice / de-icing cycle — the control runs short compressor shutdowns and brief Heat-Mode cycles to clear coil ice; triggered by an unrealistically low set point, open hatches/doors, or a sensor that can't read the cabin accurately",
+              "cause": "Anti-ice / de-icing cycle. Marine Air logic (Elite, Passport I/O, and today's CapTouch and Smart Touch) calls it the De-Icing Cycle: during a cooling cycle the display watches the room air temperature in 10-minute intervals and, when it decides ice is forming, runs short compressor shutdowns with the fan up one speed, plus brief Heat Mode runs with the fan off; it also runs the heat cycle after about 40 minutes of cooling with no progress, or 60 minutes regardless. Cruisair logic (SMX II, Q-Logic) calls it the Anti-Ice Routine: whenever inside air is below 70 °F the compressor shuts off 15 seconds per degree below 70 in every 10-minute cycle (67 °F = 45 seconds off), and there is no setting to turn it off. Neither one reads the coil; both work from the air sensor, so an unrealistically low set point, open hatches or doors, or a display or sensor that misreads the cabin keeps it triggering.",
               "likelihood": "common"
             },
             {
@@ -169,8 +169,8 @@
             }
           ],
           "checkYourself": [
-            "Fan running while the air goes warm means the compressor is off: de-ice cycle, air sensor satisfied, or compressor overload. Clamp the compressor common lead and watch it happen.",
-            "Keypad parameters: find the de-icing setting and the air-sensor calibration in the display's parameter menu (the names differ by display, so use that display's manual) and check the calibration against a thermometer in the return air.",
+            "Fan running while the air goes warm means the compressor is off: de-ice cycle, air sensor satisfied, or compressor overload. Clamp the compressor common lead and watch it happen. A Marine Air display that drops to heat for a minute in Cool is the De-Icing Cycle, not a bad reversing valve; on a split system that heat run can throw a nuisance HPF (Marine Air Field Notice 250-H6). A Cruisair compressor dropping out for under a minute every 10 minutes in a cabin below 70 °F is the Anti-Ice Routine working as designed.",
+            "Keypad parameters: on Marine Air logic find the De-Icing Cycle setting in the display's parameter menu (Elite ships with it on, Passport I/O and CapTouch ship with it off) and the air-sensor calibration, and check the calibration against a thermometer in the return air. Cruisair logic has no anti-ice setting; look at the set point and the sensor instead.",
             "Set point and doors: a 65 °F set point with hatches open ices the coil and runs de-ice all day. Set it realistic and tell the owner why.",
             "Overload: compressor hot, no amps, comes back in 10 to 30 minutes. Check the start capacitor (µF within ±6 percent of rating), the run capacitor, voltage under load (LAC territory) and condenser water flow.",
             "A sensor sitting in the supply stream or against the coil satisfies early. Move it into the return air."
