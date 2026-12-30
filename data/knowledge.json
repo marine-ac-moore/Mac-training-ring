@@ -164,7 +164,7 @@
               "likelihood": "common"
             },
             {
-              "cause": "Compressor thermal overload opening from overheating — compressor cuts out (fan keeps running → warm air), then restarts after it cools; often a weak start capacitor/relay or low voltage behind it",
+              "cause": "Compressor thermal overload opening from overheating — compressor cuts out (fan keeps running → warm air), then restarts after it cools; often a weak start capacitor/relay or low voltage behind it. On units with a SmartStart soft starter, a SmartStart fault can also cut power to the compressor without showing a fault on the display",
               "likelihood": "occasional"
             }
           ],
