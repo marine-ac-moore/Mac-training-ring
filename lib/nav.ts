@@ -16,4 +16,5 @@ export const NAV_LINKS: readonly NavLink[] = [
   { href: "/tech/assistant", label: "Tech Assistant" },
   { href: "/tech/training", label: "Training Rig" },
   { href: "/tech/apprentice", label: "Apprentice Program" },
+  { href: "/tech/epa608", label: "EPA 608" },
 ];

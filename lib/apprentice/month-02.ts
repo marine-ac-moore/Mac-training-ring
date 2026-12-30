@@ -34,7 +34,7 @@ export const MONTH_2_SESSIONS: Session[] = [
         prompt: "List three causes and the meter check or keypad check that proves each one. Start with the meter order from Month 1.",
       },
       { id: "m2s1t6", kind: "shop", text: "At the shop with Mr. Moore or a senior tech: open a pump relay panel on the bench. Power off, identify line in, pump out, the trigger pairs and the LEDs. With the senior tech, power it and jumper one trigger pair to watch the PUMP LED and the pump start. Power off again and ohm AC L1 to PMP L1.", min: 45 },
-      { id: "m2s1t7", kind: "study", text: "EPA 608: take the Core practice test. Every sitting is a new paper, so take it until you pass (18 of 25), then read the reasons on the ones you missed.", min: 30, links: [{ label: "EPA 608 Core practice test", href: "/tech/epa608" }] },
+      { id: "m2s1t7", kind: "study", text: "EPA 608: take the Core practice test. Every sitting is a new paper, so take it until you pass (18 of 25), then read the reasons on the ones you missed.", min: 30, links: [{ label: "EPA 608 study guide", href: "/tech/epa608?tab=guide" }, { label: "EPA 608 Core practice test", href: "/tech/epa608?tab=core" }] },
     ],
   },
   {
@@ -68,7 +68,7 @@ export const MONTH_2_SESSIONS: Session[] = [
         prompt: "Step by step: scoop direction, bedding, the seacock type, hose size rule, clamps, bonding, strainer position, and what you check at launch before the unit is started.",
       },
       { id: "m2s2t6", kind: "shop", text: "At the shop with Mr. Moore or a senior tech: rebuild a strainer, pull the wet end off a mag-drive pump and measure the bushing against the limit, and service a flexible-impeller pump. Photograph each step for the shop photo library.", min: 60, links: [{ label: "Boat Photos", href: "/tech/photos" }] },
-      { id: "m2s2t7", kind: "study", text: "EPA 608: take the Core practice test again and pass it twice in a row. Then start the Type II material (high-pressure appliances, recovery levels, leak-repair rules) with the Tech Assistant.", min: 30, links: [{ label: "EPA 608 Core practice test", href: "/tech/epa608" }, { label: "Tech Assistant", href: "/tech/assistant" }] },
+      { id: "m2s2t7", kind: "study", text: "EPA 608: take the Core practice test again and pass it twice in a row. Then start the Type II material (high-pressure appliances, recovery levels, leak-repair rules) in the study guide and the Type II practice test.", min: 30, links: [{ label: "EPA 608 study guide", href: "/tech/epa608?tab=guide" }, { label: "EPA 608 Core practice test", href: "/tech/epa608?tab=core" }, { label: "EPA 608 Type II practice test", href: "/tech/epa608?tab=type2" }] },
     ],
   },
 ];

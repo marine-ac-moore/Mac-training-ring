@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Epa608Loader } from "@/components/tech/epa/Epa608Loader";
 
 export const metadata: Metadata = {
-  title: "MACM Tech — EPA 608 Core practice",
+  title: "MACM Tech — EPA 608",
   robots: { index: false, follow: false },
 };
 
@@ -15,12 +15,12 @@ const SHORTCUTS = [
 
 export default function Epa608Page(): React.ReactElement {
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-24 pt-8">
+    <main className="mx-auto max-w-4xl px-4 pb-24 pt-8">
       <header className="mb-6">
         <p className="text-[11px] font-bold uppercase tracking-widest text-aqua">MACM crew only</p>
-        <h1 className="mt-1 font-bold text-2xl text-ink">EPA 608 Core practice</h1>
+        <h1 className="mt-1 font-bold text-2xl text-ink">EPA 608</h1>
         <p className="mt-1 max-w-2xl text-sm text-muted">
-          The Core section everyone sits: ozone, the law, the three Rs, cylinders, safety, blends, oils, contamination and recovery. Sit the real Universal exam by the end of month 3.
+          The study guide, the manual from the NAS, and practice tests that change every time you open them. Sit the real Universal exam by the end of month 3.
         </p>
         <nav aria-label="Tech shortcuts" className="mt-4 flex flex-wrap gap-2">
           {SHORTCUTS.map((s) => (

@@ -1,16 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CORE_BANK } from "@/lib/epa608/core-bank";
+import type { CoreQuestion } from "@/lib/epa608/core-bank";
 import { drawPaper, newSeed, PAPER_SIZE, PASS_COUNT, type DrawnQuestion } from "@/lib/epa608/draw";
 import { getTech, subscribeTech, track } from "@/lib/tech-identity";
 
 const LETTERS = ["A", "B", "C", "D"];
 
-/** A 25-question Core paper, drawn fresh on every load: different questions, wording and answer order. */
-export function Epa608Practice(): React.ReactElement {
+interface Epa608PracticeProps {
+  bank: readonly CoreQuestion[];
+  title: string;
+  blurb: string;
+  /** Section name for the usage log, e.g. "Core" */
+  label: string;
+}
+
+/** A 25-question paper, drawn fresh on every load: different questions, wording and answer order. */
+export function Epa608Practice({ bank, title, blurb, label }: Epa608PracticeProps): React.ReactElement {
   const [seed, setSeed] = useState<number>(newSeed);
-  const [paper, setPaper] = useState<DrawnQuestion[]>(() => drawPaper(CORE_BANK, seed));
+  const [paper, setPaper] = useState<DrawnQuestion[]>(() => drawPaper(bank, seed));
   const [picks, setPicks] = useState<Record<string, number>>({});
   const [graded, setGraded] = useState(false);
   const [tech, setTech] = useState(() => getTech());
@@ -19,7 +27,7 @@ export function Epa608Practice(): React.ReactElement {
   const fresh = (): void => {
     const s = newSeed();
     setSeed(s);
-    setPaper(drawPaper(CORE_BANK, s));
+    setPaper(drawPaper(bank, s));
     setPicks({});
     setGraded(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -32,18 +40,18 @@ export function Epa608Practice(): React.ReactElement {
 
   const grade = (): void => {
     setGraded(true);
-    track("epa-practice", `Core practice: ${score} of ${total}${passed ? " · pass" : " · not yet"}`);
+    track("epa-practice", `${label} practice: ${score} of ${total}${passed ? " · pass" : " · not yet"}`);
   };
 
   return (
     <div className="space-y-4">
       <section className="rounded-2xl border border-line bg-surface p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-lg font-bold text-ink">Core practice test · {PAPER_SIZE} questions</h2>
+          <h2 className="text-lg font-bold text-ink">{title} · {PAPER_SIZE} questions</h2>
           <p className="text-xs text-muted">Pass mark {PASS_COUNT} of {PAPER_SIZE}, the same as the real exam{tech ? ` · ${tech}` : ""}</p>
         </div>
         <p className="mt-1 text-sm text-muted">
-          Every load draws a new paper from a bank of {CORE_BANK.length} Core questions: different questions, each asked a different way, answers in a different order. Grade it to see every answer with the reason, then draw a new one.
+          {blurb} Every load draws a new paper from a bank of {bank.length} questions: different questions, each asked a different way, answers in a different order. Grade it to see every answer with the reason, then draw a new one.
         </p>
         <p className="mt-1 text-[11px] text-muted" aria-label="paper id">Paper {seed.toString(16)}</p>
       </section>
