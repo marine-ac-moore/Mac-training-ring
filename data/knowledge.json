@@ -108,7 +108,7 @@
         {
           "id": "running-but-not-cold",
           "question": "The A/C is running but the air isn't cold",
-          "summary": "Key clue: if it runs steadily without shutting off on a high-pressure (HPF) fault, the leading suspect is low refrigerant — not water flow. A real seawater-flow restriction drives head pressure up and trips the unit OFF on high pressure; it doesn't leave it running warm. So a unit that just runs and never gets cold usually has a slow refrigerant leak.",
+          "summary": "Key clue: if it runs steadily without shutting off on a high-pressure (HPF) fault, the leading suspect is low refrigerant — not water flow. A real seawater-flow restriction drives head pressure up and trips the unit OFF on high pressure unless the unit is low on refrigerant; it doesn't leave it running warm. So a unit that just runs and never gets cold usually has a slow refrigerant leak.",
           "likelyCauses": [
             {
               "cause": "Low refrigerant charge from a slow leak — most common when the unit runs steadily but won't cool and isn't tripping a high-pressure fault",
@@ -132,11 +132,11 @@
             }
           ],
           "checkYourself": [
-            "Keypad: COOL, set point below cabin, fan on. Clamp the compressor common lead or feel the discharge line: is the compressor actually running?",
+            "Keypad: COOL mode, set point below the cabin temperature, fan on. Clamp the compressor common lead, or feel the discharge line for heat and the compressor for vibration: is the compressor actually running?",
+            "Refrigerant: use the unit's gauges or transducer readings if it has them. If not, press a Schrader core to confirm there is refrigerant in the circuit and the system is not full of water before you put gauges on. If it has refrigerant, gauges on and read the pressures: low suction with low head and high superheat is low charge. Find the leak (line-set fittings, pressure-switch ports, Schrader cores) with the detector and bubbles before you add gas.",
             "Air: return-air filter and grille, then the supply split. A clean filter with a 15 to 20 °F split is cooling. Under 10 °F with the compressor running is low charge or a restriction.",
-            "Water: strong overboard stream and seawater out about 10 °F above in. Good flow plus a compressor that runs and never trips HPF points away from the water side.",
-            "Gauges on: low suction with low head and high superheat is low charge. Find the leak (line-set fittings, pressure-switch ports, Schrader cores) with the detector and bubbles before you add gas.",
-            "Ice on the coil or suction line: shut it down, let it thaw, then recheck charge and airflow. Icing is low charge or low air, not a thermostat."
+            "Water: condenser temperatures and the overboard stream, where you can see it; seawater out should run about 10 °F above in. A unit running high head pressure with no water flow gets that corrected first, before anything else.",
+            "Ice on the coil or suction line: shut it down and let it thaw completely, then recheck charge and airflow. Icing is typically low charge or low airflow, but confirm the thermostat is switching the fan and the compressor on/off relay properly. Let the fan shut all the way down before you restart it: a bad capacitor shows itself on a start from a dead stop."
           ],
           "whatWeDo": [
             "Check refrigerant pressures and superheat against spec and leak-test if low — loss of gas usually shows at the line-set fittings or the pressure-switch ports.",
