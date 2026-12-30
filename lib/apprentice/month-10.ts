@@ -51,7 +51,7 @@ export const MONTH_10_SESSIONS: Session[] = [
     tasks: [
       { id: "m10s2t1", kind: "read", text: "Read the Safety page electrical section again, then the Wiring and Start-up chapters of L-3912 on the NAS. Write out the breaker and wire rule (MCA, Max Fuse, HACR/curve 10, 175 to 200 percent) and the grounding and bonding rule in your own words.", min: 30, href: "/safety" },
       { id: "m10s2t2", kind: "rig", text: "Training Rig, Electrical tab, Cruisair TWCV48 then Cruisair TWCV72: read line voltage, compressor amps in cool and in heat, and compare with the plate FLA and breaker shown on the unit card. Then open the Control panel pump relays (2-6PRP, PR3X, PR8X) and write which one you would use for a 1 hp 230 V loop pump and why.", min: 30, href: "/tech/training" },
-      { id: "m10s2t3", kind: "rig", text: "Training Rig, Water side tab, AT16HV and AT6HV: run Valve stuck, Air in coil, Low flow and Blower off, then Service call mode for five calls. Note which of these a proper commissioning (bleed, balance, flow control, valve check) would have prevented.", min: 30, href: "/tech/training" },
+      { id: "m10s2t3", kind: "rig", text: "Training Rig, Water side tab, AT16HV and AT6HV: run Valve stuck, Air in coil, Low flow and Blower off, then Service call mode for five calls. Note which of these a proper commissioning (bleed, balance, flow control, valve check) would have prevented.", min: 30, href: "/tech/training", calls: { sim: "Water side", n: 5 } },
       {
         id: "m10s2t4",
         kind: "write",

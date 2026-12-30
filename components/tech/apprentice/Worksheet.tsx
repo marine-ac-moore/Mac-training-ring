@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Month, Task } from "@/lib/apprentice/types";
 import { HOURS_PER_SESSION, TASK_LABEL } from "@/lib/apprentice/types";
+import { callsForTask, callsSummary, loadRigCalls, type RigCall } from "./rig-calls";
+import { RigCalls } from "./RigCalls";
 import { draftKey, EMPTY_DRAFT, readLocal, submit, writeLocal, type Draft } from "./store";
 
 interface WorksheetProps {
@@ -29,6 +31,22 @@ export function Worksheet({ month, tech, submittedAt, onSubmitted }: WorksheetPr
   const [draft, setDraft] = useState<Draft>(() => readLocal(draftKey(month.n), EMPTY_DRAFT));
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [rig, setRig] = useState<{ rows: RigCall[]; fromServer: boolean }>({ rows: [], fromServer: true });
+
+  // Service calls live on the shop server; re-read them whenever the tech comes back to this page from the rig.
+  const refreshRig = useCallback(() => { void loadRigCalls().then(setRig); }, []);
+  useEffect(() => {
+    refreshRig();
+    const onShow = (): void => { if (document.visibilityState === "visible") refreshRig(); };
+    document.addEventListener("visibilitychange", onShow);
+    window.addEventListener("focus", refreshRig);
+    return () => {
+      document.removeEventListener("visibilitychange", onShow);
+      window.removeEventListener("focus", refreshRig);
+    };
+  }, [refreshRig]);
+  const callsOf = (t: Task): RigCall[] => (t.calls ? callsForTask(rig.rows, tech, t.calls) : []);
+  const callsMet = (t: Task): boolean => !t.calls || callsOf(t).length >= t.calls.n;
 
   const update = (next: Draft): void => {
     setDraft(next);
@@ -64,7 +82,9 @@ export function Worksheet({ month, tech, submittedAt, onSubmitted }: WorksheetPr
   const onSubmit = async (): Promise<void> => {
     if (!tech.trim()) { setMsg("Put your name in at the top first."); return; }
     setBusy(true);
-    const r = await submit({ tech: tech.trim(), month: month.n, kind: "worksheet", answers: draft.answers, done: draft.done });
+    // Service calls are turned in alongside the written answers so they read on the Progress tab.
+    const callAnswers = Object.fromEntries(tasks.filter((t) => t.calls).map((t) => [t.id, callsSummary(callsOf(t))]));
+    const r = await submit({ tech: tech.trim(), month: month.n, kind: "worksheet", answers: { ...draft.answers, ...callAnswers }, done: draft.done });
     setBusy(false);
     setMsg(r.ok ? "Worksheet turned in. Mr. Moore can read your answers on the Progress tab." : `Not saved: ${r.error}`);
     if (r.ok) onSubmitted();
@@ -85,10 +105,18 @@ export function Worksheet({ month, tech, submittedAt, onSubmitted }: WorksheetPr
           <ol className="mt-4 space-y-3">
             {s.tasks.map((t) => {
               const on = draft.done.includes(t.id);
+              const unlocked = on || callsMet(t);
               return (
                 <li key={t.id} className={`rounded-xl border p-3 transition ${on ? "border-aqua/40 bg-aqua/10" : "border-line bg-paper"}`}>
-                  <label className="flex cursor-pointer items-start gap-3">
-                    <input type="checkbox" checked={on} onChange={() => toggle(t.id)} className="mt-1 size-4 accent-[var(--aqua)]" />
+                  <label className={`flex items-start gap-3 ${unlocked ? "cursor-pointer" : "cursor-not-allowed"}`}>
+                    <input
+                      type="checkbox"
+                      checked={on}
+                      disabled={!unlocked}
+                      onChange={() => toggle(t.id)}
+                      title={unlocked ? undefined : `Unlocks once your ${t.calls?.n} ${t.calls?.sim} calls show below`}
+                      className="mt-1 size-4 accent-[var(--aqua)] disabled:opacity-40"
+                    />
                     <span className="flex-1 text-sm text-ink">
                       <span className={`mr-2 text-[11px] font-bold uppercase tracking-widest ${KIND_COLOR[t.kind]}`}>{TASK_LABEL[t.kind]} · {t.min} min</span>
                       {t.text}
@@ -100,6 +128,7 @@ export function Worksheet({ month, tech, submittedAt, onSubmitted }: WorksheetPr
                       )}
                     </span>
                   </label>
+                  {t.calls && <RigCalls need={t.calls} calls={callsOf(t)} tech={tech} fromServer={rig.fromServer} />}
                   {t.prompt && (
                     <div className="mt-3 pl-7">
                       <p className="text-xs text-muted">{t.prompt}</p>

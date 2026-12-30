@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PROGRAM } from "@/lib/apprentice/program";
-import { PASS_PCT } from "@/lib/apprentice/types";
+import { PASS_PCT, TASK_LABEL, type Task } from "@/lib/apprentice/types";
 import { normalizeTech } from "@/lib/tech-name";
 import { fmtDate, type Submission } from "./store";
 
@@ -32,12 +32,12 @@ function cells(rows: Submission[]): Map<string, Cell[]> {
   return by;
 }
 
+const tasksOf = (month: number): Task[] => PROGRAM.find((m) => m.n === month)?.sessions?.flatMap((s) => s.tasks) ?? [];
 const pct = (s: Submission): number => Math.round(((s.score ?? 0) / (s.total || 1)) * 100);
 
 export function ProgressTable({ rows, fromServer }: ProgressTableProps): React.ReactElement {
   const [open, setOpen] = useState<Submission | null>(null);
   const techs = [...cells(rows).entries()];
-  const written = (s: Submission): [string, string][] => Object.entries(s.answers).filter(([, v]) => v.trim().length > 0);
 
   return (
     <div className="space-y-4">
@@ -88,18 +88,26 @@ export function ProgressTable({ rows, fromServer }: ProgressTableProps): React.R
             <h3 className="text-base font-bold text-ink">{open.tech} · Month {open.month} worksheet · {fmtDate(open.at)}</h3>
             <button type="button" onClick={() => setOpen(null)} className="text-xs font-semibold text-muted hover:text-ink">Close</button>
           </div>
-          <p className="mt-1 text-xs text-muted">{open.done.length} tasks ticked off.</p>
+          <p className="mt-1 text-xs text-muted">{open.done.length} of {tasksOf(open.month).length} tasks ticked off. Every task is listed; written answers and Service calls sit under theirs.</p>
           <div className="mt-4 space-y-4">
-            {written(open).map(([id, text]) => {
-              const task = PROGRAM.flatMap((m) => m.sessions ?? []).flatMap((s) => s.tasks).find((t) => t.id === id);
+            {tasksOf(open.month).map((task) => {
+              const ticked = open.done.includes(task.id);
+              const text = (open.answers[task.id] ?? "").trim();
               return (
-                <div key={id}>
-                  <p className="text-xs font-semibold text-aqua">{task?.text ?? id}</p>
-                  <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-ink-soft">{text}</p>
+                <div key={task.id}>
+                  <p className="text-xs font-semibold text-aqua">
+                    <span className={`mr-2 ${ticked ? "text-aqua" : "text-coral"}`} aria-label={ticked ? "ticked" : "not ticked"}>{ticked ? "✓" : "✗"}</span>
+                    <span className="mr-2 uppercase tracking-widest text-muted">{TASK_LABEL[task.kind]}</span>
+                    {task.text}
+                  </p>
+                  {text ? (
+                    <p className="mt-1 whitespace-pre-wrap pl-5 text-sm leading-relaxed text-ink-soft">{text}</p>
+                  ) : task.prompt || task.calls ? (
+                    <p className="mt-1 pl-5 text-xs italic text-muted">{task.calls ? "No Service calls turned in." : "No written answer."}</p>
+                  ) : null}
                 </div>
               );
             })}
-            {written(open).length === 0 && <p className="text-sm text-muted">No written answers in this one.</p>}
           </div>
         </section>
       )}

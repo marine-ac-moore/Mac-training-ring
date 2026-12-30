@@ -51,7 +51,7 @@ export const MONTH_8_SESSIONS: Session[] = [
     tasks: [
       { id: "m8s2t1", kind: "study", text: "Study the TWLC System Faults table (L-2199 page 22) and the shop's TWLC unlock field note on the NAS until you can recite the trip and resume points for HP, LP, flow and loop low temp for both refrigerant settings. Ask the Tech Assistant to quiz you on them.", min: 40, href: "/tech/assistant" },
       { id: "m8s2t2", kind: "rig", text: "Training Rig, Refrigeration tab, Cruisair TWCV72 then Dometic MCW360. Run Loop pump off, Air in loop, Cold loop + low flow, Heat + cold water, Seacock closed and Clogged strainer one at a time. For each, record the fault word, the loop in/out difference, the seawater in/out difference and head pressure before the trip.", min: 45, href: "/tech/training" },
-      { id: "m8s2t3", kind: "rig", text: "Training Rig, Control panel, TWLC emulator: find a stage showing F#, read its Fault History, re-enable it in Chiller On/Off, then work the full 'call for service' unlock sequence. Finish with five Service call runs on the Refrigeration tab with a chiller selected so they show on your Progress tab.", min: 40, href: "/tech/training" },
+      { id: "m8s2t3", kind: "rig", text: "Training Rig, Control panel, TWLC emulator: find a stage showing F#, read its Fault History, re-enable it in Chiller On/Off, then work the full 'call for service' unlock sequence. Finish with five Service call runs on the Refrigeration tab with a chiller selected so they show on your Progress tab.", min: 40, href: "/tech/training", calls: { sim: "Refrigeration", n: 5 } },
       {
         id: "m8s2t4",
         kind: "write",

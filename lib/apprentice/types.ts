@@ -2,6 +2,15 @@
 
 export type TaskKind = "read" | "rig" | "shop" | "write" | "study";
 
+/** Training-rig sims that log Service calls by tech name on the shop server */
+export type RigSim = "Refrigeration" | "Electrical" | "Water side";
+
+/** Service calls a rig task requires; the worksheet pulls them from the shop server and lists them under the task */
+export interface RigCalls {
+  sim: RigSim;
+  n: number;
+}
+
 export interface Task {
   id: string;
   kind: TaskKind;
@@ -13,6 +22,8 @@ export interface Task {
   href?: string;
   /** A written answer is expected (shows a text box, saved with the worksheet) */
   prompt?: string;
+  /** Service calls the task requires; the latest ones by this tech are shown and turned in with the worksheet */
+  calls?: RigCalls;
 }
 
 export interface Session {

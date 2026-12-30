@@ -27,7 +27,7 @@ export const MONTH_5_SESSIONS: Session[] = [
     tasks: [
       { id: "m5s1t1", kind: "read", text: "On the NAS Knowledge Base read L-2805 (Emerald split system IOM): copper line sets, flare procedure, pressure test and leak checking, system evacuation, and determining refrigerant charge. Copy Table 2 and Table 4 into your notes.", min: 60 },
       { id: "m5s1t2", kind: "rig", text: "Training Rig, Refrigeration tab, Dometic DEGX16 condensing unit with the metering device set to TXV. Run Normal, Undercharged and Overcharged and watch what superheat does compared with subcooling. Then do the same with the metering device on Cap tube and explain the difference in one sentence.", min: 40, href: "/tech/training" },
-      { id: "m5s1t3", kind: "rig", text: "Refrigeration tab, Emerald E*48 condenser: run Restriction and Air in system and compare them to Undercharged by the subcooling and discharge-temperature rows. Then work five Service call mode calls on any DX unit with your name entered.", min: 40, href: "/tech/training" },
+      { id: "m5s1t3", kind: "rig", text: "Refrigeration tab, Emerald E*48 condenser: run Restriction and Air in system and compare them to Undercharged by the subcooling and discharge-temperature rows. Then work five Service call mode calls on any DX unit with your name entered.", min: 40, href: "/tech/training", calls: { sim: "Refrigeration", n: 5 } },
       {
         id: "m5s1t4",
         kind: "write",
@@ -59,7 +59,7 @@ export const MONTH_5_SESSIONS: Session[] = [
     ],
     tasks: [
       { id: "m5s2t1", kind: "read", text: "On the NAS Knowledge Base read the TVE leaflet and L-2699 quick-start sheet, the DuraSea L-3153 refrigerant piping section (oil traps and risers), Field Notice 309-A11 and the KRA notice 340-L19. Then read the Fault Codes page for what a DGLC shows on a high-pressure and a low-pressure trip.", min: 45, href: "/fault-codes" },
-      { id: "m5s2t2", kind: "rig", text: "Training Rig, Electrical tab, Dometic DEUX36 condensing unit: run the Compressor won't operate and High-pressure switch open all the time procedures as checklists, meter in the order the shop teaches, and finish each by condemning the part. Then work three Service call mode calls on the Electrical tab.", min: 45, href: "/tech/training" },
+      { id: "m5s2t2", kind: "rig", text: "Training Rig, Electrical tab, Dometic DEUX36 condensing unit: run the Compressor won't operate and High-pressure switch open all the time procedures as checklists, meter in the order the shop teaches, and finish each by condemning the part. Then work three Service call mode calls on the Electrical tab.", min: 45, href: "/tech/training", calls: { sim: "Electrical", n: 3 } },
       { id: "m5s2t3", kind: "rig", text: "Refrigeration tab, Emerald E*16 in Heat mode: run Heat + dirty filter, Heat + cold water and Stuck reversing valve and write down which pressure moved first in each. Then open the Replacement parts panel for the DEGX and the TVE and find the filter drier and the TXV.", min: 40, href: "/tech/training" },
       {
         id: "m5s2t4",

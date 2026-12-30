@@ -50,7 +50,7 @@ export const MONTH_3_SESSIONS: Session[] = [
     ],
     tasks: [
       { id: "m3s2t1", kind: "read", text: "On the Training Rig, read the R-454B rules in the Accessories panel and the refrigerant notes on the Refrigeration tab for the R-22, R-407C and R-134a units. Write down the tool ratings and the glide rule for R-407C.", min: 25, href: "/tech/training" },
-      { id: "m3s2t2", kind: "rig", text: "Refrigeration tab, Service call mode: ten calls on self-contained and DX units with your name entered. For each call write the one reading that decided it (superheat, subcooling, water ΔT, amps or airflow).", min: 45, href: "/tech/training" },
+      { id: "m3s2t2", kind: "rig", text: "Refrigeration tab, Service call mode: ten calls on self-contained and DX units with your name entered. For each call write the one reading that decided it (superheat, subcooling, water ΔT, amps or airflow).", min: 45, href: "/tech/training", calls: { sim: "Refrigeration", n: 10 } },
       { id: "m3s2t3", kind: "rig", text: "Practice mode on a Dometic DTU16: swap the metering device from cap tube to TXV, then run Undercharged and Overcharged again. Watch superheat hold near 12 °F while subcooling moves, and write down why that means a TXV unit is charged by subcooling.", min: 30, href: "/tech/training" },
       { id: "m3s2t4", kind: "study", text: "Take two full-length EPA 608 practice exams (Core, Type I, II and III) and book the Universal exam before the end of this month. Use the Tech Assistant to quiz you on the recovery levels, the cylinder rules and the leak-rate rules.", min: 60, href: "/tech/assistant" },
       {

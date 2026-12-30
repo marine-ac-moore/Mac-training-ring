@@ -51,7 +51,7 @@ export const MONTH_2_SESSIONS: Session[] = [
     tasks: [
       { id: "m2s2t1", kind: "read", text: "Read the Troubleshooting guide for the water side and the Fault Codes page entry for HPF on each keypad family. Note which complaints point upstream of the strainer and which point downstream.", min: 25, href: "/troubleshooting" },
       { id: "m2s2t2", kind: "rig", text: "Refrigeration tab on a Marine Air or Cruisair 16K self-contained unit: run Seacock closed, Clogged strainer, Worn impeller, Thru-hull restricted, Pump air-locked and Scaled coil. Make a table of seawater GPM, water out, head pressure and time to the fault word for each one.", min: 40, href: "/tech/training" },
-      { id: "m2s2t3", kind: "rig", text: "Refrigeration tab, Service call mode, ten calls with your name entered. Before you touch a reading, write down which water-side causes the complaint wording rules in or out (for example 'crew just cleaned the strainer').", min: 40, href: "/tech/training" },
+      { id: "m2s2t3", kind: "rig", text: "Refrigeration tab, Service call mode, ten calls with your name entered. Before you touch a reading, write down which water-side causes the complaint wording rules in or out (for example 'crew just cleaned the strainer').", min: 40, href: "/tech/training", calls: { sim: "Refrigeration", n: 10 } },
       {
         id: "m2s2t4",
         kind: "write",

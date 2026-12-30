@@ -18,7 +18,7 @@ export const MONTH_9_SESSIONS: Session[] = [
     tasks: [
       { id: "m9s1t1", kind: "read", text: "Read the Troubleshooting guides for chillers (no cooling, high pressure, low pressure, freeze) and the Fault Codes page. Make a one-page table: fault word, trip point per control and refrigerant, what to check first.", min: 40, href: "/troubleshooting" },
       { id: "m9s1t2", kind: "rig", text: "Training Rig, Refrigeration tab, Cruisair TWCV48 (R-410A) and Cruisair MTC72 (R-407C). Run Normal, Overcharged, Undercharged, Restriction, Air in system, Scaled coil, Bad HP switch, HP switch wire off and Bad LP switch. For each, write the evaporator and condensing saturation temperatures, superheat, subcooling, loop in/out and seawater in/out, and the fault word if it trips.", min: 45, href: "/tech/training" },
-      { id: "m9s1t3", kind: "rig", text: "Training Rig, Refrigeration tab on any chiller: run Cold loop + low flow and Air in loop until the FRZ and FLOW words appear, then Heat + cold water to see the heat-mode low-pressure trip. Switch to Service call mode and work five chiller calls with your name entered.", min: 40, href: "/tech/training" },
+      { id: "m9s1t3", kind: "rig", text: "Training Rig, Refrigeration tab on any chiller: run Cold loop + low flow and Air in loop until the FRZ and FLOW words appear, then Heat + cold water to see the heat-mode low-pressure trip. Switch to Service call mode and work five chiller calls with your name entered.", min: 40, href: "/tech/training", calls: { sim: "Refrigeration", n: 5 } },
       {
         id: "m9s1t4",
         kind: "write",
@@ -50,7 +50,7 @@ export const MONTH_9_SESSIONS: Session[] = [
     ],
     tasks: [
       { id: "m9s2t1", kind: "study", text: "Study the recovery, evacuation and charging rules for R-410A and R-407C you learned for the 608 exam, then have the Tech Assistant quiz you on condemning a compressor: what you measure, in what order, and what rules out the compressor.", min: 40, href: "/tech/assistant" },
-      { id: "m9s2t2", kind: "rig", text: "Training Rig, Electrical tab on a chiller (Cruisair TWCV72 or Dometic MCW360). Work the checklists Compressor won't operate and Pump won't run, then measure winding ohms, winding-to-case, run-cap microfarads and compressor amps. Finish with three Service call runs on the Electrical tab and condemn the right part.", min: 45, href: "/tech/training" },
+      { id: "m9s2t2", kind: "rig", text: "Training Rig, Electrical tab on a chiller (Cruisair TWCV72 or Dometic MCW360). Work the checklists Compressor won't operate and Pump won't run, then measure winding ohms, winding-to-case, run-cap microfarads and compressor amps. Finish with three Service call runs on the Electrical tab and condemn the right part.", min: 45, href: "/tech/training", calls: { sim: "Electrical", n: 3 } },
       { id: "m9s2t3", kind: "rig", text: "Training Rig, Water side tab (the chilled-water air handler sim) on an AT16HV: run Warm loop, Low flow, Air in coil and Valve stuck. Note water in/out and supply/return air for each, and decide which ones are the handler's problem and which one sends you to the chiller.", min: 30, href: "/tech/training" },
       {
         id: "m9s2t4",
