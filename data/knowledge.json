@@ -225,6 +225,10 @@
             {
               "cause": "Heavily clogged hoses — marine growth builds up inside the raw-water hose until the pump cannot move water through it; pull the hose and clear or replace it",
               "likelihood": "common"
+            },
+            {
+              "cause": "Pump relay problem — the pump relay panel (PRP, PR3X, PR8X, Micro Air) is not sending power to the pump: no trigger from the unit, blown fuse, dead output or a failed relay. Check for voltage at the pump leads when a unit calls before condemning the pump",
+              "likelihood": "occasional"
             }
           ],
           "checkYourself": [
