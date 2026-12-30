@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { CORE_BANK } from "@/lib/epa608/core-bank";
+import { TYPE1_BANK } from "@/lib/epa608/type1-bank";
 import { TYPE2_BANK } from "@/lib/epa608/type2-bank";
+import { TYPE3_BANK } from "@/lib/epa608/type3-bank";
 import { chip } from "@/components/tech/apprentice/store";
 import { Epa608Practice } from "./Epa608Practice";
 import { StudyGuide } from "./StudyGuide";
 
-type Tab = "guide" | "book" | "core" | "type2";
-const TABS: [Tab, string][] = [["guide", "Study guide"], ["book", "The book"], ["core", "Core practice test"], ["type2", "Type II practice test"]];
+type Tab = "guide" | "book" | "core" | "type1" | "type2" | "type3";
+const TABS: [Tab, string][] = [["guide", "Study guide"], ["book", "The book"], ["core", "Core practice test"], ["type1", "Type I practice test"], ["type2", "Type II practice test"], ["type3", "Type III practice test"]];
 
 /** The EPA 608 manual Mr. Moore put on the NAS, served through the manuals route. */
 export const BOOK_PATH = "Manuals/EPA-Section-608-Type-1-Open-Book-Manual-EN_Rev.1.1.pdf";
@@ -46,7 +48,9 @@ export function Epa608Hub(): React.ReactElement {
         </section>
       )}
       {tab === "core" && <Epa608Practice key="core" bank={CORE_BANK} title="Core practice test" blurb="The Core section everyone sits: ozone, the law, the three Rs, cylinders, safety, blends, oils, contamination and recovery." label="Core" />}
-      {tab === "type2" && <Epa608Practice key="type2" bank={TYPE2_BANK} title="Type II practice test" blurb="High-pressure appliances, the marine section: recovery levels, leak repair, equipment, technique and safety." label="Type II" />}
+      {tab === "type1" && <Epa608Practice key="type1" bank={TYPE1_BANK} title="Type I practice test" blurb="Small appliances: the five-pound line, the 90 / 80 percent and 4-inch rules, piercing valves, passive recovery, flammable refrigerants and disposal." label="Type I" />}
+      {tab === "type2" && <Epa608Practice key="type2" bank={TYPE2_BANK} title="Type II practice test" blurb="Medium-, high- and very-high-pressure appliances, the marine section: recovery levels, leak repair, equipment, technique and safety." label="Type II" />}
+      {tab === "type3" && <Epa608Practice key="type3" bank={TYPE3_BANK} title="Type III practice test" blurb="Low-pressure chillers: vacuum operation, purge units, 25 mm Hg recovery, 10 psig tests, the 15 psig rupture disc, R-123 safety and charging." label="Type III" />}
     </div>
   );
 }

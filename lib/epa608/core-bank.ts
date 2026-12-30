@@ -62,7 +62,7 @@ export const CORE_BANK: CoreQuestion[] = [
     stems: ["Which refrigerant is the reference point with an ozone depletion potential of 1.0?", "Ozone depletion potential is measured against which refrigerant?", "ODP values are scaled so that which refrigerant equals 1.0?"],
     answer: "R-11, the CFC reference",
     wrong: ["R-22, the HCFC reference", "R-134a, the HFC reference", "R-410A, the blend reference", "R-123, the low-pressure reference"],
-    why: "CFC-11 is the benchmark at 1.0. R-22 is about 0.05 and HFCs are 0.",
+    why: "CFC-11 is the benchmark at 1.0. R-22 is about 0.03 to 0.05 depending on the table (0.034 in the Mainstream manual) and HFCs are 0.",
   },
   {
     id: "montreal",
