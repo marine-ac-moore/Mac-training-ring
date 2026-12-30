@@ -108,7 +108,7 @@
         {
           "id": "running-but-not-cold",
           "question": "The A/C is running but the air isn't cold",
-          "summary": "Key clue: if it runs steadily without shutting off on a high-pressure (HPF) fault, the leading suspect is low refrigerant — not water flow. A real seawater-flow restriction drives head pressure up and trips the unit OFF on high pressure unless the unit is low on refrigerant; it doesn't leave it running warm. So a unit that just runs and never gets cold usually has a slow refrigerant leak.",
+          "summary": "Key clue: if it runs steadily without shutting off on a fault, the leading suspect is low refrigerant — not water flow. A real seawater-flow restriction drives head pressure up and trips the unit OFF on high pressure unless the unit is low on refrigerant; it doesn't leave it running warm. So a unit that just runs and never gets cold usually has a slow refrigerant leak.",
           "likelyCauses": [
             {
               "cause": "Low refrigerant charge from a slow leak — most common when the unit runs steadily but won't cool and isn't tripping a high-pressure fault",
